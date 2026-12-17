@@ -1,71 +1,88 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.6</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.7</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
-#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660}</style></head><body><main><header><h1>水切り <small>SKIP · 0.6</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660}</style></head><body><main><header><h1>水切り <small>SKIP · 0.7</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 100 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"><div class="glass" id="intro"><h2>どこまで、跳ねる？</h2><p>長押しして、円が満ちた瞬間に離す。<br>飛行中は二つの円が重なったらタップ。<br>1回の着水につき1回だけ。100mごとの目印を目指そう。</p></div></div></div>
 <div class="control"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), c=$('scene'),ctx=c.getContext('2d'),stage=$('stage'),btn=$('action'),ov=$('overlay'),feedback=$('feedback');
 let W=360,H=400,dpr=1,mode='ready',clock=0,time=0,charge=0,chargeStart=0,stone={x:0,y:1.2,vx:0,vy:0},camera=0,skips=0,best=0,buffer=-99,impact=-99,flash=0,particles=[],ripples=[],trail=[],sound=true,audio,prev=0,acc=0,shown=0,holdId=null;
-const FLIGHT_RATE=.62;let zoom=1,attempted=false,chain=0,goal=100,goalFlash=0,grade='';
+const FLIGHT_RATE=.62,MIN_HOP=.48*FLIGHT_RATE;let zoom=1,attempted=false,chain=0,goal=100,goalFlash=0,grade='',pending=null,comboFlash=0;
 try{best=Number(localStorage.getItem('skip-best-v1'))||0;sound=localStorage.getItem('skip-audio')!=='off'}catch(e){}
 $('best').textContent=best.toFixed(1);
 function audioInit(){if(!sound)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
 function tone(f,d=.13,v=.09,type='sine',end=f){if(!sound||!audio)return;try{let t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 const speedTier=()=>stone.vx>=40?3:stone.vx>=33?2:stone.vx>=25?1:0;
-const pitch=n=>220*Math.pow(2,([0,2,4,7,9][Math.max(0,n)%5]+12*Math.min(2,Math.floor(Math.max(0,n)/5)))/12);
-function strike(n,perfect){const f=pitch(n);tone(f,.085,.045,'sawtooth');tone(f*2,.045,perfect?.028:.012,'triangle');if(perfect)tone(f*1.5,.065,.018,'square');if(n>=10)tone(f/2,.12,.026,'triangle');if(n>=15)tone(f*Math.pow(2,7/12),.12,.018,'triangle');tone(85,.10,.07,'sine',35)}
+const pitch=n=>261.625565*Math.pow(2,[0,2,4,5,7,9,11,12][Math.max(0,Math.min(7,Math.floor(n)))]/12);
+function strike(n,perfect){const f=pitch(n);tone(f,.09,perfect?.060:.042,perfect?'square':'sawtooth');}
 let wind=null,windGain=null,windFilter=null;
 function windUpdate(){if(!audio)return;try{if(!wind){const b=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;wind=audio.createBufferSource();wind.buffer=b;wind.loop=true;windFilter=audio.createBiquadFilter();windFilter.type='bandpass';windFilter.Q.value=.7;windGain=audio.createGain();windGain.gain.value=0;wind.connect(windFilter);windFilter.connect(windGain);windGain.connect(audio.destination);wind.start()}const t=audio.currentTime,k=sound&&mode==='flying'?speedTier():0;windGain.gain.setTargetAtTime(k*.012,t,.12);windFilter.frequency.setTargetAtTime(260+k*260,t,.12)}catch(e){}}
 function soundLabel(){$('sound').textContent=sound?'♪':'×';$('sound').setAttribute('aria-pressed',String(sound))}
-$('sound').onclick=()=>{sound=!sound;soundLabel();try{localStorage.setItem('skip-audio',sound?'on':'off')}catch(e){}if(sound){audioInit();tone(440)}};soundLabel();
+$('sound').onclick=()=>{sound=!sound;soundLabel();try{localStorage.setItem('skip-audio',sound?'on':'off')}catch(e){}if(sound){audioInit();tone(pitch(0))}};soundLabel();
 function resize(){let r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 new ResizeObserver(resize).observe(stage);resize();
 const wave=(x,t)=>.20*Math.sin(x*.54-t*2.0)+.10*Math.sin(x*1.12+t*1.45)+.07*Math.sin(x*.23-t*.8);
 const slope=(x,t)=>(wave(x+.12,t)-wave(x-.12,t))/.24;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function reset(){zoom=1;attempted=false;chain=0;goal=100;goalFlash=0;grade='';$('goal').textContent='次の目標 100 m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
+function reset(){zoom=1;attempted=false;chain=0;goal=100;goalFlash=0;grade='';pending=null;comboFlash=0;$('goal').textContent='次の目標 100 m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
 const powerAt=ms=>1-Math.abs(1-((Math.max(0,ms)/1050)%2));
-function begin(){reset();canLate=false;mode='charging';chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
-function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=16+charge*12;stone.vy=1.9+charge*.8;stone.y=1.2;mode='flying';btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(100,.16,.07,'sawtooth',360);tone(75,.18,.08,'sine',40);if(charge>=.92){say("MAX POWER!");tone(440,.10,.04,'square',660)}}
-function inputDown(e){if(e.target?.closest?.("#sound"))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready'||mode==='over')begin();else if(mode==='flying'&&!attempted){attempted=true;const eta=contactETA(),w=timingWindows();grade=eta<=w.perfect?'PERFECT':eta<=w.good?'GOOD':'EARLY';buffer=clock;if(grade==='EARLY'){say('EARLY');tone(115,.10,.045,'triangle')}else{tone(pitch(chain),.035,.025,'triangle');}}}
+function begin(){reset();mode='charging';chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
+function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=16+charge*12;stone.vy=1.9+charge*.8;stone.y=1.2;mode='flying';btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(pitch(0)/2,.11,.065,'sawtooth');if(charge>=.92){say("MAX POWER!");tone(pitch(4),.12,.04,'square')}}
+function inputDown(e){if(e.target?.closest?.("#sound"))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready'||mode==='over')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;if(age<=.30){settle(age<=.08?'PERFECT':age<=.18?'GOOD':'LATE');}return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'EARLY';if(grade==='EARLY'){say('EARLY');tone(pitch(0)/2,.075,.035,'triangle')}}}
 function inputUp(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging')launch()}
 function cancel(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging'){mode='ready';ov.classList.remove('hidden');btn.textContent='長押しでチャージ';$('hint').textContent='離すと投げる';charge=0;}}
 for(const el of [document.querySelector('main')]){el.addEventListener('pointerdown',inputDown);el.addEventListener('pointerup',inputUp);el.addEventListener('pointercancel',cancel);el.addEventListener('contextmenu',e=>e.preventDefault())}
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();inputDown(e)}});window.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();inputUp(e)}});window.addEventListener('blur',()=>{holdId=null;if(mode==='charging')launch()});
 function burst(x,y,quality){ripples.push({x,y,t:0,quality});for(let i=0;i<18+quality*10+speedTier()*7;i++){particles.push({x,y,vx:(Math.random()-.5)*6,vy:Math.random()*4+1,age:0,life:.35+Math.random()*.5,r:1+Math.random()*2})}}
-function say(s){feedback.textContent=s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'||s==='EARLY'?'#ffad9e':'#f1f9f6';flash=0.65}
-function hit(good){
- const sl=slope(stone.x,time), favorable=clamp(1+sl*1.7,.72,1.29);
+function say(s){feedback.textContent=s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'||s==='EARLY'||s==='LATE'?'#ffad9e':'#f1f9f6';flash=0.65}
+function speedAfter(v,favorable,grade){
+ const perfect=grade==='PERFECT',good=grade==='GOOD',late=grade==='LATE';
+ return Math.min(45,v*(perfect?Math.max(.985,.99*favorable):good?Math.max(.90,.96*favorable):late?Math.max(.82,.88*favorable):Math.max(.72,.78*favorable))+(perfect&&v<12?1:0));
+}
+function settle(result){
+ const p=pending;if(!p)return;pending=null;
+ const good=result==='PERFECT'||result==='GOOD',late=result==='LATE';
+ const decay=Math.pow(.985,Math.max(0,clock-p.at));
+ stone.vx=speedAfter(p.v,p.favorable,result)*decay;
+ if(good){chain++;say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple)p.ripple.quality=1}
+ else{chain=0;say(late?'LATE':p.early?'MISS':'SKIP');tone(pitch(0)/2,.10,.04,'triangle')}
+ if(stone.vx<5&&!good)finish();
+}
+function hit(){
+ if(pending){settle('MISS');if(mode!=='flying')return;}
+ const favorable=clamp(1+slope(stone.x,time)*1.7,.72,1.29);
+ const good=attempted&&(grade==='GOOD'||grade==='PERFECT'),v=stone.vx,result=grade;
  skips++;$('count').textContent=skips;
- const perfect=good&&grade==='PERFECT',low=stone.vx<12;
- stone.vx=Math.min(45,stone.vx*(perfect?Math.max(.985,.99*favorable):good?Math.max(.90,.96*favorable):Math.max(.72,.78*favorable))+(perfect&&low?1.0:0));
- stone.vy=Math.max(2.35,(good?2.8:2.15)*favorable);stone.y=wave(stone.x,time)+.08;
+ // Late inputs modify only horizontal speed; keep the rebound continuous.
+ const heightSpeed=good?speedAfter(v,favorable,result):v;
+ const heightFactor=1+.5*clamp(heightSpeed/45,0,1);
+ stone.vy=Math.max(2.35,(good?2.8:2.15)*favorable)*Math.sqrt(heightFactor);
+ stone.y=wave(stone.x,time)+.08;
  impact=clock;buffer=-99;
  burst(stone.x,stone.y,good?1:0);
- if(good){chain++;say(grade+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,perfect)}
- else{chain=0;say(attempted?'MISS':'SKIP');tone(160,.10,.05,'triangle',110)}
+ pending={at:clock,v,favorable,early:attempted&&!good,ripple:ripples[ripples.length-1]};
  attempted=false;grade='';
+ if(good)settle(result);else if(pending.early)settle('MISS');
 }
-let canLate=false;
-function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'水切り終了')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>'+skips+' 回跳ねた<br>もう一度、もっと遠くへ。</p></div>';ov.classList.remove('hidden');tone(130,.35,.08,'sine',55)}
-function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
-if(mode==='flying'){let previous=stone.y-wave(stone.x,time-dt);stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx*=Math.pow(.985,dt);let surface=wave(stone.x,time);
-if(stone.x>=goal){const reached=goal;goal+=100;goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';tone(110,.25,.10,'sine',45);tone(440,.16,.055,'sawtooth',660);tone(660,.20,.035,'triangle',880)}
-if(stone.y<=surface&&previous>0){let good=attempted&&(grade==='GOOD'||grade==='PERFECT');if(stone.vx<5&&!good){burst(stone.x,surface,0);finish()}else{hit(good);if(stone.vx<5&&!good){finish()}}}
+function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'水切り終了')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>'+skips+' 回跳ねた<br>もう一度、もっと遠くへ。</p></div>';ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
+function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
+if(mode==='flying'&&pending&&clock-pending.at>=.30*FLIGHT_RATE)settle('MISS');
+if(mode==='flying'){stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx*=Math.pow(.985,dt);let surface=wave(stone.x,time);
+if(stone.x>=goal){const reached=goal;goal+=100;goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';tone(pitch(7),.22,.06,'sawtooth')}
+if(stone.y<=surface){if(clock-impact<MIN_HOP){stone.y=surface+.08;}else{hit()}}
 if(mode==='flying'){camera+=(stone.x-camera)*Math.min(1,dt*25);shown=stone.x;if(trail.length===0||clock-trail[trail.length-1].t>.024){trail.push({x:stone.x,y:stone.y,t:clock});if(trail.length>32)trail.shift()}}}
 for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=12*dt;p.age+=dt}particles=particles.filter(p=>p.age<p.life);for(let r of ripples)r.t+=dt;ripples=ripples.filter(r=>r.t<1.1)}
-function timingWindows(){const low=clamp((16-stone.vx)/11,0,1);return {perfect:.075+.045*low,good:.20+.055*low}}
+function timingWindows(){return {perfect:.08*FLIGHT_RATE,good:.18*FLIGHT_RATE}}
 function contactPrediction(){
  let x=stone.x,y=stone.y,vx=stone.vx,vy=stone.vy,t=time;
- for(let i=1;i<=144;i++){let old=y-wave(x,t);t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx*=Math.pow(.985,1/120);
- if(y<=wave(x,t)&&old>0)return {eta:i/120,x,y:wave(x,t)};}
- return {eta:1.2,x,y:wave(x,t)};
+ for(let i=1;i<=240;i++){t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx*=Math.pow(.985,1/120);
+ if(y<=wave(x,t)){if(clock+i/120-impact<MIN_HOP)y=wave(x,t)+.08;else return {eta:i/120,x,y:wave(x,t)};}}
+ return {eta:2,x,y:wave(x,t)};
 }
 function contactETA(){return contactPrediction().eta}
-function ringRadius(eta){const low=clamp((16-stone.vx)/11,0,1);return (25+clamp((eta-.015)/(.58+.24*low),0,1)*40)*zoom}
+function ringRadius(eta){return (25+clamp(eta/.48,0,1)*40)*zoom}
 function draw(){if(W<=0||H<=0)return;const scale=clamp(Math.min(W/13,H/8),18,45)*zoom,base=H*.68,sx=x=>W*.42+(x-camera)*scale,sy=y=>base-y*scale*1.35;
 const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#76a7b3');sky.addColorStop(.56,'#d2e1c4');sky.addColorStop(1,'#6eabac');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#f4e7b2';ctx.beginPath();ctx.arc(W*.76,H*.19,Math.min(42,W*.10),0,Math.PI*2);ctx.fill();
@@ -104,13 +121,14 @@ if(mode==='flying'){
  ctx.strokeStyle='#e7fff4b5';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,target,0,Math.PI*2);ctx.stroke();
  ctx.strokeStyle=attempted?(grade==='EARLY'?'#e69b8e':'#8bf0c2'):near?'#fff09b':'#f5fff4';ctx.lineWidth=near?3.8:2.5;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();
  if(near&&!attempted){ctx.strokeStyle='#fff6c7';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,target-5,0,Math.PI*2);ctx.stroke();}
- $('hint').textContent=attempted?'次の着水を待つ':'円が重なったらタップ';
+ $('hint').textContent=pending?'着水直後もタップ可能':attempted||clock-impact<=.30*FLIGHT_RATE?'次の着水を待つ':'円が重なったらタップ';
 }
 if(mode==='charging'){
  ctx.lineWidth=5;ctx.strokeStyle='#143e51a0';ctx.beginPath();ctx.arc(x,y,31,0,Math.PI*2);ctx.stroke();
  ctx.lineCap='round';ctx.strokeStyle=charge>=.92?'#fff2a5':'#c8ffeb';ctx.beginPath();ctx.arc(x,y,31,-Math.PI/2,-Math.PI/2+charge*2*Math.PI);ctx.stroke();
  ctx.lineCap='butt';ctx.fillStyle='#153b49';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(Math.round(charge*100)+'%',x,y-43);
 }}
+if(comboFlash>0){ctx.save();ctx.strokeStyle='rgba(255,237,155,'+Math.min(.9,comboFlash*2)+')';ctx.lineWidth=5;ctx.shadowColor='#ffeb8a';ctx.shadowBlur=18;ctx.strokeRect(3,3,W-6,H-6);ctx.restore()}
 if(mode==='flying'){
  $('distance').textContent=shown.toFixed(1);
  const remaining=Math.max(0,Math.ceil(goal-stone.x));$('goal').textContent='次の目標 '+goal+' m'+(remaining<=35?' / あと '+remaining+' m':'');$('goal').classList.toggle('approach',remaining<=35);
