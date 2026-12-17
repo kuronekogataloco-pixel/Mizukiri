@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.9</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.10</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
-#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>水切り <small>SKIP · 0.9</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>水切り <small>SKIP · 0.10</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 100 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
@@ -20,11 +20,11 @@ function audioInit(){if(!sound)return;try{
  if(audio.state==='suspended')audio.resume().catch(()=>{});
  master.gain.setTargetAtTime(.78,audio.currentTime,.025);
 }catch(e){}}
-function tone(f,d=.13,v=.09,type='sine',end=f,delay=0,attack=.008){
+function tone(f,d=.13,v=.09,type='sine',end=f,delay=0,attack=.008,pan=0){
  if(!sound||!audio||!master||v<.0002)return;try{const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain(),floor=.00005;
  o.type=type;o.frequency.setValueAtTime(Math.max(25,f),t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);
  g.gain.setValueAtTime(floor,t);g.gain.exponentialRampToValueAtTime(Math.max(floor,v),t+attack);g.gain.exponentialRampToValueAtTime(floor,t+d);
- o.connect(g);g.connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+d+.015);
+ o.connect(g);let stereo=null;if(pan&&audio.createStereoPanner){stereo=audio.createStereoPanner();stereo.pan.value=pan;g.connect(stereo);stereo.connect(master)}else g.connect(master);o.onended=()=>{o.disconnect();g.disconnect();if(stereo)stereo.disconnect()};o.start(t);o.stop(t+d+.015);
  }catch(e){}}
 function splash(kind){
  if(!sound||!audio||!master||!noiseBuffer)return;try{
@@ -55,17 +55,32 @@ function phraseDegree(n){
  if(n<128)return degreePrefix[n];const steps=phrases[4],extra=n-127,cycles=Math.floor(extra/steps.length),r=extra%steps.length;
  return degreePrefix[127]+cycles*steps.reduce((a,b)=>a+b,0)+steps.slice(0,r).reduce((a,b)=>a+b,0);
 }
+// Timbre progression is independent of the Shepard-note sequence. Each stage
+// changes the audible mix, not simply the volume. All partials follow the note.
+const soundStage=n=>n<8?0:n<16?1:n<32?2:n<64?3:n<128?4:5;
+const soundProfiles=[
+ {body:1,ring:0,glass:0,bass:0,echo:0,wide:0,d:.105},
+ {body:.88,ring:.42,glass:0,bass:0,echo:0,wide:0,d:.15},
+ {body:.77,ring:.42,glass:.34,bass:0,echo:.23,wide:0,d:.19},
+ {body:.70,ring:.40,glass:.30,bass:.58,echo:.20,wide:0,d:.22},
+ {body:.67,ring:.48,glass:.38,bass:.53,echo:.36,wide:.24,d:.26},
+ {body:.58,ring:.58,glass:.45,bass:.72,echo:.50,wide:.36,d:.31}
+];
 function strike(n,perfect){
- const pc=scaleSteps[phraseDegree(n)%7],tier=stageFor(n+1),voices=[];let total=0;
+ const pc=scaleSteps[phraseDegree(n)%7],tier=soundStage(n+1),p=soundProfiles[tier],voices=[];let total=0;
  for(let oct=-3;oct<=3;oct++){const f=261.625565*Math.pow(2,oct+pc/12),w=Math.exp(-.5*Math.pow(Math.log2(f/420)/.85,2));if(w>.005){voices.push([f,w]);total+=w}}
- const strength=perfect?.135:.090,body=1-.045*tier,tail=.10+.018*tier;
+ const strength=(perfect?.19:.125)*(1+.045*tier);
+ const mix=p.body+p.ring+p.glass*.85+p.bass+p.echo*.8+p.wide+.18;
  for(const [f,w] of voices){
-  const level=strength*w/total;
-  // Short upward release and water snap: the same sonic fingerprint at every combo.
-  tone(f,tail,level*body,perfect?'triangle':'sine',f,0,perfect?.004:.010);
-  if(perfect)tone(f*1.12,.045,level*.12,'sine',f,.002,.003);
-  if(tier>=1)tone(f*2,.066+tier*.008,level*.026*tier,'sine',f*2,0,.006);
-  if(tier>=2)tone(f,.11+tier*.018,level*.025*tier,'sine',f,.065,.012);
+  const level=strength*w/total/mix;
+  // Identifiable short pitched snap plus a water burst, at every level.
+  tone(f,p.d,level*p.body,perfect?'triangle':'sine',f,0,perfect?.004:.010);
+  tone(f*1.10,.052,level*.18,'sine',f,0,.003);
+  if(p.ring&&f*2<3400)tone(f*2,p.d*.65,level*p.ring,'triangle',f*2,0,.004);
+  if(p.glass&&f*3<3400)tone(f*3,p.d*.47,level*p.glass*.85,'sine',f*3,0,.004);
+  if(p.bass&&f/2>=55)tone(f/2,p.d,level*p.bass,perfect?'triangle':'sine',f/2,0,.008);
+  if(p.echo)tone(f,p.d*.85,level*p.echo*.8,'sine',f,.065,.015,-.35);
+  if(p.wide&&f*2<3400){tone(f*2*.997,p.d*.8,level*p.wide*.5,'sine',f*2*.997,.024,.015,-.7);tone(f*2*1.003,p.d*.8,level*p.wide*.5,'sine',f*2*1.003,.035,.015,.7)}
  }
  splash(perfect?'PERFECT':'GOOD');
 }
@@ -74,7 +89,30 @@ function makeNoiseBed(type,hz,q){
  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();source.buffer=noiseBuffer;source.loop=true;filter.type=type;filter.frequency.value=hz;filter.Q.value=q;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(master);source.start();return {filter,gain};
 }
 function makePad(f){const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=f;gain.gain.value=0;osc.connect(gain);gain.connect(master);osc.start();return gain;}
-let lastAmbience=-Infinity;
+let lastAmbience=-Infinity,approach=null,lastApproach=-Infinity;
+function approachUpdate(){
+ if(!audio||!master||!noiseBuffer)return;
+ try{
+  const t=audio.currentTime;if(t-lastApproach<.022)return;lastApproach=t;
+  if(!approach){
+   approach=makeNoiseBed('bandpass',380,2.4);
+   const osc=audio.createOscillator(),g=audio.createGain();osc.type='sine';osc.frequency.value=270;g.gain.value=0;
+   osc.connect(g);g.connect(master);osc.start();approach.osc=osc;approach.whistle=g;
+  }
+  const active=sound&&!document.hidden&&mode==='flying';
+  // Same simulation ETA as the ring; flatten the final approach and use
+  // soft smoothing so there is no audible exact timing marker or beep.
+  const u=active?clamp(1-contactETA()/.48,0,1):0;
+  const rise=u*u*(3-2*u);
+  const color=360*Math.pow(3.9,Math.min(.92,rise));
+  const volume=active?.085*rise:0;
+  approach.filter.frequency.setTargetAtTime(color,t,.045);
+  approach.gain.gain.setTargetAtTime(volume,t,.047);
+  approach.osc.frequency.setTargetAtTime(270*Math.pow(3.2,Math.min(.92,rise)),t,.052);
+  approach.whistle.gain.setTargetAtTime(active?.013*rise:0,t,.055);
+ }catch(e){}
+}
+
 function windUpdate(){
  if(!audio||!master||!noiseBuffer)return;try{const t=audio.currentTime;if(t-lastAmbience<.09)return;lastAmbience=t;
  if(!ambience)ambience={water:makeNoiseBed('lowpass',470,.65),wind:makeNoiseBed('bandpass',260,.7),pad:[makePad(130.8127825),makePad(196),makePad(261.625565)]};
@@ -115,7 +153,7 @@ function settle(result){
  const good=result==='PERFECT'||result==='GOOD',late=result==='LATE';
  const decay=Math.pow(.985,Math.max(0,clock-p.at));
  stone.vx=speedAfter(p.v,p.favorable,result)*decay;settledCount++;if(result==='PERFECT')perfectCount++;topSpeed=Math.max(topSpeed,stone.vx);
- if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple)p.ripple.quality=1}
+ if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple){p.ripple.quality=1;p.ripple.t=0}}
  else{chain=0;say(late?'LATE':p.early?'MISS':'SKIP');missSound(late)}
  if(stone.vx<5&&!good)finish();
 }
@@ -135,7 +173,7 @@ function hit(){
  attempted=false;grade='';
  if(good)settle(result);else if(pending.early)settle('MISS');
 }
-function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';const rate=settledCount?Math.round(100*perfectCount/settledCount):0;const resultText='水切り SKIP 0.9 | '+shown.toFixed(1)+' m | 最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s | PERFECT '+rate+'% | MAX '+maxChain+' CHAIN';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'RESULT')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s<br>PERFECT '+rate+'% · MAX '+maxChain+' CHAIN<br>'+skips+' SKIPS</p><button id="retryResult">↻ リトライ</button><button id="copyResult">結果コピー</button></div>';$('retryResult').onclick=()=>{reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden')};$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(resultText+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
+function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';const rate=settledCount?Math.round(100*perfectCount/settledCount):0;const resultText='水切り SKIP 0.10 | '+shown.toFixed(1)+' m | 最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s | PERFECT '+rate+'% | MAX '+maxChain+' CHAIN';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'RESULT')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s<br>PERFECT '+rate+'% · MAX '+maxChain+' CHAIN<br>'+skips+' SKIPS</p><button id="retryResult">↻ リトライ</button><button id="copyResult">結果コピー</button></div>';$('retryResult').onclick=()=>{reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden')};$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(resultText+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
 function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
 if(mode==='flying'&&pending&&clock-pending.at>=.30*FLIGHT_RATE)settle('MISS');
 if(mode==='flying'){stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx*=Math.pow(.985,dt);let surface=wave(stone.x,time);
@@ -209,5 +247,5 @@ const fy=clamp(sy(stone.y)-ring-9,38,H-15);
 feedback.style.left=fx+'px';feedback.style.top=fy+'px';feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));
 $('goalFlash').style.opacity=String(mode==='over'?0:Math.min(1,goalFlash*3));
 }
-function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();approachUpdate();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
