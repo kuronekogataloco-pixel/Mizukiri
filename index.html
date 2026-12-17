@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.8</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.9</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
-#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>水切り <small>SKIP · 0.8</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>水切り <small>SKIP · 0.9</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 100 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
@@ -12,15 +12,84 @@ let W=360,H=400,dpr=1,mode='ready',clock=0,time=0,charge=0,chargeStart=0,stone={
 const FLIGHT_RATE=.62,MIN_HOP=.48*FLIGHT_RATE;let zoom=1,attempted=false,chain=0,goal=100,goalFlash=0,grade='',pending=null,comboFlash=0,topSpeed=0,perfectCount=0,settledCount=0,maxChain=0;
 try{best=Number(localStorage.getItem('skip-best-v1'))||0;sound=localStorage.getItem('skip-audio')!=='off'}catch(e){}
 $('best').textContent=best.toFixed(1);
-function audioInit(){if(!sound)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
-function tone(f,d=.13,v=.09,type='sine',end=f){if(!sound||!audio)return;try{let t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+// All sound is synthesized locally. Octave-weighted notes share one splash signature.
+let master=null,compressor=null,noiseBuffer=null,ambience=null;
+function audioInit(){if(!sound)return;try{
+ if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.78;compressor=audio.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.004;compressor.release.value=.15;master.connect(compressor);compressor.connect(audio.destination);
+ noiseBuffer=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;}
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+ master.gain.setTargetAtTime(.78,audio.currentTime,.025);
+}catch(e){}}
+function tone(f,d=.13,v=.09,type='sine',end=f,delay=0,attack=.008){
+ if(!sound||!audio||!master||v<.0002)return;try{const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain(),floor=.00005;
+ o.type=type;o.frequency.setValueAtTime(Math.max(25,f),t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);
+ g.gain.setValueAtTime(floor,t);g.gain.exponentialRampToValueAtTime(Math.max(floor,v),t+attack);g.gain.exponentialRampToValueAtTime(floor,t+d);
+ o.connect(g);g.connect(master);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+d+.015);
+ }catch(e){}}
+function splash(kind){
+ if(!sound||!audio||!master||!noiseBuffer)return;try{
+ const p=kind==='PERFECT',good=kind==='GOOD',late=kind==='LATE',t=audio.currentTime;
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),g=audio.createGain();
+ const duration=p?.075:good?.095:late?.12:.16;
+ src.buffer=noiseBuffer;filter.type='bandpass';filter.Q.value=p?1.4:good?.9:.6;
+ filter.frequency.setValueAtTime(p?2700:good?1450:late?820:420,t);
+ filter.frequency.exponentialRampToValueAtTime(p?1350:good?680:220,t+duration);
+ g.gain.setValueAtTime(.00005,t);g.gain.exponentialRampToValueAtTime(p?.105:good?.075:.085,t+.003);g.gain.exponentialRampToValueAtTime(.00005,t+duration);
+ src.connect(filter);filter.connect(g);g.connect(master);src.onended=()=>{src.disconnect();filter.disconnect();g.disconnect()};src.start(t,Math.random()*2);src.stop(t+duration+.01);
+ }catch(e){}
+}
 const speedTier=()=>stone.vx>=40?3:stone.vx>=33?2:stone.vx>=25?1:0;
+const scaleSteps=[0,2,4,5,7,9,11];
 const pitch=n=>261.625565*Math.pow(2,[0,2,4,5,7,9,11,12][Math.max(0,Math.min(7,Math.floor(n)))]/12);
-function strike(n,perfect){const pc=[0,2,4,5,7,9,11][n%7];const voices=[];let total=0;for(let oct=-3;oct<=3;oct++){const f=261.625565*Math.pow(2,oct+pc/12);const w=Math.exp(-.5*Math.pow(Math.log2(f/420)/.85,2));voices.push([f,w]);total+=w}for(const [f,w] of voices)if(w>.005)tone(f,.12,(perfect?.12:.085)*w/total,perfect?'triangle':'sine');}
-let wind=null,windGain=null,windFilter=null;
-function windUpdate(){if(!audio)return;try{if(!wind){const b=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;wind=audio.createBufferSource();wind.buffer=b;wind.loop=true;windFilter=audio.createBiquadFilter();windFilter.type='bandpass';windFilter.Q.value=.7;windGain=audio.createGain();windGain.gain.value=0;wind.connect(windFilter);windFilter.connect(windGain);windGain.connect(audio.destination);wind.start()}const t=audio.currentTime,k=sound&&mode==='flying'?speedTier():0;windGain.gain.setTargetAtTime(k*.012,t,.12);windFilter.frequency.setTargetAtTime(260+k*260,t,.12)}catch(e){}}
+// Positive scale-degree steps preserve the upward illusion; different interval motifs keep the phrase moving.
+const phrases=[
+ [1,1,1,1,1,1,1],
+ [1,2,1,1,2,1,1,1,2,1,2,1,1,1,2,1],
+ [2,1,2,1,1,2,1,2,1,1,1,2,1,2,1,1],
+ [1,2,2,1,1,2,1,1,2,1,2,2,1,1,2,1,1,1,2,1,2,1,1,2],
+ [2,1,1,2,2,1,2,1,1,2,1,1,2,2,1,1,2,1,2,1,1,1,2,1,2,1,2,1,1,2,1,1]
+];
+const stageFor=n=>n<8?0:n<32?1:n<64?2:n<128?3:4;
+const degreePrefix=[0];for(let i=1;i<128;i++){const k=stageFor(i+1),start=[1,8,32,64,128][k],phrase=phrases[k];degreePrefix[i]=degreePrefix[i-1]+phrase[(i+1-start+phrase.length)%phrase.length]}
+function phraseDegree(n){
+ if(n<128)return degreePrefix[n];const steps=phrases[4],extra=n-127,cycles=Math.floor(extra/steps.length),r=extra%steps.length;
+ return degreePrefix[127]+cycles*steps.reduce((a,b)=>a+b,0)+steps.slice(0,r).reduce((a,b)=>a+b,0);
+}
+function strike(n,perfect){
+ const pc=scaleSteps[phraseDegree(n)%7],tier=stageFor(n+1),voices=[];let total=0;
+ for(let oct=-3;oct<=3;oct++){const f=261.625565*Math.pow(2,oct+pc/12),w=Math.exp(-.5*Math.pow(Math.log2(f/420)/.85,2));if(w>.005){voices.push([f,w]);total+=w}}
+ const strength=perfect?.135:.090,body=1-.045*tier,tail=.10+.018*tier;
+ for(const [f,w] of voices){
+  const level=strength*w/total;
+  // Short upward release and water snap: the same sonic fingerprint at every combo.
+  tone(f,tail,level*body,perfect?'triangle':'sine',f,0,perfect?.004:.010);
+  if(perfect)tone(f*1.12,.045,level*.12,'sine',f,.002,.003);
+  if(tier>=1)tone(f*2,.066+tier*.008,level*.026*tier,'sine',f*2,0,.006);
+  if(tier>=2)tone(f,.11+tier*.018,level*.025*tier,'sine',f,.065,.012);
+ }
+ splash(perfect?'PERFECT':'GOOD');
+}
+function missSound(late=false){splash(late?'LATE':'MISS');tone(late?196:133,late?.10:.17,.035,'sine',late?146:68,0,.009)}
+function makeNoiseBed(type,hz,q){
+ const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();source.buffer=noiseBuffer;source.loop=true;filter.type=type;filter.frequency.value=hz;filter.Q.value=q;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(master);source.start();return {filter,gain};
+}
+function makePad(f){const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=f;gain.gain.value=0;osc.connect(gain);gain.connect(master);osc.start();return gain;}
+let lastAmbience=-Infinity;
+function windUpdate(){
+ if(!audio||!master||!noiseBuffer)return;try{const t=audio.currentTime;if(t-lastAmbience<.09)return;lastAmbience=t;
+ if(!ambience)ambience={water:makeNoiseBed('lowpass',470,.65),wind:makeNoiseBed('bandpass',260,.7),pad:[makePad(130.8127825),makePad(196),makePad(261.625565)]};
+ const live=sound&&!document.hidden,playing=live&&mode==='flying',k=playing?speedTier():0;
+ const swell=.72+.28*Math.sin(t*.78)+.10*Math.sin(t*1.61);
+ ambience.water.gain.gain.setTargetAtTime(live?.028*swell:0,t,.22);
+ ambience.water.filter.frequency.setTargetAtTime(390+95*swell,t,.4);
+ ambience.wind.gain.gain.setTargetAtTime(k*.009,t,.12);ambience.wind.filter.frequency.setTargetAtTime(260+k*260,t,.12);
+ const depth=playing?Math.min(1,Math.max(0,(chain-7)/48)):0;
+ ambience.pad.forEach((g,i)=>g.gain.setTargetAtTime(depth*[.013,.008,.005][i]*(.87+.13*Math.sin(t*(.65+i*.19))),t,.55));
+ }catch(e){}
+}
 function soundLabel(){$('sound').textContent=sound?'♪':'×';$('sound').setAttribute('aria-pressed',String(sound))}
-$('sound').onclick=()=>{sound=!sound;soundLabel();try{localStorage.setItem('skip-audio',sound?'on':'off')}catch(e){}if(sound){audioInit();tone(pitch(0))}};soundLabel();
+$('sound').onclick=()=>{sound=!sound;soundLabel();try{localStorage.setItem('skip-audio',sound?'on':'off')}catch(e){}if(sound){audioInit();tone(pitch(0),.09,.045,'triangle')}else if(master){master.gain.setTargetAtTime(0,audio.currentTime,.02)}};soundLabel();
+document.addEventListener('visibilitychange',()=>{if(master){master.gain.setTargetAtTime(sound&&!document.hidden?.78:0,audio.currentTime,.025)}});
 function resize(){let r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 new ResizeObserver(resize).observe(stage);resize();
 const wave=(x,t)=>.20*Math.sin(x*.54-t*2.0)+.10*Math.sin(x*1.12+t*1.45)+.07*Math.sin(x*.23-t*.8);
@@ -30,7 +99,7 @@ function reset(){zoom=1;attempted=false;chain=0;goal=100;goalFlash=0;grade='';pe
 const powerAt=ms=>1-Math.abs(1-((Math.max(0,ms)/1050)%2));
 function begin(){reset();mode='charging';chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
 function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=16+charge*12;topSpeed=stone.vx;stone.vy=1.9+charge*.8;stone.y=1.2;mode='flying';btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(pitch(0)/2,.11,.065,'sawtooth');if(charge>=.92){say("MAX POWER!");tone(pitch(4),.12,.04,'square')}}
-function inputDown(e){if(e.target?.closest?.("#sound,#copyResult,#retryResult"))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready'||mode==='over')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;if(age<=.30){settle(age<=.08?'PERFECT':age<=.18?'GOOD':'LATE');}return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'EARLY';if(grade==='EARLY'){say('EARLY');tone(pitch(0)/2,.075,.035,'triangle')}}}
+function inputDown(e){if(e.target?.closest?.("#sound,#copyResult,#retryResult"))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready'||mode==='over')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;if(age<=.30){settle(age<=.08?'PERFECT':age<=.18?'GOOD':'LATE');}return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'EARLY';if(grade==='EARLY'){say('EARLY');tone(170,.065,.023,'sine',120)}}}
 function inputUp(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging')launch()}
 function cancel(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging'){mode='ready';ov.classList.remove('hidden');btn.textContent='長押しでチャージ';$('hint').textContent='離すと投げる';charge=0;}}
 for(const el of [document.querySelector('main')]){el.addEventListener('pointerdown',inputDown);el.addEventListener('pointerup',inputUp);el.addEventListener('pointercancel',cancel);el.addEventListener('contextmenu',e=>e.preventDefault())}
@@ -47,7 +116,7 @@ function settle(result){
  const decay=Math.pow(.985,Math.max(0,clock-p.at));
  stone.vx=speedAfter(p.v,p.favorable,result)*decay;settledCount++;if(result==='PERFECT')perfectCount++;topSpeed=Math.max(topSpeed,stone.vx);
  if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple)p.ripple.quality=1}
- else{chain=0;say(late?'LATE':p.early?'MISS':'SKIP');tone(pitch(0)/2,.10,.04,'triangle')}
+ else{chain=0;say(late?'LATE':p.early?'MISS':'SKIP');missSound(late)}
  if(stone.vx<5&&!good)finish();
 }
 function hit(){
@@ -66,11 +135,11 @@ function hit(){
  attempted=false;grade='';
  if(good)settle(result);else if(pending.early)settle('MISS');
 }
-function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';const rate=settledCount?Math.round(100*perfectCount/settledCount):0;const resultText='水切り SKIP 0.8 | '+shown.toFixed(1)+' m | 最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s | PERFECT '+rate+'% | MAX '+maxChain+' CHAIN';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'RESULT')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s<br>PERFECT '+rate+'% · MAX '+maxChain+' CHAIN<br>'+skips+' SKIPS</p><button id="retryResult">↻ リトライ</button><button id="copyResult">結果コピー</button></div>';$('retryResult').onclick=()=>{reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden')};$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(resultText+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
+function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';const rate=settledCount?Math.round(100*perfectCount/settledCount):0;const resultText='水切り SKIP 0.9 | '+shown.toFixed(1)+' m | 最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s | PERFECT '+rate+'% | MAX '+maxChain+' CHAIN';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'RESULT')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s<br>PERFECT '+rate+'% · MAX '+maxChain+' CHAIN<br>'+skips+' SKIPS</p><button id="retryResult">↻ リトライ</button><button id="copyResult">結果コピー</button></div>';$('retryResult').onclick=()=>{reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden')};$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(resultText+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
 function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
 if(mode==='flying'&&pending&&clock-pending.at>=.30*FLIGHT_RATE)settle('MISS');
 if(mode==='flying'){stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx*=Math.pow(.985,dt);let surface=wave(stone.x,time);
-if(stone.x>=goal){const reached=goal;goal+=100;goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';tone(pitch(7),.22,.06,'sawtooth')}
+if(stone.x>=goal){const reached=goal;goal+=100;goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';/* milestone: visual only */}
 if(stone.y<=surface){if(clock-impact<MIN_HOP){stone.y=surface+.08;}else{hit()}}
 if(mode==='flying'){camera+=(stone.x-camera)*Math.min(1,dt*25);shown=stone.x;if(trail.length===0||clock-trail[trail.length-1].t>.024){trail.push({x:stone.x,y:stone.y,t:clock});if(trail.length>32)trail.shift()}}}
 for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=12*dt;p.age+=dt}particles=particles.filter(p=>p.age<p.life);for(let r of ripples)r.t+=dt;ripples=ripples.filter(r=>r.t<1.1)}
