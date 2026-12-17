@@ -1,17 +1,49 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.10</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.11</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
-#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>水切り <small>SKIP · 0.10</small></h1><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
-<div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 100 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
+#goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
+header h1{font-size:clamp(18px,5.4vw,24px);white-space:nowrap}header .tools{display:flex;align-items:center;gap:7px}#collection{background:#244653;border:1px solid #557c84;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;min-height:40px}#collection:disabled{opacity:.4}
+#stoneName{font-size:12px;color:#d1e1d8;display:block;letter-spacing:0;margin-top:2px}.overlay{padding:10px;z-index:3}.overlay .glass{pointer-events:auto;width:min(100%,380px);max-width:380px;max-height:100%;padding:17px 14px}.overlay .glass h2{margin-bottom:9px}.overlay .glass button{margin:0;min-height:38px}.overlay .actions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:13px}.overlay .secondary{background:#284b58;color:#d0eee8;border:1px solid #517983}
+.stone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.overlay .stone-card{padding:8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;background:#294b58;color:#e7f8f2;border:1px solid #53717a}.stone-card.active{border:2px solid #ffdc83;background:#3d5a5e}.stone-card small{font-size:10px;font-weight:500;color:#d4e4df;white-space:nowrap}.rock{display:block;width:clamp(40px,14vw,64px);height:42px;background:var(--rock);clip-path:var(--shape);filter:none}.rock.shadow{background:#192f38}.rock-wrap{display:grid;place-items:center;width:100%;height:60px;background:radial-gradient(ellipse at 50% 78%,#0003 0%,transparent 60%);border-radius:8px}.shore .rock-wrap{height:74px;background:radial-gradient(ellipse at 50% 66%,#c7bba580 0%,#a4a68c40 45%,transparent 75%)}.shore{background:linear-gradient(150deg,#193c42f5,#293f3bf5)}.detail{min-height:78px;border:1px solid #6c939966;background:#142f3c;border-radius:10px;padding:8px 9px;text-align:left}.detail p{font-size:12px;line-height:1.45}.detail .statline{color:#bceaeb;margin-top:3px;font-size:11px}.collection-progress{font-size:12px;color:#f2dfa5}.pagination{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px}.pagination button{padding:7px 11px}.overlay button:disabled{opacity:.36;cursor:default}.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;margin:9px 0}.result-stats div{background:#214653;padding:8px 3px;border-radius:8px}.result-stats small{display:block;color:#b6d5d7;font-size:11px}.result-stats b{font-size:16px}.result-name{font-size:13px;color:#bce3d9}
+@media(max-height:640px){.overlay .glass{padding:9px}.stone-grid{gap:5px;margin:6px 0}.rock-wrap{height:39px}.rock{height:32px}.shore .rock-wrap{height:53px}.detail{min-height:0}.overlay .glass button{min-height:32px;padding:6px 8px}.overlay .glass h2{margin-bottom:3px;font-size:20px}.result-stats div{padding:5px}.overlay .actions{margin-top:7px}}
+</style></head><body><main><header><h1>水切り <small>SKIP · 0.11</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+<div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 50 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), c=$('scene'),ctx=c.getContext('2d'),stage=$('stage'),btn=$('action'),ov=$('overlay'),feedback=$('feedback');
 let W=360,H=400,dpr=1,mode='ready',clock=0,time=0,charge=0,chargeStart=0,stone={x:0,y:1.2,vx:0,vy:0},camera=0,skips=0,best=0,buffer=-99,impact=-99,flash=0,particles=[],ripples=[],trail=[],sound=true,audio,prev=0,acc=0,shown=0,holdId=null;
-const FLIGHT_RATE=.62,MIN_HOP=.48*FLIGHT_RATE;let zoom=1,attempted=false,chain=0,goal=100,goalFlash=0,grade='',pending=null,comboFlash=0,topSpeed=0,perfectCount=0,settledCount=0,maxChain=0;
-try{best=Number(localStorage.getItem('skip-best-v1'))||0;sound=localStorage.getItem('skip-audio')!=='off'}catch(e){}
-$('best').textContent=best.toFixed(1);
+const FLIGHT_RATE=.62,MIN_HOP=.48*FLIGHT_RATE;let zoom=1,attempted=false,chain=0,goal=50,goalFlash=0,grade='',pending=null,comboFlash=0,topSpeed=0,perfectCount=0,settledCount=0,maxChain=0;
+try{sound=localStorage.getItem('skip-audio')!=='off'}catch(e){}
+const BANK=150,DRAG=.0295;
+const STONES=[{"id":"river","name":"標準石","initial":1,"hop":1,"irregular":0,"cap":45,"drag":1,"desc":"癖が少なく、バランスのよい石。","color":"#a8a9a0","points":[[-15,0],[-11,-5],[3,-6],[14,-3],[16,1],[8,6],[-9,5]],"ideal":150.8},{"id":"flat","name":"平石","initial":0.96,"hop":0.84,"irregular":0,"cap":44,"drag":0.8472,"desc":"低く跳ねるので入力回数が増える。","color":"#858f97","points":[[-17,0],[-12,-3],[12,-3],[18,0],[12,3],[-13,4]],"ideal":155},{"id":"triangle","name":"三角石","initial":1.03,"hop":1.02,"irregular":0.19,"cap":45,"drag":1.0017,"desc":"跳ねる高さが周期的に変化する。","color":"#b8946e","points":[[-15,5],[-3,-10],[5,-12],[16,5],[10,7],[-9,7]],"ideal":157},{"id":"obsidian","name":"黒曜石","initial":1.11,"hop":0.93,"irregular":0.07,"cap":48,"drag":1.3989,"desc":"初速が速く、低めの跳躍で一気に進む。","color":"#3c4256","points":[[-15,3],[-11,-7],[1,-10],[14,-5],[16,3],[4,8],[-9,6]],"ideal":159.3},{"id":"pumice","name":"軽石","initial":0.89,"hop":1.24,"irregular":0.04,"cap":40,"drag":0.4224,"desc":"初速は控えめ。高く跳ねてタイミングを取りやすい。","color":"#c8bba6","points":[[-13,1],[-14,-4],[-6,-9],[5,-10],[13,-6],[16,2],[9,9],[-5,8]],"ideal":153},{"id":"round","name":"丸石","initial":0.94,"hop":1.16,"irregular":0,"cap":43,"drag":0.659,"desc":"安定した大きな跳躍。入力間隔が長い。","color":"#9da58d","points":[[-14,0],[-10,-9],[0,-12],[11,-8],[14,0],[9,9],[-3,11],[-13,6]],"ideal":153},{"id":"heavy","name":"重石","initial":1.07,"hop":0.87,"irregular":0.03,"cap":46,"drag":1.3354,"desc":"初速が高く、重い低空軌道を描く。","color":"#71787e","points":[[-16,1],[-12,-7],[3,-8],[15,-4],[17,4],[7,8],[-12,7]],"ideal":156},{"id":"shell","name":"貝殻石","initial":0.98,"hop":1.05,"irregular":0.13,"cap":44,"drag":0.7937,"desc":"軽い反発と、波のような高さの変化。","color":"#d7bdaa","points":[[-15,2],[-12,-7],[-2,-10],[9,-7],[16,1],[9,8],[-3,10],[-11,6]],"ideal":154},{"id":"jade","name":"翡翠石","initial":1.02,"hop":1.09,"irregular":0.04,"cap":46,"drag":0.9181,"desc":"滑らかな弧を描き、速度と高さのバランスが良い。","color":"#6ba791","points":[[-15,0],[-8,-7],[7,-8],[16,-1],[10,6],[-5,8]],"ideal":156},{"id":"shard","name":"欠片石","initial":1.05,"hop":0.94,"irregular":0.26,"cap":45,"drag":1.2413,"desc":"鋭い形で、跳躍の高低差が大きい。","color":"#b1a4b7","points":[[-16,5],[-4,-9],[4,-5],[12,-10],[16,2],[7,7],[-9,9]],"ideal":157},{"id":"white","name":"白石","initial":0.92,"hop":1.09,"irregular":0.05,"cap":42,"drag":0.6036,"desc":"初速は遅いが、自然減速が緩やか。","color":"#e3e3c9","points":[[-14,-1],[-8,-7],[6,-8],[14,-3],[15,2],[5,7],[-10,5]],"ideal":153},{"id":"ripple","name":"縞石","initial":1.01,"hop":1.02,"irregular":0.11,"cap":45,"drag":0.8932,"desc":"高低のリズムが交互に変化する石。","color":"#a58b7d","points":[[-16,1],[-9,-6],[4,-8],[16,-2],[17,3],[4,7],[-11,6]],"ideal":155}];
+const byId=id=>STONES.find(s=>s.id===id)||STONES[0];
+let selected=STONES[0],flightAge=0,landingAge=0,landingStart=0,clearTime=0,lastResult=null,shoreChoices=[],collectionReturn='shore',collectionPage=0,detailId=null;
+let collection={records:{}};
+try{const saved=JSON.parse(localStorage.getItem('skip-collection-v011')||'null');if(saved&&saved.records&&typeof saved.records==='object')for(const st of STONES){const r=saved.records[st.id];if(r&&Number.isFinite(r.best))collection.records[st.id]=r}}catch(e){}
+const usedCount=()=>STONES.filter(st=>collection.records[st.id]).length;
+const clearedCount=()=>STONES.filter(st=>collection.records[st.id]?.cleared).length;
+const unlocked=()=>usedCount()===STONES.length;
+const saveCollection=()=>{try{localStorage.setItem('skip-collection-v011',JSON.stringify(collection))}catch(e){}};
+function syncHeader(){best=collection.records[selected.id]?.best||0;$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name;$('stoneName').classList.toggle('hidden',usedCount()===0);}
+function dragVelocity(v,age,dt,st=selected){return Math.max(0,v*Math.pow(.985,dt)-DRAG*st.drag*age*age*age*age*dt)}
+function rockMarkup(st,shadow=false){const poly=st.points.map(([x,y])=>((x+19)/38*100).toFixed(1)+'% '+((y+14)/28*100).toFixed(1)+'%').join(',');return '<span class="rock-wrap"><span class="rock'+(shadow?' shadow':'')+'" style="--shape:polygon('+poly+');--rock:'+st.color+'"></span></span>'}
+function showPanel(markup){ov.innerHTML=markup;ov.classList.remove('hidden');syncHeader()}
+function chooseStones(){let pool=STONES.slice(),picks=[];const unseen=pool.filter(st=>!collection.records[st.id]);if(unseen.length){const st=unseen[Math.floor(Math.random()*unseen.length)];picks.push(st);pool=pool.filter(x=>x!==st)}
+ while(picks.length<3){const weights=pool.map(st=>collection.records[st.id]?1:3),total=weights.reduce((a,b)=>a+b,0);let r=Math.random()*total,i=0;while(i<weights.length-1&&r>=weights[i]){r-=weights[i];i++}picks.push(pool.splice(i,1)[0])}
+ for(let i=picks.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[picks[i],picks[j]]=[picks[j],picks[i]]}return picks;
+}
+function readyWith(st){selected=st;reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden');syncHeader()}
+function showShore(fresh=true){mode='shore';if(fresh||shoreChoices.length!==3)shoreChoices=chooseStones();showPanel('<div class="glass shore"><h2>河原</h2><div class="collection-progress">使った石 '+usedCount()+' / '+STONES.length+'</div><div class="stone-grid">'+shoreChoices.map((st,i)=>'<button class="stone-card" id="pick'+i+'" aria-label="石 '+(i+1)+'">'+rockMarkup(st,true)+'<span>？</span></button>').join('')+'</div><div class="actions"><button class="secondary" id="openBook">石図鑑'+(unlocked()?'・自由選択':'')+'</button></div></div>');shoreChoices.forEach((st,i)=>$('pick'+i).onclick=()=>readyWith(st));$('openBook').onclick=openCollection;}
+function openCollection(){if(!usedCount()||['flying','charging','landing','collection'].includes(mode))return;collectionReturn=mode;mode='collection';collectionPage=Math.floor(STONES.indexOf(selected)/6);detailId=collection.records[selected.id]?selected.id:STONES.find(st=>collection.records[st.id])?.id;renderCollection()}
+function renderCollection(){const page=STONES.slice(collectionPage*6,collectionPage*6+6),st=detailId?byId(detailId):null,r=st&&collection.records[st.id];
+ const detail=r?'<b>'+st.name+'</b><p>'+st.desc+'</p><p class="statline">初速 '+Math.round(st.initial*100)+'%　反発 '+Math.round(st.hop*100)+'%　時間抵抗 '+Math.round(st.drag*100)+'%</p><p class="statline">最長 '+r.best.toFixed(1)+'m'+(r.cleared?'　CLEAR '+r.bestTime.toFixed(2)+'秒　PERFECT '+r.bestPerfect+'%　最少 '+r.minSkips+'回':'')+'</p>':'<p>未使用の石</p>';
+ showPanel('<div class="glass"><h2>石図鑑</h2><div class="collection-progress">'+usedCount()+' / '+STONES.length+' 使用　·　'+clearedCount()+' / '+STONES.length+' CLEAR</div><div class="stone-grid">'+page.map(st=>{const r=collection.records[st.id];return '<button class="stone-card '+(st.id===detailId?'active':'')+'" id="book-'+st.id+'">'+rockMarkup(st,!r)+'<span>'+(r?st.name:'？')+'</span><small>'+(r?(r.cleared?'CLEAR':r.best.toFixed(1)+'m'):'未使用')+'</small></button>'}).join('')+'</div><div class="detail">'+detail+'</div><div class="pagination"><button class="secondary" id="bookPrev" '+(collectionPage===0?'disabled':'')+'>‹</button><span>'+ (collectionPage+1)+' / 2</span><button class="secondary" id="bookNext" '+(collectionPage===1?'disabled':'')+'>›</button></div><div class="actions"><button class="secondary" id="bookBack">戻る</button>'+(unlocked()&&r?'<button id="bookUse">この石で投げる</button>':'<span class="collection-progress">'+(unlocked()?'石を選択':'全種類使用で自由選択')+'</span>')+'</div></div>');
+ page.forEach(st=>$('book-'+st.id).onclick=()=>{detailId=st.id;renderCollection()});$('bookPrev').onclick=()=>{collectionPage=0;detailId=null;renderCollection()};$('bookNext').onclick=()=>{collectionPage=1;detailId=null;renderCollection()};$('bookBack').onclick=()=>{if(collectionReturn==='shore')showShore(false);else if(collectionReturn==='over'){mode='over';renderResult()}else {mode='ready';ov.innerHTML='';ov.classList.add('hidden');syncHeader()}};if(unlocked()&&r)$('bookUse').onclick=()=>readyWith(st);
+}
+$('collection').onclick=()=>{if(mode==='collection')return;openCollection()};syncHeader();
+
 // All sound is synthesized locally. Octave-weighted notes share one splash signature.
 let master=null,compressor=null,noiseBuffer=null,ambience=null;
 function audioInit(){if(!sound)return;try{
@@ -104,12 +136,12 @@ function approachUpdate(){
   // soft smoothing so there is no audible exact timing marker or beep.
   const u=active?clamp(1-contactETA()/.48,0,1):0;
   const rise=u*u*(3-2*u);
-  const color=360*Math.pow(3.9,Math.min(.92,rise));
-  const volume=active?.085*rise:0;
+  const color=280*Math.pow(2.7,Math.min(.92,rise));
+  const volume=active?.026*rise*(1-.4*Math.pow(u,6)):0;
   approach.filter.frequency.setTargetAtTime(color,t,.045);
   approach.gain.gain.setTargetAtTime(volume,t,.047);
-  approach.osc.frequency.setTargetAtTime(270*Math.pow(3.2,Math.min(.92,rise)),t,.052);
-  approach.whistle.gain.setTargetAtTime(active?.013*rise:0,t,.055);
+  approach.osc.frequency.setTargetAtTime(240*Math.pow(2.1,Math.min(.92,rise)),t,.052);
+  approach.whistle.gain.setTargetAtTime(active?.003*rise*(1-.4*Math.pow(u,6)):0,t,.055);
  }catch(e){}
 }
 
@@ -133,26 +165,26 @@ new ResizeObserver(resize).observe(stage);resize();
 const wave=(x,t)=>.20*Math.sin(x*.54-t*2.0)+.10*Math.sin(x*1.12+t*1.45)+.07*Math.sin(x*.23-t*.8);
 const slope=(x,t)=>(wave(x+.12,t)-wave(x-.12,t))/.24;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function reset(){zoom=1;attempted=false;chain=0;goal=100;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 100 m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
+function reset(){zoom=1;attempted=false;chain=0;goal=50;flightAge=0;landingAge=0;clearTime=0;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 50 m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
 const powerAt=ms=>1-Math.abs(1-((Math.max(0,ms)/1050)%2));
-function begin(){reset();mode='charging';chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
-function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=16+charge*12;topSpeed=stone.vx;stone.vy=1.9+charge*.8;stone.y=1.2;mode='flying';btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(pitch(0)/2,.11,.065,'sawtooth');if(charge>=.92){say("MAX POWER!");tone(pitch(4),.12,.04,'square')}}
-function inputDown(e){if(e.target?.closest?.("#sound,#copyResult,#retryResult"))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready'||mode==='over')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;if(age<=.30){settle(age<=.08?'PERFECT':age<=.18?'GOOD':'LATE');}return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'EARLY';if(grade==='EARLY'){say('EARLY');tone(170,.065,.023,'sine',120)}}}
+function begin(){reset();mode='charging';syncHeader();chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
+function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=(16+charge*12)*selected.initial;flightAge=0;time=0;topSpeed=stone.vx;stone.vy=1.9+charge*.8;stone.y=1.2;mode='flying';syncHeader();btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(pitch(0)/2,.11,.065,'sawtooth');if(charge>=.92){say("MAX POWER!");tone(pitch(4),.12,.04,'square')}}
+function inputDown(e){if(e.target?.closest?.("button")||!["ready","charging","flying"].includes(mode))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;if(age<=.30){settle(age<=.08?'PERFECT':age<=.18?'GOOD':'LATE');}return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'EARLY';if(grade==='EARLY'){say('EARLY');tone(170,.065,.023,'sine',120)}}}
 function inputUp(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging')launch()}
-function cancel(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging'){mode='ready';ov.classList.remove('hidden');btn.textContent='長押しでチャージ';$('hint').textContent='離すと投げる';charge=0;}}
+function cancel(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging'){mode='ready';syncHeader();ov.classList.remove('hidden');btn.textContent='長押しでチャージ';$('hint').textContent='離すと投げる';charge=0;}}
 for(const el of [document.querySelector('main')]){el.addEventListener('pointerdown',inputDown);el.addEventListener('pointerup',inputUp);el.addEventListener('pointercancel',cancel);el.addEventListener('contextmenu',e=>e.preventDefault())}
 window.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();inputDown(e)}});window.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();inputUp(e)}});window.addEventListener('blur',()=>{holdId=null;if(mode==='charging')launch()});
 function burst(x,y,quality){ripples.push({x,y,t:0,quality});for(let i=0;i<18+quality*10+speedTier()*7;i++){particles.push({x,y,vx:(Math.random()-.5)*6,vy:Math.random()*4+1,age:0,life:.35+Math.random()*.5,r:1+Math.random()*2})}}
 function say(s){feedback.textContent=s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'||s==='EARLY'||s==='LATE'?'#ffad9e':'#f1f9f6';flash=0.65}
 function speedAfter(v,favorable,grade){
  const perfect=grade==='PERFECT',good=grade==='GOOD',late=grade==='LATE';
- return Math.min(45,v*(perfect?1.05:good?.97:late?.85:.70));
+ return Math.min(selected.cap,v*(perfect?1.05:good?.97:late?.85:.70));
 }
 function settle(result){
  const p=pending;if(!p)return;pending=null;
  const good=result==='PERFECT'||result==='GOOD',late=result==='LATE';
  const decay=Math.pow(.985,Math.max(0,clock-p.at));
- stone.vx=speedAfter(p.v,p.favorable,result)*decay;settledCount++;if(result==='PERFECT')perfectCount++;topSpeed=Math.max(topSpeed,stone.vx);
+ stone.vx=clamp(stone.vx+(speedAfter(p.v,p.favorable,result)-p.v)*decay,0,selected.cap);settledCount++;if(result==='PERFECT')perfectCount++;topSpeed=Math.max(topSpeed,stone.vx);
  if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple){p.ripple.quality=1;p.ripple.t=0}}
  else{chain=0;say(late?'LATE':p.early?'MISS':'SKIP');missSound(late)}
  if(stone.vx<5&&!good)finish();
@@ -165,7 +197,7 @@ function hit(){
  // Late inputs modify only horizontal speed; keep the rebound continuous.
  const heightSpeed=good?speedAfter(v,favorable,result):v;
  const heightFactor=1+.5*clamp(heightSpeed/45,0,1);
- stone.vy=Math.max(2.35,(good?2.8:2.15)*favorable)*Math.sqrt(heightFactor);
+ stone.vy=Math.max(2.35,(good?2.8:2.15)*favorable)*Math.sqrt(heightFactor)*selected.hop*(1+selected.irregular*Math.sin((skips-1)*2.4+stone.x*.5));
  stone.y=wave(stone.x,time)+.08;
  impact=clock;buffer=-99;
  burst(stone.x,stone.y,good?1:0);
@@ -173,18 +205,42 @@ function hit(){
  attempted=false;grade='';
  if(good)settle(result);else if(pending.early)settle('MISS');
 }
-function finish(){mode='over';shown=stone.x;const record=shown>best;if(record){best=shown;try{localStorage.setItem('skip-best-v1',best)}catch(e){}}$('best').textContent=best.toFixed(1);$('distance').textContent=shown.toFixed(1);btn.textContent='長押しでリトライ';$('hint').textContent='長押しで、もう一度';const rate=settledCount?Math.round(100*perfectCount/settledCount):0;const resultText='水切り SKIP 0.10 | '+shown.toFixed(1)+' m | 最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s | PERFECT '+rate+'% | MAX '+maxChain+' CHAIN';ov.innerHTML='<div class="glass"><h2>'+(record?'新記録！':'RESULT')+'</h2><strong>'+shown.toFixed(1)+' m</strong><p>最高速度 '+(topSpeed*FLIGHT_RATE).toFixed(1)+' m/s<br>PERFECT '+rate+'% · MAX '+maxChain+' CHAIN<br>'+skips+' SKIPS</p><button id="retryResult">↻ リトライ</button><button id="copyResult">結果コピー</button></div>';$('retryResult').onclick=()=>{reset();mode='ready';ov.innerHTML='';ov.classList.add('hidden')};$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(resultText+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};ov.classList.remove('hidden');tone(pitch(0)/2,.35,.08,'sine')}
+function finish(cleared=false){
+ mode='over';shown=cleared?BANK:Math.min(BANK,stone.x);if(pending){settledCount++;pending=null}
+ const rate=settledCount?Math.round(100*perfectCount/settledCount):0,timeTaken=cleared?clearTime:flightAge/FLIGHT_RATE;
+ const old=collection.records[selected.id],first=!old,record=!old||shown>old.best,firstClear=cleared&&!old?.cleared;
+ const r=old||{best:0,cleared:false,attempts:0};r.attempts++;r.best=Math.max(r.best,shown);
+ if(cleared){r.cleared=true;r.bestTime=Math.min(r.bestTime??Infinity,timeTaken);r.bestPerfect=Math.max(r.bestPerfect??0,rate);r.minSkips=Math.min(r.minSkips??Infinity,skips)}
+ collection.records[selected.id]=r;saveCollection();
+ lastResult={stone:selected.name,shown,cleared,timeTaken,rate,skips,maxChain,topSpeed,record,first,firstClear};
+ $('distance').textContent=shown.toFixed(1);syncHeader();renderResult();if(!cleared)tone(pitch(0)/2,.35,.08,'sine');
+}
+function renderResult(){
+ const r=lastResult;if(!r){showShore();return}
+ const title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
+ const text='水切り SKIP 0.11 | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ showPanel('<div class="glass"><div class="result-name">'+r.stone+(r.first?' · 図鑑登録！':'')+'</div><h2>'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">/ 150 m</small></strong><div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p><div class="actions"><button id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button></div></div>');
+ $('retryResult').onclick=()=>showShore(true);$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
+}
+function beginLanding(previousX,dt){
+ clearTime=(flightAge-dt+dt*clamp((BANK-previousX)/Math.max(.0001,stone.x-previousX),0,1))/FLIGHT_RATE;
+ mode='landing';landingAge=0;landingStart=stone.y;stone.x=BANK;shown=BANK;$('distance').textContent='150.0';$('goal').textContent='対岸到達！';goalFlash=1.4;$('goalFlash').textContent='CLEAR!';comboFlash=.5;
+ if(pending){settledCount++;pending=null}
+ tone(pitch(7),.18,.08,'triangle');tone(pitch(4),.27,.055,'triangle',pitch(4),.13);tone(pitch(7),.35,.065,'triangle',pitch(7),.26);
+}
 function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
 if(mode==='flying'&&pending&&clock-pending.at>=.30*FLIGHT_RATE)settle('MISS');
-if(mode==='flying'){stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx*=Math.pow(.985,dt);let surface=wave(stone.x,time);
-if(stone.x>=goal){const reached=goal;goal+=100;goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';/* milestone: visual only */}
-if(stone.y<=surface){if(clock-impact<MIN_HOP){stone.y=surface+.08;}else{hit()}}
+if(mode==='landing'){landingAge+=dt;const u=clamp(landingAge/.48,0,1);stone.x=BANK+1.15*u;stone.y=landingStart*(1-u)+.30*u+.3*Math.sin(Math.PI*u);camera+=(stone.x-camera)*Math.min(1,dt*10);if(u>=1)finish(true)}
+if(mode==='flying'){flightAge+=dt;const previousX=stone.x;stone.x+=stone.vx*dt;stone.y+=stone.vy*dt;stone.vy-=12*dt;stone.vx=dragVelocity(stone.vx,flightAge,dt);let surface=wave(stone.x,time);
+if(stone.x>=BANK){beginLanding(previousX,dt)}else if(stone.vx<=0){finish(false)}else{
+if(stone.x>=goal&&goal<BANK){const reached=goal;goal=Math.min(BANK,goal+50);goalFlash=1.8;$('goalFlash').textContent=reached+' m 突破！';$('goal').textContent='次の目標 '+goal+' m';/* milestone: visual only */}
+if(stone.y<=surface){if(clock-impact<MIN_HOP){stone.y=surface+.08;}else{hit()}}}
 if(mode==='flying'){camera+=(stone.x-camera)*Math.min(1,dt*25);shown=stone.x;if(trail.length===0||clock-trail[trail.length-1].t>.024){trail.push({x:stone.x,y:stone.y,t:clock});if(trail.length>32)trail.shift()}}}
 for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=12*dt;p.age+=dt}particles=particles.filter(p=>p.age<p.life);for(let r of ripples)r.t+=dt;ripples=ripples.filter(r=>r.t<1.1)}
 function timingWindows(){return {perfect:.08*FLIGHT_RATE,good:.18*FLIGHT_RATE}}
 function contactPrediction(){
  let x=stone.x,y=stone.y,vx=stone.vx,vy=stone.vy,t=time;
- for(let i=1;i<=240;i++){t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx*=Math.pow(.985,1/120);
+ for(let i=1;i<=240;i++){t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx=dragVelocity(vx,flightAge+i/120,1/120);
  if(y<=wave(x,t)){if(clock+i/120-impact<MIN_HOP)y=wave(x,t)+.08;else return {eta:i/120,x,y:wave(x,t)};}}
  return {eta:2,x,y:wave(x,t)};
 }
@@ -200,8 +256,15 @@ ctx.strokeStyle='#c6fff0bb';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=
 for(let j=0;j<6;j++){ctx.strokeStyle='rgba(177,245,232,'+(.08+j*.012)+')';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=W;x+=6){let y=base+20+j*H*.061+Math.sin(x*.035+j*2+time*(.4+j*.08)+camera*.13)*4; x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
 for(let r of ripples){if(r.quality&&r.t<.38){ctx.strokeStyle='rgba(255,240,166,'+(1-r.t/.38)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx(r.x),sy(r.y),18+r.t*90,0,Math.PI*2);ctx.stroke()}ctx.strokeStyle='rgba(230,255,246,'+(1-r.t/1.1)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx(r.x),sy(wave(r.x,time))+2,3+r.t*54,2+r.t*6,0,0,Math.PI*2);ctx.stroke()}
 for(let p of particles){ctx.fillStyle='rgba(221,255,250,'+(1-p.age/p.life)+')';ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),p.r,0,Math.PI*2);ctx.fill()}
+// Near the finish, the real shore enters from the right; no extra obstacle.
+const bankX=sx(BANK);if(bankX<W+100){
+ const edge=sy(.28);ctx.save();ctx.fillStyle='#837c62';ctx.beginPath();ctx.moveTo(bankX,edge);ctx.lineTo(bankX+scale*.8,edge-10);ctx.lineTo(W+100,edge-11);ctx.lineTo(W+100,H);ctx.lineTo(bankX-scale*.15,H);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#b8aa82';ctx.beginPath();ctx.moveTo(bankX,edge);ctx.lineTo(bankX+scale*.8,edge-10);ctx.lineTo(W+100,edge-11);ctx.lineTo(W+100,edge+15);ctx.lineTo(bankX,edge+8);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#526d51';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(bankX+scale*.8,edge-10);ctx.lineTo(W+100,edge-11);ctx.stroke();
+ const bx=bankX+12,by=edge-85;ctx.strokeStyle='#34524c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx,edge);ctx.stroke();ctx.fillStyle='#ffe292';ctx.fillRect(bx,by,70,32);ctx.fillStyle='#234341';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('150 m',bx+35,by+20);ctx.restore()
+}
 // Distance gates: tall alternating orange posts, visible even when water and sky are similar colors.
-for(let m=Math.max(100,Math.ceil((camera-W/scale)/100)*100);m<=camera+W/scale;m+=100){
+for(let m=50;m<BANK;m+=50){
  const x=sx(m),y=sy(wave(m,time));if(x<-65||x>W+65)continue;
  const top=Math.max(45,H*.19),bottom=Math.min(H-10,y+25);
  ctx.save();ctx.globalAlpha=m < goal ? .80 : 1;ctx.strokeStyle='#163b49';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();
@@ -221,7 +284,7 @@ if(mode==='flying'){const prediction=contactPrediction(),px=sx(prediction.x),py=
 const tier=mode==='flying'?speedTier():0;
 if(tier>=2){ctx.save();ctx.strokeStyle=tier===3?'#e5fbff55':'#ffe7a344';ctx.lineWidth=1.5;for(let i=0;i<12;i++){let xx=((i*97-time*stone.vx*15)%W+W)%W,yy=(i*71)%H;if(Math.abs(yy-sy(stone.y))<85)continue;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-25-tier*13,yy+2);ctx.stroke()}ctx.restore()}
 for(let p of trail){let a=clamp(1-(clock-p.t)/.8,0,1);ctx.save();ctx.globalAlpha=a*(tier?.8:.6);ctx.fillStyle=tier===3?'hsl('+((p.t*250)%360)+',95%,70%)':tier===2?'#ffd66a':tier===1?'#b9f5ff':'#fff5cf';if(tier){ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=5+tier*2}ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),2*a+1+tier*a,0,Math.PI*2);ctx.fill();ctx.restore()}
-if(mode!=='over'){let x=sx(stone.x),y=sy(stone.y);let eta=mode==='flying'?contactETA():9;let near=eta<=timingWindows().good;ctx.save();ctx.translate(x,y);ctx.scale(zoom,zoom);ctx.rotate(mode==='flying'?clamp(-stone.vy*.06,-.4,.4):-.15);ctx.fillStyle='#203f48';ctx.beginPath();ctx.ellipse(0,0,15,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4d6a1';ctx.beginPath();ctx.ellipse(-1,-2,14,5,0,Math.PI,Math.PI*2);ctx.fill();ctx.restore();
+if(['ready','charging','flying','landing'].includes(mode)){let x=sx(stone.x),y=sy(stone.y);let eta=mode==='flying'?contactETA():9;let near=eta<=timingWindows().good;ctx.save();ctx.translate(x,y);ctx.scale(zoom,zoom);ctx.rotate(mode==='flying'?clamp(-stone.vy*.06,-.4,.4):-.15);ctx.fillStyle='#203f48';ctx.beginPath();selected.points.forEach(([a,b],i)=>i?ctx.lineTo(a,b+.8):ctx.moveTo(a,b+.8));ctx.closePath();ctx.fill();ctx.fillStyle=selected.color;ctx.beginPath();selected.points.forEach(([a,b],i)=>i?ctx.lineTo(a*.95,b*.9-1):ctx.moveTo(a*.95,b*.9-1));ctx.closePath();ctx.fill();ctx.strokeStyle='#f1e5d780';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(selected.points[0][0]*.7,selected.points[0][1]-1);ctx.lineTo(-4,-3);ctx.lineTo(7,-4);ctx.stroke();ctx.restore();
 if(mode==='flying'){
  const target=25*zoom,r=ringRadius(eta);
  ctx.lineWidth=2;ctx.strokeStyle='#183e51cc';ctx.beginPath();ctx.arc(x,y,target,0,Math.PI*2);ctx.stroke();
@@ -239,7 +302,7 @@ if(mode==='charging'){
 if(comboFlash>0){ctx.save();ctx.strokeStyle='rgba(255,237,155,'+Math.min(.9,comboFlash*2)+')';ctx.lineWidth=5;ctx.shadowColor='#ffeb8a';ctx.shadowBlur=18;ctx.strokeRect(3,3,W-6,H-6);ctx.restore()}
 if(mode==='flying'){
  $('distance').textContent=shown.toFixed(1);
- const remaining=Math.max(0,Math.ceil(goal-stone.x));$('goal').textContent='次の目標 '+goal+' m'+(remaining<=35?' / あと '+remaining+' m':'');$('goal').classList.toggle('approach',remaining<=35);
+ const remaining=Math.max(0,Math.ceil(goal-stone.x));$('goal').textContent=(goal===BANK?'対岸 150 m':'次の目標 '+goal+' m')+(remaining<=35?' / あと '+remaining+' m':'');$('goal').classList.toggle('approach',remaining<=35);
 }else{$('goal').classList.remove('approach')}
 const fx=clamp(sx(stone.x),Math.min(W/2,feedback.offsetWidth/2+8),Math.max(W/2,W-feedback.offsetWidth/2-8));
 const ring=mode==='flying'?ringRadius(contactETA()):31;
@@ -247,5 +310,5 @@ const fy=clamp(sy(stone.y)-ring-9,38,H-15);
 feedback.style.left=fx+'px';feedback.style.top=fy+'px';feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));
 $('goalFlash').style.opacity=String(mode==='over'?0:Math.min(1,goalFlash*3));
 }
-function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();approachUpdate();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='landing'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();approachUpdate();requestAnimationFrame(frame)}if(usedCount()>0)showShore(true);requestAnimationFrame(frame);
 </script></body></html>
