@@ -1,0 +1,4 @@
+BGM: 跳弾エンドレス
+User-provided original AI-generated music, created using ACE-Step v1.5 XL and authorized by the game owner for use in MIZUKIRI.
+ACE Music terms (section 4.2): https://acemusic.ai/terms/
+Audio stream copied without re-encoding; embedded cover artwork and private metadata removed.

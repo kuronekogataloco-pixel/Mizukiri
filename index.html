@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.14</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.15</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
 #goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
@@ -13,9 +13,19 @@ header h1{font-size:clamp(18px,5.4vw,24px);white-space:nowrap}header .tools{disp
 @media(max-height:640px){.shore .detail{height:108px;min-height:108px}.ability-stats{gap:1px 5px;font-size:10px}.detail p{font-size:11px}.shore .rock-wrap{height:48px}}
 .mode-picker{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:9px 0}.overlay .mode-picker button{font-size:12px;padding:7px}.mode-picker button[aria-pressed="true"]{background:#ffdf91;color:#193a41;border:1px solid #ffdf91}.award-list{display:grid;gap:5px;margin:9px 0;text-align:left}.award{display:flex;align-items:center;gap:10px;background:#214653;border-radius:9px;padding:8px 10px;min-height:45px}.award .medal{color:#ffdc83;font-size:21px;width:26px;flex:none;text-align:center}.award b{display:block;font-size:13px}.award small{display:block;font-size:11px;color:#bcdbd9}.award.locked{opacity:.57}.award-notice{margin:5px 0;color:#ffe399;font-size:12px;font-weight:700}.overlay .glass{overflow-y:auto;overscroll-behavior:contain}.overlay .glass .actions button{font-size:12px}.hud .best{white-space:nowrap}#stoneName{overflow:hidden;text-overflow:ellipsis;max-width:48vw}
 @media(max-height:640px){.mode-picker{margin:5px 0}.award{min-height:35px;padding:4px 8px}.award-list{gap:3px;margin:5px 0}.award small{font-size:10px}.award-notice{margin:3px 0}}
-</style></head><body><main><header><h1>水切り <small>SKIP · 0.14</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="サウンド切り替え" aria-pressed="true">♪</button></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+/* Compact mixer: independent levels, master mute, touch-safe controls. */
+header{position:relative;z-index:8}
+#audioPanel{position:absolute;right:0;top:52px;width:min(292px,calc(100vw - 42px));background:#102f3df5;color:#ecfaf5;border:1px solid #78a8a9;border-radius:13px;padding:13px;box-shadow:0 8px 26px #071c2c88;z-index:9;touch-action:auto}
+#audioPanel .audioHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px;font-weight:700}
+#audioPanel button{border:1px solid #60898d;background:#234853;border-radius:8px;padding:6px 9px;font-size:12px;min-height:31px}
+#audioPanel .audioRow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;margin:11px 0 5px;font-size:12px}
+#audioPanel .audioRow output{font-variant-numeric:tabular-nums;color:#c5ece7}
+#audioPanel input[type=range]{grid-column:1 / -1;width:100%;height:27px;margin:0;accent-color:#ffe097;touch-action:pan-x}
+#audioPanel .audioTrack{font-size:10px;color:#aec8cc;overflow-wrap:anywhere;margin-top:3px}
+#audioPanel .mixerActions{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+</style></head><body><main><header><h1>水切り <small>SKIP · 0.15</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 50 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
-<div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
+<audio id="bgm" src="assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), c=$('scene'),ctx=c.getContext('2d'),stage=$('stage'),btn=$('action'),ov=$('overlay'),feedback=$('feedback');
@@ -107,11 +117,16 @@ $('collection').onclick=()=>{if(mode==='collection')return;openCollection()};syn
 
 // All sound is synthesized locally. Octave-weighted notes share one splash signature.
 let master=null,compressor=null,noiseBuffer=null,ambience=null,beatBus=null,beatVoices=new Set(),lastBeatAt=-Infinity;
+let bgmNode=null,bgmGain=null,bgmState='idle',bgmFadeStart=0,bgmFadeEnd=0,bgmPlayPending=false,bgmEpoch=0,bgmDuckUntil=0,lastBgmTarget=-1,panelOpen=false;
+const bgm=$('bgm');
+function loadVolume(key,fallback){try{const raw=localStorage.getItem(key);if(raw!==null&&raw!==undefined&&Number.isFinite(Number(raw)))return Math.max(0,Math.min(1,Number(raw)))}catch(e){}return fallback}
+let bgmLevel=loadVolume('skip-bgm-volume',.70),sfxLevel=loadVolume('skip-sfx-volume',.65);
 function audioInit(){if(!sound)return;try{
- if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.78;compressor=audio.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.004;compressor.release.value=.15;master.connect(compressor);compressor.connect(audio.destination);beatBus=audio.createGain();beatBus.gain.value=1;beatBus.connect(master);
+ if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();master=audio.createGain();master.gain.value=.78*sfxLevel;compressor=audio.createDynamicsCompressor();compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=3;compressor.attack.value=.004;compressor.release.value=.15;master.connect(compressor);compressor.connect(audio.destination);beatBus=audio.createGain();beatBus.gain.value=1;beatBus.connect(master);
+ try{bgmGain=audio.createGain();bgmGain.gain.value=0;bgmNode=audio.createMediaElementSource(bgm);bgmNode.connect(bgmGain);bgmGain.connect(compressor);bgm.volume=1}catch(e){bgmGain=null;bgmNode=null}
  noiseBuffer=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;}
  if(audio.state==='suspended')audio.resume().catch(()=>{});
- master.gain.setTargetAtTime(.78,audio.currentTime,.025);
+ master.gain.setTargetAtTime(.78*sfxLevel,audio.currentTime,.025);
 }catch(e){}}
 function tone(f,d=.13,v=.09,type='sine',end=f,delay=0,attack=.008,pan=0,bus=null){
  if(!sound||!audio||!master||v<.0002)return;try{const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain(),floor=.00005;
@@ -133,50 +148,52 @@ function splash(kind){
 }
 const speedTier=()=>stone.vx>=40?3:stone.vx>=33?2:stone.vx>=25?1:0;
 const pitch=n=>261.625565*Math.pow(2,[0,2,4,5,7,9,11,12][Math.max(0,Math.min(7,Math.floor(n)))]/12);
-// A procedural, event-driven rhythm section. Every note is synthesized here;
-// there is no prerecorded music or independent metronome to drift from the jumps.
-const rhythmScale=[0,2,4,5,7,9,11],rhythmChords=[[0,2,4],[5,0,2],[3,5,0],[4,6,1]],bassPatterns=[[0,0,2,0,0,2,1,0],[0,1,0,2,0,1,2,1],[0,2,1,0,2,1,0,2],[0,1,2,1,0,2,1,2]];
-function degreePitch(degree,oct=0){return 261.625565*Math.pow(2,Math.floor(degree/7)+oct+rhythmScale[(degree%7+7)%7]/12)}
+// The licensed music file supplies the melody, harmony and regular beat.
+// Success cues are short, dry, mostly unpitched water/percussion; no second tune.
 const musicTone=(f,d,v,type='sine',end=f,delay=0,attack=.004,pan=0)=>tone(f,d,v,type,end,delay,attack,pan,beatBus);
-function cutBeat(){if(!audio||!beatBus)return;try{const t=audio.currentTime;beatBus.gain.cancelScheduledValues(t);beatBus.gain.setTargetAtTime(0,t,.009);for(const o of beatVoices){try{o.stop(t+.035)}catch(e){}}if(ambience)ambience.pad.forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.02)})}catch(e){}}
+function cutBeat(){if(!audio||!beatBus)return;try{const t=audio.currentTime;beatBus.gain.cancelScheduledValues(t);beatBus.gain.setTargetAtTime(0,t,.009);for(const o of beatVoices){try{o.stop(t+.035)}catch(e){}}}catch(e){}}
 function percussionNoise(strength,hat){if(!sound||!audio||!beatBus||!noiseBuffer)return;try{
- const t=audio.currentTime,src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain(),d=hat?.042:.083;src.buffer=noiseBuffer;f.type=hat?'highpass':'bandpass';f.frequency.value=hat?4300:1750;f.Q.value=hat?.65:1.0;
+ const t=audio.currentTime,src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain(),d=hat?.045:.075;src.buffer=noiseBuffer;f.type=hat?'highpass':'bandpass';f.frequency.value=hat?3900:1650;f.Q.value=hat?.65:1.0;
  g.gain.setValueAtTime(.00005,t);g.gain.exponentialRampToValueAtTime(strength,t+.002);g.gain.exponentialRampToValueAtTime(.00005,t+d);src.connect(f);f.connect(g);g.connect(beatBus);beatVoices.add(src);src.onended=()=>{beatVoices.delete(src);src.disconnect();f.disconnect();g.disconnect()};src.start(t,Math.random()*2);src.stop(t+d+.01)
  }catch(e){}}
 function strike(n,perfect){
- if(!sound||!audio||!beatBus)return;
- const t=audio.currentTime,gap=Number.isFinite(lastBeatAt)?clamp(t-lastBeatAt,.15,1.1):.55;lastBeatAt=t;
+ if(!sound||!audio||!beatBus||sfxLevel===0)return;
+ const t=audio.currentTime,amp=perfect?1:.61;
  beatBus.gain.cancelScheduledValues(t);beatBus.gain.setTargetAtTime(1,t,.004);
- const section=n<4?0:n<8?1:n<16?2:n<32?3:n<64?4:5;
- const beat=n%8,bar=Math.floor(n/8),chord=rhythmChords[bar%4],pattern=bassPatterns[(bar+Math.floor(section/2))%4],degree=chord[pattern[beat]],root=chord[0];
- const amp=perfect?1:.57,accent=beat===0||beat===4,back=beat%4===2,tail=Math.min(.22,gap*.61);
- // Punchy original water-strike signature persists at all combo levels.
- musicTone(accent?156:126,accent?.15:.105,amp*(accent?.19:.135),'sine',49,0,.002);
- musicTone(perfect?920:560,.047,amp*.047,'triangle',perfect?920:560,0,.002);
- percussionNoise(amp*(back?.092:.052),false);splash(perfect?'PERFECT':'GOOD');
- // Harmonic bass and a changing eight-beat orchestration: not a fixed eight-note loop.
- if(section>=1)musicTone(degreePitch(beat%2?degree:root,-2),tail,amp*(section>=3?.082:.06),'triangle',degreePitch(beat%2?degree:root,-2),0,.007);
- if(section>=2){
-  const melodic=chord[(beat+bar)%3]+(beat===7?7:0),f=degreePitch(melodic,0);
-  musicTone(f,tail*.85,amp*.050,'triangle',f,0,.003,beat%2?.23:-.23);
-  if(beat%2||section>=4)percussionNoise(amp*.035,true);
- }
- if(section>=3){
-  // Octave-weighted tone keeps the sensation of ascent without harsh pitch jumps.
-  const degree=(n+Math.floor(n/7)+Math.floor(n/13))%7,voices=[];let norm=0;
-  for(let oct=-2;oct<=2;oct++){const f=degreePitch(degree,oct),w=Math.exp(-.5*Math.pow(Math.log2(f/495)/.92,2));voices.push([f,w]);norm+=w}
-  for(const [f,w] of voices)musicTone(f,Math.max(.068,tail*.70),amp*.045*w/norm,'sine',f,0,.006);
-  if(accent)for(const d of chord)musicTone(degreePitch(d,-1),tail,amp*.025,'triangle',degreePitch(d,-1),0,.012);
- }
- if(section>=4){
-  const f=degreePitch(chord[(beat+1)%3],1);
-  musicTone(f,tail*.54,amp*.035,'sine',f,0,.004,beat%2?-.45:.45);
-  if(back)musicTone(76,.14,amp*.065,'triangle',46,0,.004);
- }
- if(section>=5&&beat%2===0){const f=degreePitch(chord[(bar+beat)%3],0);musicTone(f,tail*.86,amp*.024,'triangle',f,0,.011,-.65);musicTone(f*2,tail*.62,amp*.021,'sine',f*2,0,.009,.65)}
- if(n>=128&&(beat===2||beat===6)){const f=degreePitch(chord[(bar+beat)%3],-1);musicTone(f,tail*.75,amp*.024,'sine',f,0,.012,beat===2?-.45:.45)}
+ musicTone(perfect?150:125,.071,amp*.065,'sine',60,0,.002);
+ musicTone(perfect?1260:680,.035,amp*.036,'triangle',perfect?940:590,0,.002);
+ percussionNoise(amp*(.048+.008*Math.min(4,Math.floor(n/12))),false);splash(perfect?'PERFECT':'GOOD');
+ if(perfect&&n>=7&&((n+1)%8===0))percussionNoise(.043,true);
+ if(perfect&&n>=31&&((n+1)%32===0))musicTone(104,.105,.041,'sine',54,0,.003);
+ if(perfect)bgmDuckUntil=performance.now()+95;
 }
-function missSound(){cutBeat();lastBeatAt=-Infinity;splash('MISS');tone(138,.24,.068,'sine',47,0,.006);tone(83,.30,.028,'triangle',53,0,.018)}
+function missSound(){cutBeat();splash('MISS');tone(138,.24,.068,'sine',47,0,.006);tone(83,.30,.028,'triangle',53,0,.018)}
+// Media element playback is started from the release gesture, not from the render loop.
+// Independent WebAudio gains keep BGM and effects volume controls effective on mobile.
+function setBgmTarget(value,tc=.06){value=Math.max(0,Math.min(1,value));if(bgmGain&&audio){if(Math.abs(lastBgmTarget-value)>.003||value===0&&lastBgmTarget!==0){lastBgmTarget=value;try{bgmGain.gain.setTargetAtTime(value,audio.currentTime,tc)}catch(e){bgmGain.gain.value=value}}}else {try{bgm.volume=value}catch(e){}}}
+function ordinaryBgmTarget(){return sound&&!document.hidden?bgmLevel*.78:0}
+function ensureBgmPlaying(){if(bgmState!=='playing'||!sound||document.hidden||bgmLevel<=0||bgmPlayPending||!bgm.paused)return;
+ const epoch=bgmEpoch;bgmPlayPending=true;try{const p=bgm.play();if(p&&typeof p.then==='function')p.then(()=>{if(epoch===bgmEpoch)bgmPlayPending=false;if(bgmState==='idle'||!sound||document.hidden||bgmLevel<=0)bgm.pause()}).catch(()=>{if(epoch===bgmEpoch)bgmPlayPending=false});else bgmPlayPending=false}catch(e){bgmPlayPending=false}
+}
+function stopBgm(){bgmEpoch++;bgmState='idle';bgmPlayPending=false;bgmDuckUntil=0;bgmFadeStart=bgmFadeEnd=0;setBgmTarget(0,.025);try{bgm.pause();bgm.currentTime=0}catch(e){}}
+function startBgm(){stopBgm();bgmState='playing';setBgmTarget(ordinaryBgmTarget(),.07);ensureBgmPlaying()}
+function fadeBgm(){if(bgmState!=='playing')return;bgmState='fading';bgmFadeStart=performance.now();bgmFadeEnd=bgmFadeStart+580;lastBgmTarget=-1;
+ if(!sound||document.hidden||bgm.paused){stopBgm();return}setBgmTarget(0,.13)}
+function updateBgm(){const now=performance.now();if(bgmState==='fading'){if(now>=bgmFadeEnd){stopBgm();return}if(!bgmGain)setBgmTarget(ordinaryBgmTarget()*Math.max(0,(bgmFadeEnd-now)/(bgmFadeEnd-bgmFadeStart)));return}
+ if(bgmState==='playing'){setBgmTarget(ordinaryBgmTarget()*(now<bgmDuckUntil?.90:1),.048)}}
+function applyAudioLevels(){if(master&&audio)master.gain.setTargetAtTime(sound&&!document.hidden?.78*sfxLevel:0,audio.currentTime,.035);
+ if(!sound||bgmLevel===0||document.hidden){setBgmTarget(0,.025);try{bgm.pause()}catch(e){}if(bgmState==='fading')stopBgm()}
+ else if(bgmState==='playing'){setBgmTarget(ordinaryBgmTarget(),.05);ensureBgmPlaying()}
+}
+function setPanel(open){panelOpen=open;$('audioPanel').classList.toggle('hidden',!open);$('sound').setAttribute('aria-expanded',String(open))}
+function saveAudio(){try{localStorage.setItem('skip-audio',sound?'on':'off');localStorage.setItem('skip-bgm-volume',String(bgmLevel));localStorage.setItem('skip-sfx-volume',String(sfxLevel))}catch(e){}}
+function syncMixer(){const b=Math.round(bgmLevel*100),s=Math.round(sfxLevel*100);$('bgmVolume').value=String(b);$('sfxVolume').value=String(s);$('bgmValue').textContent=b+'%';$('sfxValue').textContent=s+'%';$('sound').textContent=sound?'♪':'×';$('audioMute').textContent=sound?'音声 ON':'音声 OFF';$('audioMute').setAttribute('aria-pressed',String(sound))}
+$('sound').onclick=()=>setPanel(!panelOpen);$('audioClose').onclick=()=>setPanel(false);
+$('audioMute').onclick=()=>{sound=!sound;if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
+$('bgmVolume').oninput=e=>{bgmLevel=Math.max(0,Math.min(1,Number(e.target.value)/100));if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
+$('sfxVolume').oninput=e=>{sfxLevel=Math.max(0,Math.min(1,Number(e.target.value)/100));if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sound&&audio&&audio.state==='suspended')audio.resume().catch(()=>{});applyAudioLevels()});
+syncMixer();
 function makeNoiseBed(type,hz,q){
  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain();source.buffer=noiseBuffer;source.loop=true;filter.type=type;filter.frequency.value=hz;filter.Q.value=q;gain.gain.value=0;source.connect(filter);filter.connect(gain);gain.connect(master);source.start();return {filter,gain};
 }
@@ -207,19 +224,15 @@ function approachUpdate(){
 
 function windUpdate(){
  if(!audio||!master||!noiseBuffer)return;try{const t=audio.currentTime;if(t-lastAmbience<.09)return;lastAmbience=t;
- if(!ambience)ambience={water:makeNoiseBed('lowpass',470,.65),wind:makeNoiseBed('bandpass',260,.7),pad:[makePad(130.8127825),makePad(196),makePad(261.625565)]};
+ if(!ambience)ambience={water:makeNoiseBed('lowpass',470,.65),wind:makeNoiseBed('bandpass',260,.7)};
  const live=sound&&!document.hidden,playing=live&&mode==='flying',k=playing?speedTier():0;
  const swell=.72+.28*Math.sin(t*.78)+.10*Math.sin(t*1.61);
  ambience.water.gain.gain.setTargetAtTime(live?.028*swell:0,t,.22);
  ambience.water.filter.frequency.setTargetAtTime(390+95*swell,t,.4);
  ambience.wind.gain.gain.setTargetAtTime(k*.009,t,.12);ambience.wind.filter.frequency.setTargetAtTime(260+k*260,t,.12);
- const depth=playing&&!(attempted&&grade==='MISS')?Math.min(1,Math.max(0,(chain-15)/48)):0;
- ambience.pad.forEach((g,i)=>g.gain.setTargetAtTime(depth*[.005,.003,.002][i]*(.87+.13*Math.sin(t*(.65+i*.19))),t,.55));
+ 
  }catch(e){}
 }
-function soundLabel(){$('sound').textContent=sound?'♪':'×';$('sound').setAttribute('aria-pressed',String(sound))}
-$('sound').onclick=()=>{sound=!sound;soundLabel();try{localStorage.setItem('skip-audio',sound?'on':'off')}catch(e){}if(sound){audioInit();tone(pitch(0),.09,.045,'triangle')}else if(master){master.gain.setTargetAtTime(0,audio.currentTime,.02)}};soundLabel();
-document.addEventListener('visibilitychange',()=>{if(master){master.gain.setTargetAtTime(sound&&!document.hidden?.78:0,audio.currentTime,.025)}});
 function resize(){let r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 new ResizeObserver(resize).observe(stage);resize();
 const baseWave=(x,t)=>.20*Math.sin(x*.54-t*2.0)+.10*Math.sin(x*1.12+t*1.45)+.07*Math.sin(x*.23-t*.8);
@@ -229,11 +242,11 @@ const nextGoal=m=>runMode==='course'?Math.min(BANK,m+50):m<300?300:m<500?500:m<1
 function visibleGates(center,span){if(runMode==='course')return [50,100];const gs=[150,300,500,1000];for(let m=Math.max(1500,Math.floor((center-span)/500)*500);m<=center+span+10;m+=500)gs.push(m);return gs}
 const slope=(x,t)=>(wave(x+.12,t)-wave(x-.12,t))/.24;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function reset(){cutBeat();lastBeatAt=-Infinity;zoom=1;attempted=false;chain=0;goal=runMode==='endless'?150:50;flightAge=0;landingAge=0;sinkingAge=0;clearTime=0;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 '+goal+' m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
+function reset(){stopBgm();setPanel(false);cutBeat();lastBeatAt=-Infinity;zoom=1;attempted=false;chain=0;goal=runMode==='endless'?150:50;flightAge=0;landingAge=0;sinkingAge=0;clearTime=0;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 '+goal+' m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
 const powerAt=ms=>1-Math.abs(1-((Math.max(0,ms)/1050)%2));
 function begin(){reset();mode='charging';syncHeader();chargeStart=performance.now();ov.classList.add('hidden');btn.textContent='離して投げる';$('hint').textContent='円が満ちる瞬間に離す';audioInit()}
-function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=(16+charge*12)*selected.initial;flightAge=0;time=0;topSpeed=stone.vx;stone.vy=(1.9+charge*.8)*Math.sqrt(selected.hop);stone.y=1.2;mode='flying';syncHeader();btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(pitch(0)/2,.11,.065,'sawtooth');if(charge>=.92){say("MAX POWER!");tone(pitch(4),.12,.04,'square')}}
-function inputDown(e){if(e.target?.closest?.("button")||!["ready","charging","flying"].includes(mode))return;if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready')begin();else if(mode==='flying'){if(pending){const age=(clock-pending.at)/FLIGHT_RATE;settle(age<=.08?'PERFECT':age<=.18?'GOOD':'MISS');return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'MISS';if(grade==='MISS'){say('MISS');cutBeat();}}}
+function launch(){if(mode!=='charging')return;charge=powerAt(performance.now()-chargeStart);stone.vx=(16+charge*12)*selected.initial;flightAge=0;time=0;topSpeed=stone.vx;stone.vy=(1.9+charge*.8)*Math.sqrt(selected.hop);stone.y=1.2;mode='flying';syncHeader();startBgm();btn.textContent='水面でタップ';$('hint').textContent='石の周囲の円が重なったらタップ';tone(104,.08,.045,'sine',56,0,.003);if(charge>=.92){say("MAX POWER!");tone(840,.05,.025,'triangle',540,0,.003)}}
+function inputDown(e){if(e.target?.closest?.("button,input,label,#audioPanel")||!["ready","charging","flying"].includes(mode))return;if(panelOpen){setPanel(false);if(mode!=="flying")return;}if(e.button!==undefined&&e.button!==0)return;if(e.cancelable)e.preventDefault();if(holdId!==null)return;holdId=e.pointerId??'key';try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}audioInit();if(mode==='ready')begin();else if(mode==='flying'){ensureBgmPlaying();if(pending){const age=(clock-pending.at)/FLIGHT_RATE;settle(age<=.08?'PERFECT':age<=.18?'GOOD':'MISS');return;}if(clock-impact<=.30*FLIGHT_RATE||attempted)return;attempted=true;const eta=contactETA()/FLIGHT_RATE;grade=eta<=.08?'PERFECT':eta<=.18?'GOOD':'MISS';if(grade==='MISS'){say('MISS');cutBeat();}}}
 function inputUp(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging')launch()}
 function cancel(e){if(holdId!==(e.pointerId??'key'))return;holdId=null;if(mode==='charging'){mode='ready';syncHeader();ov.classList.remove('hidden');btn.textContent='長押しでチャージ';$('hint').textContent='離すと投げる';charge=0;}}
 for(const el of [document.querySelector('main')]){el.addEventListener('pointerdown',inputDown);el.addEventListener('pointerup',inputUp);el.addEventListener('pointercancel',cancel);el.addEventListener('contextmenu',e=>e.preventDefault())}
@@ -272,9 +285,9 @@ function hit(){
  attempted=false;grade='';
  if(good)settle(result);else if(pending.early)settle('MISS');
 }
-function beginSinking(){mode='sinking';sinkingAge=0;sinkingStart=stone.y;stone.vx=0;stone.vy=0;shown=stone.x;$('distance').textContent=shown.toFixed(1);syncHeader();burst(stone.x,wave(stone.x,time),0)}
+function beginSinking(){fadeBgm();mode='sinking';sinkingAge=0;sinkingStart=stone.y;stone.vx=0;stone.vy=0;shown=stone.x;$('distance').textContent=shown.toFixed(1);syncHeader();burst(stone.x,wave(stone.x,time),0)}
 function finish(cleared=false){
- const endless=runMode==='endless',wasUnlocked=endlessUnlocked();
+ fadeBgm();const endless=runMode==='endless',wasUnlocked=endlessUnlocked();
  mode='over';shown=endless?stone.x:cleared?BANK:Math.min(BANK,stone.x);if(pending){settledCount++;pending=null}
  const rate=settledCount?Math.round(100*perfectCount/settledCount):0,timeTaken=cleared?clearTime:flightAge/FLIGHT_RATE;
  const records=endless?collection.endless:collection.records,old=records[selected.id],first=!knownStone(selected.id),record=!old||shown>old.best,firstClear=cleared&&!old?.cleared;
@@ -288,12 +301,12 @@ function finish(cleared=false){
 function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  const endless=r.runMode==='endless',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.14 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ const text='水切り SKIP 0.15 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
  showPanel('<div class="glass"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><h2>'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong><div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice">🏆 '+r.awards.slice(0,2).join(' / ')+(r.awards.length>2?' +'+(r.awards.length-2):'')+'</div>':'')+'<div class="actions"><button id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">🏆</button></div></div>');
  $('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
 function beginLanding(previousX,dt){
- cutBeat();
+ fadeBgm();cutBeat();
  clearTime=(flightAge-dt+dt*clamp((BANK-previousX)/Math.max(.0001,stone.x-previousX),0,1))/FLIGHT_RATE;
  mode='landing';landingAge=0;landingStart=stone.y;stone.x=BANK;shown=BANK;$('distance').textContent='150.0';$('goal').textContent='対岸到達！';goalFlash=1.4;$('goalFlash').textContent='CLEAR!';comboFlash=.5;
  if(pending){settledCount++;pending=null}
@@ -419,5 +432,5 @@ const fy=clamp(sy(stone.y)-ring-9,38,H-15);
 feedback.style.left=fx+'px';feedback.style.top=fy+'px';feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));
 $('goalFlash').style.opacity=String(mode==='over'?0:Math.min(1,goalFlash*3));
 }
-function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='landing'||mode==='sinking'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();approachUpdate();requestAnimationFrame(frame)}if(awardTrophies().length)saveCollection();if(usedCount()>0)showShore(true);requestAnimationFrame(frame);
+function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);zoom+=( (mode==='flying'||mode==='landing'||mode==='sinking'||mode==='over'?1.48:1)-zoom)*Math.min(1,elapsed*8);goalFlash=Math.max(0,goalFlash-elapsed);acc+=elapsed*(mode==='flying'?FLIGHT_RATE:1);prev=t;while(acc>=1/120){step(1/120);acc-=1/120}draw();windUpdate();approachUpdate();updateBgm();requestAnimationFrame(frame)}if(awardTrophies().length)saveCollection();if(usedCount()>0)showShore(true);requestAnimationFrame(frame);
 </script></body></html>
