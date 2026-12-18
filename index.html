@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.18</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.19</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
 #goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
@@ -38,10 +38,10 @@ header{position:relative;z-index:8}
 @keyframes hero-celebrate{0%{opacity:0;transform:translateY(5px) scale(.93)}12%{opacity:1}45%{opacity:1;transform:translateY(-8px) scale(1.07)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-height:640px){.result-heading.with-hero{min-height:86px}.clear-hero{height:85px;width:70px}.with-hero .result-copy strong{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.clear-hero .hero-anticipation{display:none}.clear-hero .hero-triumph{animation:none}}
-</style></head><body><main><header><h1>水切り <small>SKIP · 0.18</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+</style></head><body><main><header><h1>水切り <small>SKIP · 0.19</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 50 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <audio id="bgm" src="assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
-<script src="assets/hero-v018.js"></script><script>
+<script src="assets/hero-v018.js"></script><script src="assets/hero-motion-v019-a.js"></script><script src="assets/hero-motion-v019-b.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id), c=$('scene'),ctx=c.getContext('2d'),stage=$('stage'),btn=$('action'),ov=$('overlay'),feedback=$('feedback');
 let W=360,H=400,dpr=1,mode='ready',clock=0,time=0,charge=0,chargeStart=0,stone={x:0,y:1.2,vx:0,vy:0},camera=0,skips=0,best=0,buffer=-99,impact=-99,flash=0,particles=[],ripples=[],trail=[],sound=true,audio,prev=0,acc=0,shown=0,holdId=null;
@@ -363,7 +363,7 @@ function finish(cleared=false){
 function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  const endless=r.runMode==='endless',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.18 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ const text='水切り SKIP 0.19 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
  showPanel('<div class="glass"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><div class="result-heading'+(r.cleared&&heroReady()?' with-hero':'')+'"><div class="result-copy"><h2>'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong></div>'+(r.cleared?clearHeroMarkup():'')+'</div><div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice">🏆 '+r.awards.slice(0,2).join(' / ')+(r.awards.length>2?' +'+(r.awards.length-2):'')+'</div>':'')+'<div class="actions"><button id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">🏆</button></div></div>');
  $('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
@@ -498,7 +498,7 @@ function legacyDrawThrower(p){
 const HERO_FRAMES=(Array.isArray(window.MIZUKIRI_HERO)?window.MIZUKIRI_HERO:[]).map(f=>{const img=new Image();img.src=f.src;return {...f,img}});
 function heroReady(){return HERO_FRAMES.length===8&&HERO_FRAMES.every(f=>f.img.complete&&f.img.naturalWidth>0)}
 const heroChargeFrame=q=>q<.22?0:q<.78?1:2;
-function throwerPose(sx,sy,scale){
+function oldMotionPose(sx,sy,scale){
  if(!heroReady())return legacyThrowerPose(sx,sy,scale);
  const age=mode==='flying'?flightAge/FLIGHT_RATE:0,launching=mode==='flying';
  const frame=mode==='charging'?heroChargeFrame(charge):!launching?0:age<.018?heroChargeFrame(releasedCharge):age<.041?2:age<.108?3:age<.255?4:5;
@@ -511,7 +511,7 @@ function throwerPose(sx,sy,scale){
   hand=[anchor[0]+dx*Math.cos(angle)-dy*Math.sin(angle),anchor[1]+dx*Math.sin(angle)+dy*Math.cos(angle)];
  return {sprite:f,anchor,hand,k,h,angle,age,frame};
 }
-function drawThrower(p){
+function oldDrawThrower(p){
  if(!p)return;if(!p.sprite){legacyDrawThrower(p);return}
  const {sprite:f,anchor,k,h,angle}=p;
  if(anchor[0]<-h||anchor[0]>W+h)return;
@@ -519,6 +519,58 @@ function drawThrower(p){
  ctx.translate(...anchor);ctx.rotate(angle);
  ctx.shadowColor='rgba(210,241,255,.23)';ctx.shadowBlur=2;
  ctx.drawImage(f.img,-f.foot[0]*k,-f.foot[1]*k,f.w*k,f.h*k);ctx.restore();
+}
+
+// Twenty-four individually illustrated cels, with separately measured palms
+// and boot anchors. Atlases are predecoded; the simulation never depends on them.
+const MOTION_ATLASES=(Array.isArray(window.MIZUKIRI_MOTION)?window.MIZUKIRI_MOTION:[]).map(a=>{const img=new Image();img.src=a.src;return {img,frames:a.frames}});
+const MOTION_FRAMES=MOTION_ATLASES.flatMap(a=>a.frames.map(f=>({...f,img:a.img,atlas:true})));
+function motionReady(){return MOTION_FRAMES.length===24&&MOTION_ATLASES.every(a=>a.img.complete&&a.img.naturalWidth>0)}
+const heroBlendCanvas=document.createElement('canvas');heroBlendCanvas.width=388;heroBlendCanvas.height=280;
+const heroBlendCtx=heroBlendCanvas.getContext('2d'),heroBlendX=230,heroBlendY=253;
+function motionSequence(age,charging,power){
+ if(charging)return 10*clamp(power,0,1);
+ if(mode!=='flying')return 0;
+ const start=10*clamp(releasedCharge,0,1);
+ // Physics begins on the release gesture as before. Only the decorative
+ // arm sweep is completed during the original 45 ms visual transition.
+ if(age<.045)return start+(12-start)*smooth01(age/.045);
+ if(age<.245)return 12+6*smooth01((age-.045)/.20);
+ return 18+5*smooth01((age-.245)/.245);
+}
+function throwerPose(sx,sy,scale){
+ if(!motionReady())return oldMotionPose(sx,sy,scale);
+ const age=mode==='flying'?flightAge/FLIGHT_RATE:0,
+  position=clamp(motionSequence(age,mode==='charging',charge),0,23),
+  frame=Math.floor(position),f=MOTION_FRAMES[frame],next=MOTION_FRAMES[Math.min(23,frame+1)],
+  mix=frame===23?0:smooth01((position-frame-.12)/.76),
+  release=MOTION_FRAMES[12],base=sy(.45)+9,
+  // Frame 12's open palm coincides with the actual physical launch point.
+  k=(base-sy(1.2))/(release.foot[1]-release.hand[1]),
+  anchor=[sx(0)-(release.hand[0]-release.foot[0])*k,base],
+  h=MOTION_FRAMES[0].h*k,
+  dx=((f.hand[0]-f.foot[0])*(1-mix)+(next.hand[0]-next.foot[0])*mix)*k,
+  dy=((f.hand[1]-f.foot[1])*(1-mix)+(next.hand[1]-next.foot[1])*mix)*k;
+ return {sprite:f,next,mix,anchor,hand:[anchor[0]+dx,anchor[1]+dy],k,h,angle:0,age,frame,position};
+}
+function drawThrower(p){
+ if(!p?.sprite?.atlas){oldDrawThrower(p);return}
+ const {sprite:f,next,mix,anchor,k,h}=p;if(anchor[0]<-h||anchor[0]>W+h)return;
+ ctx.save();ctx.fillStyle='rgba(15,28,39,.20)';ctx.beginPath();ctx.ellipse(anchor[0]-h*.16,anchor[1]+1,h*.33,h*.04,0,0,Math.PI*2);ctx.fill();
+ ctx.translate(...anchor);ctx.shadowColor='rgba(210,241,255,.23)';ctx.shadowBlur=2;
+ const direct=s=>ctx.drawImage(s.img,s.x,s.y,s.w,s.h,-s.foot[0]*k,-s.foot[1]*k,s.w*k,s.h*k);
+ if(mix<=.015)direct(f);else if(mix>=.985)direct(next);else{
+  // Blend only neighboring poses, using a small transparent scratch surface
+  // anchored to the same planted boot, so the character never slides.
+  heroBlendCtx.clearRect(0,0,heroBlendCanvas.width,heroBlendCanvas.height);
+  heroBlendCtx.globalCompositeOperation='source-over';heroBlendCtx.globalAlpha=1-mix;
+  heroBlendCtx.drawImage(f.img,f.x,f.y,f.w,f.h,heroBlendX-f.foot[0],heroBlendY-f.foot[1],f.w,f.h);
+  heroBlendCtx.globalCompositeOperation='lighter';heroBlendCtx.globalAlpha=mix;
+  heroBlendCtx.drawImage(next.img,next.x,next.y,next.w,next.h,heroBlendX-next.foot[0],heroBlendY-next.foot[1],next.w,next.h);
+  heroBlendCtx.globalCompositeOperation='source-over';heroBlendCtx.globalAlpha=1;
+  ctx.drawImage(heroBlendCanvas,-heroBlendX*k,-heroBlendY*k,heroBlendCanvas.width*k,heroBlendCanvas.height*k);
+ }
+ ctx.restore();
 }
 function clearHeroMarkup(){
  if(!heroReady())return '';
