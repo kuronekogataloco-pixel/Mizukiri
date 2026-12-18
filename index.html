@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.16</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.17</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
 #goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
@@ -24,7 +24,7 @@ header{position:relative;z-index:8}
 #audioPanel .audioTrack{font-size:10px;color:#aec8cc;overflow-wrap:anywhere;margin-top:3px}
 #audioPanel .mixerActions{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 .stone-art{display:block;width:100%;max-width:102px;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px #0a171b55);pointer-events:none}.stone-card .rock-wrap{overflow:visible}.stone-card .rock-wrap .rock.shadow{filter:drop-shadow(0 4px 2px #07182080)}.shore .stone-art{max-width:108px}
-</style></head><body><main><header><h1>水切り <small>SKIP · 0.16</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+</style></head><body><main><header><h1>水切り <small>SKIP · 0.17</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 50 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <audio id="bgm" src="assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script>
@@ -349,7 +349,7 @@ function finish(cleared=false){
 function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  const endless=r.runMode==='endless',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.16 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ const text='水切り SKIP 0.17 | '+(endless?'ENDLESS':'150m')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
  showPanel('<div class="glass"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><h2>'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong><div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice">🏆 '+r.awards.slice(0,2).join(' / ')+(r.awards.length>2?' +'+(r.awards.length-2):'')+'</div>':'')+'<div class="actions"><button id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">🏆</button></div></div>');
  $('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
@@ -409,45 +409,74 @@ const launchProgress=()=>launchZoomDuration<=0?1:smooth01(flightAge/FLIGHT_RATE/
 function throwerHeight(scale){return clamp(scale*4.0,91,174)}
 function stoneWidth(st){return Math.max(...st.points.map(p=>p[0]))-Math.min(...st.points.map(p=>p[0]))}
 function throwerPose(sx,sy,scale){
- const h=throwerHeight(scale),flying=mode==='flying',wind=mode==='charging'?smooth01(charge):flying?smooth01(releasedCharge)*(1-smooth01(flightAge/FLIGHT_RATE/.05)):0,
-  t=flying?clamp(flightAge/FLIGHT_RATE/.19,0,1):0,release=flying?smooth01(t):0,
-  // The wrist nears the same screen location as the physical launch point.
-  hand=[sx(0)-h*.11*wind+h*.20*release,sy(1.2)-h*.065*wind-h*.075*release],
-  foot=[sx(-.95),sy(.45)+9], lean=wind*-.075+release*.115;
+ const h=throwerHeight(scale),flying=mode==='flying',age=flying?flightAge/FLIGHT_RATE:0,
+  wind=mode==='charging'?smooth01(charge):flying?smooth01(releasedCharge)*(1-smooth01(age/.055)):0,
+  release=flying?smooth01(age/.22):0,
+  // Charge lowers the hips and draws the hand back. The underhand sweep
+  // passes through the actual launch point without adding a gameplay delay.
+  hand=[sx(0)-h*.18*wind+h*.14*release,sy(1.2)+h*.105*wind-h*.11*release],
+  foot=[sx(-1.18),sy(.45)+9],lean=-.05*wind+.14*release;
  return {h,foot,hand,lean,wind,release}
 }
 function drawThrower(p){
- if(!p)return;const {h,foot,hand,lean,wind,release}=p,[x,y]=foot;if(x<-h*.5||x>W+h*.5)return;
+ if(!p)return;const {h,foot,hand,lean,wind,release}=p,[x,y]=foot;if(x<-h*.68||x>W+h*.68)return;
  const P=(a,b)=>[x+a*h,y+b*h];
- const hip=P(-.04+lean*.25,-.43),shoulder=P(-.06+lean,-.70),head=P(-.025+lean,-.865),neck=P(-.035+lean,-.772);
- const backFoot=P(-.22,-.012),frontFoot=P(.19,-.012),backKnee=P(-.15,-.23),frontKnee=P(.105+release*.04,-.235);
- const skin='#c69d7b',skinLight='#e2bd9a',skinShadow='#886b58',shirt='#3d6465',shirtLight='#72928b',shirtDark='#28484d',pants='#35434b',pantsLight='#53616a',shoe='#d3d1bd';
+ // A stylized 3.5-head character: large head, compressed torso, bent knees.
+ const dip=.065*wind+.01*(1-release),hip=P(-.075+lean*.55,-.33+dip),shoulder=P(.02+lean,-.56+dip),
+ head=P(.09+lean,-.73+dip),neck=P(.045+lean,-.60+dip);
+ const backFoot=P(-.235,-.016),frontFoot=P(.205,-.016),backKnee=P(-.205+release*.04,-.165),frontKnee=P(.17+.025*wind+release*.05,-.19);
+ const ink='#233544',skin='#e2ae83',skinLight='#f7cc9f',skinShadow='#b77e62',hood='#427d91',hoodLight='#6ab3b5',hoodDark='#305465',pants='#344858',pantsLight='#566978',cap='#f29b54',capLight='#ffd184',capDark='#b66742',shoe='#f2e9d7';
  const line=(a,b,w,color)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=w*h;ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()};
  const chain=(pts,w,color)=>{ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);ctx.lineWidth=w*h;ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()};
- const ellipse=(p,rx,ry,color,ang=0)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(p[0],p[1],rx*h,ry*h,ang,0,Math.PI*2);ctx.fill()};
- ctx.save();ellipse(P(-.01,.008),.265,.055,'rgba(25,42,42,.22)');
- // Leg nearest the viewer and planted rear foot; weight moves into the throw.
- chain([hip,backKnee,backFoot],.095,'#29383f');chain([hip,backKnee,backFoot],.071,'#404f56');
- chain([hip,frontKnee,frontFoot],.109,pants);chain([hip,frontKnee,frontFoot],.074,pantsLight);
- ellipse([backFoot[0]+h*.018,backFoot[1]],.073,.033,'#283a40');ellipse([frontFoot[0]+h*.026,frontFoot[1]],.085,.036,'#26373c');
- ellipse([backFoot[0]+h*.020,backFoot[1]-h*.013],.064,.023,'#b0b4aa');ellipse([frontFoot[0]+h*.027,frontFoot[1]-h*.014],.076,.026,shoe);
- // Rear arm counterbalances, attached to the far shoulder.
- const farShoulder=[shoulder[0]-h*.045,shoulder[1]+h*.02],farElbow=P(-.24+wind*.02,-.52),farWrist=P(-.18-release*.04,-.40);
- chain([farShoulder,farElbow],.068,shirtDark);chain([farElbow,farWrist],.045,skinShadow);ellipse(farWrist,.032,.022,skinShadow);
- // A tapered torso in a muted outdoor shirt, with natural shoulder/hip rotation.
- const g=ctx.createLinearGradient(shoulder[0]-h*.1,shoulder[1],shoulder[0]+h*.18,hip[1]);g.addColorStop(0,shirtLight);g.addColorStop(.55,shirt);g.addColorStop(1,shirtDark);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(shoulder[0]-h*.10,shoulder[1]-h*.024);ctx.quadraticCurveTo(shoulder[0]+h*.035,shoulder[1]-h*.075,shoulder[0]+h*.095,shoulder[1]+h*.016);ctx.lineTo(hip[0]+h*.091,hip[1]+h*.01);ctx.quadraticCurveTo(hip[0],hip[1]+h*.044,hip[0]-h*.10,hip[1]);ctx.closePath();ctx.fill();
- line(neck,[head[0],head[1]+h*.08],.061,skinShadow);
- // Side profile, ear, short hair and neck; the head remains attached to the body.
- ellipse(head,.063,.091,skinShadow,-.12);ellipse([head[0]+h*.013,head[1]-h*.007],.055,.082,skinLight,-.10);
- ctx.fillStyle=skinLight;ctx.beginPath();ctx.moveTo(head[0]+h*.05,head[1]-h*.037);ctx.lineTo(head[0]+h*.078,head[1]+h*.009);ctx.lineTo(head[0]+h*.044,head[1]+h*.023);ctx.closePath();ctx.fill();
- ellipse([head[0]+h*.043,head[1]-h*.025],.008,.008,'#39464b');ellipse([head[0]-h*.046,head[1]+h*.006],.017,.025,skin);
- ctx.fillStyle='#293a40';ctx.beginPath();ctx.ellipse(head[0]-h*.012,head[1]-h*.029,h*.067,h*.068,-.10,Math.PI*.88,Math.PI*2.02);ctx.quadraticCurveTo(head[0]+h*.045,head[1]-h*.054,head[0]+h*.067,head[1]-h*.050);ctx.quadraticCurveTo(head[0]+h*.015,head[1]-h*.098,head[0]-h*.050,head[1]-h*.065);ctx.closePath();ctx.fill();
- // Throwing arm follows one connected path from shoulder through elbow to wrist.
- const nearShoulder=[shoulder[0]+h*.05,shoulder[1]+h*.034],elbow=[nearShoulder[0]+(hand[0]-nearShoulder[0])*.52-h*.075*wind,nearShoulder[1]+(hand[1]-nearShoulder[1])*.55+h*(.06+.035*wind)];
- chain([nearShoulder,elbow],.087,shirtDark);line(nearShoulder,[nearShoulder[0]+(elbow[0]-nearShoulder[0])*.62,nearShoulder[1]+(elbow[1]-nearShoulder[1])*.62],.075,shirtLight);
- const foreStart=[nearShoulder[0]+(elbow[0]-nearShoulder[0])*.58,nearShoulder[1]+(elbow[1]-nearShoulder[1])*.58];
- chain([foreStart,elbow,hand],.055,skinShadow);chain([foreStart,elbow,hand],.041,skinLight);
- ellipse([hand[0]-h*.006,hand[1]+h*.012],.027,.021,skinLight,-.22);
+ const oval=(pt,rx,ry,color,ang=0,outline=false)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(pt[0],pt[1],rx*h,ry*h,ang,0,Math.PI*2);ctx.fill();if(outline){ctx.strokeStyle=ink;ctx.lineWidth=h*.017;ctx.stroke()}};
+ const shape=(points,color,outline=true)=>{ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);ctx.closePath();ctx.fillStyle=color;ctx.fill();if(outline){ctx.lineJoin='round';ctx.strokeStyle=ink;ctx.lineWidth=h*.018;ctx.stroke()}};
+ function shoeAt(pt,back){
+  const xx=pt[0],yy=pt[1];const S=(a,b)=>[xx+a*h,yy+b*h];
+  shape([S(-.075,-.038),S(.014,-.057),S(.045,-.025),S(.100,-.013),S(.112,.017),S(-.079,.017)],back?'#c8d2cf':shoe);
+  line(S(-.067,.014),S(.105,.014),.023,'#f7f5e9');
+  line(S(-.025,-.033),S(.017,-.024),.013,hoodDark);line(S(.006,-.028),S(.048,-.019),.012,hoodDark);
+  line(S(-.052,-.027),S(-.018,-.028),.019,cap);
+ }
+ ctx.save();oval(P(-.005,.025),.35,.048,'rgba(23,40,48,.24)');
+ // Bent knees and a planted wide stance; the hips transfer weight forward.
+ chain([hip,backKnee,backFoot],.139,ink);chain([hip,backKnee,backFoot],.113,pants);
+ chain([hip,frontKnee,frontFoot],.151,ink);chain([hip,frontKnee,frontFoot],.12,pantsLight);
+ chain([hip,frontKnee],.051,pants);
+ shoeAt(backFoot,true);shoeAt(frontFoot,false);
+ // Counterbalancing arm and a visible lowered hood.
+ const farShoulder=[shoulder[0]-h*.066,shoulder[1]+h*.025],farElbow=P(-.22-.055*wind,-.45+dip),farWrist=P(-.28-.025*release,-.35+dip);
+ chain([farShoulder,farElbow,farWrist],.106,ink);chain([farShoulder,farElbow,farWrist],.083,hoodDark);oval(farWrist,.049,.038,skinShadow,.3,true);
+ oval([shoulder[0]-h*.088,shoulder[1]+h*.033],.102,.083,hoodDark,-.6,true);
+ // Rounded hoodie silhouette, pocket and drawstrings.
+ const g=ctx.createLinearGradient(shoulder[0]-h*.12,shoulder[1],hip[0]+h*.16,hip[1]);g.addColorStop(0,hoodLight);g.addColorStop(.65,hood);g.addColorStop(1,hoodDark);
+ ctx.fillStyle=g;ctx.strokeStyle=ink;ctx.lineWidth=h*.019;ctx.beginPath();ctx.moveTo(shoulder[0]-h*.102,shoulder[1]);ctx.quadraticCurveTo(shoulder[0],shoulder[1]-h*.074,shoulder[0]+h*.102,shoulder[1]+h*.001);ctx.quadraticCurveTo(hip[0]+h*.19,hip[1]-h*.09,hip[0]+h*.127,hip[1]+h*.027);ctx.quadraticCurveTo(hip[0],hip[1]+h*.062,hip[0]-h*.139,hip[1]+h*.023);ctx.quadraticCurveTo(hip[0]-h*.15,hip[1]-h*.10,shoulder[0]-h*.102,shoulder[1]);ctx.closePath();ctx.fill();ctx.stroke();
+ line([hip[0]-h*.112,hip[1]+h*.013],[hip[0]+h*.11,hip[1]+h*.013],.028,hoodDark);
+ line([hip[0]+h*.018,hip[1]-h*.071],[hip[0]+h*.073,hip[1]-h*.035],.016,hoodDark);
+ line([shoulder[0]+h*.018,shoulder[1]+h*.013],[shoulder[0]+h*.043,shoulder[1]+h*.096],.011,'#ddecea');
+ line([shoulder[0]+h*.053,shoulder[1]+h*.01],[shoulder[0]+h*.077,shoulder[1]+h*.077],.011,'#ddecea');
+ oval(neck,.056,.048,skinShadow,0,true);
+ // Soft, expressive profile and deliberately oversized cap.
+ oval(head,.139,.138,skinShadow,-.11,true);oval([head[0]+h*.03,head[1]+h*.006],.115,.123,skinLight,-.1);
+ oval([head[0]-h*.108,head[1]+h*.01],.043,.050,skin,-.1,true);oval([head[0]-h*.108,head[1]+h*.01],.019,.026,skinShadow,-.1);
+ shape([[head[0]+h*.118,head[1]-h*.037],[head[0]+h*.156,head[1]+h*.015],[head[0]+h*.12,head[1]+h*.032]],skinLight,false);
+ oval([head[0]+h*.063,head[1]-h*.026],.018,.027,'#263644',-.08);
+ oval([head[0]+h*.069,head[1]-h*.037],.006,.008,'#fff8e8');
+ line([head[0]+h*.036,head[1]-h*.064],[head[0]+h*.083,head[1]-h*.055],.014,ink);
+ line([head[0]+h*.069,head[1]+h*.073],[head[0]+h*.101,head[1]+h*.065],.011,'#a76f57');
+ oval([head[0]+h*.039,head[1]+h*.049],.029,.016,'#e9a18a',-.15);
+ // Hair curls at the back and the distinctive sun-orange cap.
+ oval([head[0]-h*.10,head[1]-h*.07],.056,.07,ink,-.2);oval([head[0]-h*.13,head[1]-h*.035],.029,.044,ink,-.3);
+ ctx.beginPath();ctx.moveTo(head[0]-h*.142,head[1]-h*.056);ctx.bezierCurveTo(head[0]-h*.17,head[1]-h*.22,head[0]+h*.12,head[1]-h*.22,head[0]+h*.13,head[1]-h*.073);ctx.quadraticCurveTo(head[0],head[1]-h*.067,head[0]-h*.142,head[1]-h*.056);ctx.closePath();ctx.fillStyle=cap;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=h*.018;ctx.stroke();
+ line([head[0]-h*.075,head[1]-h*.153],[head[0]+h*.018,head[1]-h*.163],.014,capLight);
+ shape([[head[0]-h*.008,head[1]-h*.08],[head[0]+h*.146,head[1]-h*.084],[head[0]+h*.212,head[1]-h*.056],[head[0]+h*.143,head[1]-h*.044]],capDark);
+ line([head[0]+h*.105,head[1]-h*.078],[head[0]+h*.195,head[1]-h*.055],.012,capLight);
+ // The near sleeve and forearm swing below the shoulder and around the hip.
+ const nearShoulder=[shoulder[0]+h*.048,shoulder[1]+h*.036],
+ elbow=[nearShoulder[0]+(hand[0]-nearShoulder[0])*.46-h*(.035+.085*wind),nearShoulder[1]+(hand[1]-nearShoulder[1])*.67+h*(.04+.03*wind)];
+ chain([nearShoulder,elbow],.13,ink);chain([nearShoulder,elbow],.106,hood);
+ const cuff=[elbow[0]+(hand[0]-elbow[0])*.36,elbow[1]+(hand[1]-elbow[1])*.36];
+ chain([elbow,cuff,hand],.085,ink);chain([elbow,cuff],.065,hoodLight);chain([cuff,hand],.062,skinLight);
+ oval([hand[0]-h*.019,hand[1]+h*.012],.041,.034,skinLight,-.22,true);
  ctx.restore()
 }
 function draw(){if(W<=0||H<=0)return;const scale=clamp(Math.min(W/13,H/8),18,45)*zoom,base=H*.68,sx=x=>W*.42+(x-camera)*scale,sy=y=>base-y*Math.min(scale*1.35,Math.max(10,(base-70)/(selected.viewHeight+.75*waveIntensity(stone.x))));
@@ -504,7 +533,7 @@ if(mode==='flying'){const prediction=contactPrediction(),px=sx(prediction.x),py=
 const tier=mode==='flying'?speedTier():0;
 if(tier>=2){ctx.save();ctx.strokeStyle=tier===3?'#e5fbff55':'#ffe7a344';ctx.lineWidth=1.5;for(let i=0;i<12;i++){let xx=((i*97-time*stone.vx*15)%W+W)%W,yy=(i*71)%H;if(Math.abs(yy-sy(stone.y))<85)continue;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-25-tier*13,yy+2);ctx.stroke()}ctx.restore()}
 for(let p of trail){let a=clamp(1-(clock-p.t)/.8,0,1);ctx.save();ctx.globalAlpha=a*(tier?.8:.6);ctx.fillStyle=tier===3?'hsl('+((p.t*250)%360)+',95%,70%)':tier===2?'#ffd66a':tier===1?'#b9f5ff':'#fff5cf';if(tier){ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=5+tier*2}ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),2*a+1+tier*a,0,Math.PI*2);ctx.fill();ctx.restore()}
-if(['ready','charging','flying','landing','sinking'].includes(mode)){let x=held&&human?human.hand[0]:sx(stone.x),y=held&&human?human.hand[1]:sy(stone.y);let eta=mode==='flying'?contactETA():9;let near=eta<=timingWindows().good;
+if(['ready','charging','flying','landing','sinking'].includes(mode)){let x=held&&human?human.hand[0]:sx(stone.x),y=held&&human?human.hand[1]:sy(stone.y);if(mode==='flying'&&human&&human.wind>0){x-=human.h*.18*human.wind;y+=human.h*.105*human.wind}let eta=mode==='flying'?contactETA():9;let near=eta<=timingWindows().good;
  const personH=throwerHeight(scale/zoom),waitScale=personH/(12*stoneWidth(selected)),grow=held?0:mode==='flying'?launchProgress():1,artScale=waitScale+(zoom-waitScale)*grow;
  ctx.save();if(mode==='sinking')ctx.globalAlpha=clamp(1-sinkingAge/.32,0,1);ctx.translate(x,y);ctx.scale(artScale,artScale);ctx.rotate(mode==='flying'?clamp(-stone.vy*.06+selected.irregular*.40*Math.sin(flightAge*10),-.55,.55):-.15);
  const art=stoneAsset(selected).canvas;
@@ -521,7 +550,7 @@ if(mode==='ready'){ctx.strokeStyle='rgba(255,248,200,'+(.55+.35*Math.sin(time*4)
 if(mode==='charging'){
  ctx.lineWidth=5;ctx.strokeStyle='#143e51a0';ctx.beginPath();ctx.arc(x,y,31,0,Math.PI*2);ctx.stroke();
  ctx.lineCap='round';ctx.strokeStyle=charge>=.92?'#fff2a5':'#c8ffeb';ctx.beginPath();ctx.arc(x,y,31,-Math.PI/2,-Math.PI/2+charge*2*Math.PI);ctx.stroke();
- ctx.lineCap='butt';ctx.fillStyle='#153b49';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(Math.round(charge*100)+'%',x,y-43);
+ ctx.lineCap='butt';ctx.fillStyle='#153b49';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText(Math.round(charge*100)+'%',clamp(x+49,29,W-29),y-35);
 }}
 if(comboFlash>0){ctx.save();ctx.strokeStyle='rgba(255,237,155,'+Math.min(.9,comboFlash*2)+')';ctx.lineWidth=5;ctx.shadowColor='#ffeb8a';ctx.shadowBlur=18;ctx.strokeRect(3,3,W-6,H-6);ctx.restore()}
 if(mode==='flying'){
