@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.22</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.23</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
 #goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5vw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7vw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
@@ -68,7 +68,42 @@ main{touch-action:manipulation}
 .upgrade-choice.rare{border-color:#d6ac6e;background:#3a4547}.upgrade-choice.epic{border-color:#cfaaff;background:#3a3f58}
 .record-lines{border-top:1px solid #53717a;margin-top:7px;padding-top:5px;color:#c8e9e4;font-size:11px;line-height:1.5}
 @media(max-height:640px){.player-progress{padding:5px 7px}.growth-switch{margin:3px 0}.overlay .shore .detail{min-height:100px}.overlay .start-stone{height:33px!important;margin-top:5px!important}.shore .rock-wrap{height:47px}.overlay .shore .mode-picker{margin:4px 0}.result-xp{padding:4px 6px;margin:4px 0}.upgrade-offers{gap:5px}}
-</style></head><body><main><header><h1>水切り <small>SKIP · 0.22</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
+
+/* 0.23: primary controls stay outside the scroll area. */
+.stage.panel-open button,.stage.panel-open summary,.stage.panel-open input,.stage.panel-open textarea{touch-action:manipulation}
+.overlay .glass.shore{display:flex;flex-direction:column;max-height:100%;width:min(100%,420px);max-width:420px;overflow:hidden;min-height:0;gap:5px;padding:10px}
+.shore-head,.shore-footer{flex:none}
+.shore-head .stone-grid{margin:5px 0;gap:6px}
+.shore .stone-card{min-width:0;gap:2px;padding:5px 2px!important;line-height:1.22}
+.shore .stone-card span:not(.rock-wrap):not(.rock){white-space:normal;overflow-wrap:anywhere}
+.shore .rock-wrap{height:clamp(28px,8dvh,57px)}
+.shore-title{margin:0;flex-wrap:wrap;gap:3px}
+.shore-title .collection-progress{line-height:1.2;overflow-wrap:anywhere}
+.overlay .shore .mode-picker{margin:5px 0;gap:5px}
+.overlay .shore .mode-picker button{padding:6px 3px;min-height:32px;line-height:1.2}
+.shore-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;gap:5px;padding:0 2px;text-align:left;scrollbar-width:thin;scrollbar-color:#658b8b transparent}
+.shore-scroll>*{flex-shrink:0}
+.shore-fold{border:1px solid #557a80;border-radius:8px;background:#173b48;padding:0 7px;color:#d9f2ed}
+.shore-fold summary{cursor:pointer;padding:8px 2px;font-size:.83rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.overlay .shore .shore-fold .detail{min-height:0;height:auto;margin:0 0 5px;padding:6px;border:0}
+.shore-fold .player-progress{border:0;padding:3px 3px 6px}
+.shore .ability-stats span,.shore .player-boosts{white-space:normal;overflow-wrap:anywhere}
+.shore .player-boosts,.shore .growth-switch{flex-wrap:wrap}
+.shore .actions{margin:2px 0 5px;gap:5px}
+.shore .actions button{min-height:34px;padding:6px 8px;line-height:1.2}
+.shore-footer{border-top:1px solid #537c7f;padding:5px 0 0}
+.overlay .shore .start-stone{height:auto!important;min-height:44px;margin:0!important;padding:8px!important;font-size:1rem!important;line-height:1.2}
+.shore .start-stone:disabled{opacity:.65;color:#103d43!important}
+.data-panel .actions{margin:8px 0 2px}
+.data-panel .data-row{display:grid;gap:6px;margin:10px 0;text-align:left}
+.data-panel .data-row label{font-size:.82rem;color:#c5e5e2}
+.data-panel textarea{width:100%;min-height:76px;resize:vertical;font:inherit;font-size:.8rem;background:#0d2733;color:#e7f5f3;border:1px solid #638e95;border-radius:8px;padding:8px;touch-action:pan-y}
+.data-panel input[type=file]{font:inherit;font-size:.8rem;max-width:100%;color:#d9f0ec}
+.data-panel button.danger{background:#ffd0be;color:#69372a}
+.data-panel .data-message{min-height:1.2em;font-size:.8rem;color:#ffe3a2;overflow-wrap:anywhere}
+@media(max-height:580px){main:has(.stage.panel-open){gap:5px;padding-block:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-bottom))}main:has(.stage.panel-open) .hud{display:none}.overlay .glass.shore{padding:7px;gap:3px}.shore .rock-wrap{height:32px}.shore-title h2{font-size:1.1rem!important}.shore .start-stone{min-height:40px!important}.shore-head .stone-grid{margin:3px 0}}
+@media(max-width:360px){main{padding-inline:8px}header{gap:3px}header h1{letter-spacing:.04em;min-width:0;white-space:normal}.overlay{padding:5px}.shore .stone-card{gap:1px}}
+</style></head><body><main><header><h1>水切り <small>SKIP · 0.23</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">♪</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button><button id="dataSettings" type="button">データ管理</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><p>連続スキップ</p><strong id="count">0</strong></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="goal">次の目標 50 m</div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <audio id="bgm" src="assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script src="assets/hero-v018.js"></script><script src="assets/hero-motion-v019-a.js"></script><script src="assets/hero-motion-v019-b.js"></script><script>
@@ -81,10 +116,11 @@ const BANK=150,DRAG=.019;
 const STONES=[{"id":"river","name":"標準石","initial":1,"hop":1,"irregular":0,"cap":45,"drag":1,"desc":"癖の少ない基準の石。","color":"#a8a9a0","points":[[-15,0],[-11,-5],[3,-6],[14,-3],[16,1],[8,6],[-9,5]],"ideal":167.3,"accel":1.05,"miss":0.7,"rhythm":"wave","viewHeight":2.2},{"id":"flat","name":"平石","initial":0.94,"hop":0.52,"irregular":0,"cap":41,"drag":0.6099,"desc":"水面をかすめる超低空跳躍。短い間隔で何度もタップ。","color":"#858f97","points":[[-17,0],[-12,-3],[12,-3],[18,0],[12,3],[-13,4]],"ideal":176,"accel":1.035,"miss":0.7,"rhythm":"wave","viewHeight":2.2},{"id":"triangle","name":"三角石","initial":1.02,"hop":1.02,"irregular":0.48,"cap":45,"drag":1.5005,"desc":"跳ぶたびに高さが大きく変わる、不規則な石。","color":"#b8946e","points":[[-15,5],[-3,-10],[5,-12],[16,5],[10,7],[-9,7]],"ideal":166,"accel":1.06,"miss":0.66,"rhythm":"wave","viewHeight":2.2},{"id":"obsidian","name":"黒曜石","initial":1.4,"hop":0.74,"irregular":0.06,"cap":52,"drag":9.1926,"desc":"初速が非常に速い高速石。MISSで大幅に減速。","color":"#3c4256","points":[[-15,3],[-11,-7],[1,-10],[14,-5],[16,3],[4,8],[-9,6]],"ideal":163,"accel":1.07,"miss":0.48,"rhythm":"wave","viewHeight":2.2},{"id":"pumice","name":"軽石","initial":0.73,"hop":1.95,"irregular":0.03,"cap":29,"drag":0.0858,"desc":"ふわっと高く長く跳ぶ。初速と最高速度が低い。","color":"#c8bba6","points":[[-13,1],[-14,-4],[-6,-9],[5,-10],[13,-6],[16,2],[9,9],[-5,8]],"ideal":180,"accel":1.055,"miss":0.7,"rhythm":"wave","viewHeight":2.8000000000000003},{"id":"round","name":"丸石","initial":0.88,"hop":1.55,"irregular":0,"cap":36,"drag":0.18,"desc":"大きく滑らかな放物線。タップ間隔が長く安定。","color":"#9da58d","points":[[-14,0],[-10,-9],[0,-12],[11,-8],[14,0],[9,9],[-3,11],[-13,6]],"ideal":181,"accel":1.03,"miss":0.76,"rhythm":"wave","viewHeight":2.2},{"id":"heavy","name":"重石","initial":1.25,"hop":0.62,"irregular":0.02,"cap":39,"drag":1.4694,"desc":"重量感のある低空軌道。加速は弱いがMISSに強い。","color":"#71787e","points":[[-16,1],[-12,-7],[3,-8],[15,-4],[17,4],[7,8],[-12,7]],"ideal":175,"accel":1.015,"miss":0.88,"rhythm":"wave","viewHeight":2.2},{"id":"shell","name":"貝殻石","initial":0.92,"hop":1.05,"irregular":0.38,"cap":42,"drag":0.6044,"desc":"大・小・中の3拍子で跳ねる。独特なリズム。","color":"#d7bdaa","points":[[-15,2],[-12,-7],[-2,-10],[9,-7],[16,1],[9,8],[-3,10],[-11,6]],"ideal":169,"accel":1.05,"miss":0.67,"rhythm":"triple","viewHeight":2.2},{"id":"jade","name":"翡翠石","initial":1.19,"hop":1.4,"irregular":0,"cap":39,"drag":1.0174,"desc":"速い初速と大きな弧。少ない入力で長距離を進む。","color":"#6ba791","points":[[-15,0],[-8,-7],[7,-8],[16,-1],[10,6],[-5,8]],"ideal":176,"accel":1.025,"miss":0.72,"rhythm":"wave","viewHeight":2.2},{"id":"shard","name":"欠片石","initial":0.91,"hop":1.08,"irregular":0.55,"cap":53,"drag":2.184,"desc":"跳躍が荒い一発逆転型。PERFECTの加速が大きく、MISSに極端に弱い。","color":"#b1a4b7","points":[[-16,5],[-4,-9],[4,-5],[12,-10],[16,2],[7,7],[-9,9]],"ideal":161,"accel":1.13,"miss":0.44,"rhythm":"wave","viewHeight":2.3000000000000003},{"id":"white","name":"白石","initial":0.74,"hop":0.87,"irregular":0,"cap":38,"drag":0.5955,"desc":"初速は遅いが成功でぐんぐん加速。後半戦に強い。","color":"#e3e3c9","points":[[-14,-1],[-8,-7],[6,-8],[14,-3],[15,2],[5,7],[-10,5]],"ideal":173.9,"accel":1.09,"miss":0.71,"rhythm":"wave","viewHeight":2.2},{"id":"ripple","name":"縞石","initial":1.03,"hop":1.02,"irregular":0.44,"cap":45,"drag":1.0564,"desc":"高い跳躍と低い跳躍を交互に繰り返す。","color":"#a58b7d","points":[[-16,1],[-9,-6],[4,-8],[16,-2],[17,3],[4,7],[-11,6]],"ideal":167,"accel":1.045,"miss":0.69,"rhythm":"alternate","viewHeight":2.2}];
 const byId=id=>STONES.find(s=>s.id===id)||STONES[0];
 let selected=STONES[0],flightAge=0,landingAge=0,landingStart=0,clearTime=0,lastResult=null,shoreChoices=[],collectionReturn='shore',collectionPage=0,detailId=null,runMode='course',sinkingAge=0,sinkingStart=0,trophyReturn='shore',trophyPage=0;
-// Ver.0.22 progression is additive; the old storage key and unmodified
+// Ver.0.23 progression is additive; the old storage key and unmodified
 // records are retained. Upgraded runs get their own score tables.
 let growthEnabled=true;try{growthEnabled=localStorage.getItem('skip-growth-enabled')!=='off'}catch(e){}
 let runBonuses={force:0,carry:0,spin:0};
+let comboPulse=0,milestonePulse=0,displayMilestone=0;const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
 const GROWTH_ABILITIES=[
  {id:'force',name:'腕力',effect:'投擲時の初速',cap:.40},
  {id:'carry',name:'投擲フォーム',effect:'最初の飛距離',cap:.55},
@@ -187,7 +223,7 @@ const TROPHIES=[
 ];
 const trophyCount=()=>TROPHIES.filter(([id])=>collection.trophies[id]).length;
 function awardTrophies(){const awards=[];for(const [id,name,,test] of TROPHIES){if(!collection.trophies[id]&&test()){collection.trophies[id]=true;awards.push(name)}}return awards}
-function syncHeader(){best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?'育成BEST':'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
+function syncHeader(){best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?'育成BEST':'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade','data'].includes(mode);$('dataSettings').disabled=!['ready','shore','over','upgrade'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
 function dragVelocity(v,age,dt,st=selected){const factor=runMode==='endless'?st.drag/byId(st.id).drag:1;return Math.max(0,v*Math.pow(.985,dt*factor)-(runMode==='endless'?0:DRAG*st.drag*age*age*age*age*dt))}
 // Original mineral textures, generated once at high resolution and shared by
 // every view. Material appearance never changes stone physics or hit geometry.
@@ -263,31 +299,26 @@ function showShore(fresh=true){
  mode='shore';reset();
  if(fresh||shoreChoices.length!==3){shoreChoices=chooseStones();shoreSelectedId=null}
  if(!shoreChoices.some(st=>st.id===shoreSelectedId))shoreSelectedId=null;
- showPanel('<div class="glass shore"><div class="shore-title"><h2>河原</h2><span class="collection-progress">'+usedCount()+' / 12 使用 · '+clearedCount()+' CLEAR</span></div>'+playerMarkup()+
+ showPanel('<div class="glass shore"><div class="shore-head"><div class="shore-title"><h2>河原</h2><span class="collection-progress">'+usedCount()+' / 12 使用 · '+clearedCount()+' CLEAR</span></div>'+
  '<div class="mode-picker"><button id="modeCourse" class="secondary" aria-pressed="'+(runMode==='course')+'">対岸 150m</button><button id="modeEndless" class="secondary" aria-pressed="'+(runMode==='endless')+'" '+(endlessUnlocked()?'':'disabled')+'>エンドレス'+(endlessUnlocked()?'':' 🔒')+'</button></div>'+
+ '<div class="stone-grid">'+shoreChoices.map((st,i)=>{const known=knownStone(st.id);return '<button class="stone-card '+(stoneCleared(st.id)?'has-clear':'')+'" id="pick'+i+'" aria-label="'+(known?st.name:'未使用の石 '+(i+1))+'" aria-pressed="false">'+clearMark(st)+rockMarkup(st,!known)+'<span>'+(known?st.name:'？')+'</span><span class="stone-level">'+(known?'Lv.'+stoneProgress(st.id).level:'未使用')+'</span></button>'}).join('')+'</div></div>'+
+ '<div class="shore-scroll"><details class="shore-fold hidden" id="shoreStoneFold"><summary id="shoreStoneSummary">石の詳細</summary><div class="detail" id="shoreDetail"></div></details>'+
+ '<details class="shore-fold"><summary>プレイヤー Lv.'+growth.player.level+' · '+growth.player.xp+' / '+xpNeed(growth.player.level,true)+' EXP</summary>'+playerMarkup()+'</details>'+
  '<div class="growth-switch"><span>'+(growthEnabled?'成長を反映':'強化なし・旧記録')+'</span><div class="growth-options"><button id="growthOn" aria-pressed="'+growthEnabled+'">育成</button><button id="growthOff" aria-pressed="'+(!growthEnabled)+'">腕試し</button></div></div>'+
- '<div class="stone-grid">'+shoreChoices.map((st,i)=>{const known=knownStone(st.id);return '<button class="stone-card '+(stoneCleared(st.id)?'has-clear':'')+'" id="pick'+i+'" aria-label="'+(known?st.name:'未使用の石 '+(i+1))+'" aria-pressed="false">'+clearMark(st)+rockMarkup(st,!known)+'<span>'+(known?st.name:'？')+'</span><span class="stone-level">'+(known?'Lv.'+stoneProgress(st.id).level:'未使用')+'</span></button>'}).join('')+
- '</div><div class="detail empty" id="shoreDetail" aria-live="polite">石を選ぶ</div><button class="start-stone" id="startStone" disabled>開始</button><div class="actions"><button class="secondary" id="openBook" '+(usedCount()?'':'disabled')+'>石図鑑'+(unlocked()?'・自由選択':'')+'</button><button class="secondary" id="openTrophies">🏆 '+trophyCount()+'/'+TROPHIES.length+'</button></div></div>');
+ '<div class="actions"><button class="secondary" id="openBook" '+(usedCount()?'':'disabled')+'>石図鑑'+(unlocked()?'・自由選択':'')+'</button><button class="secondary" id="openTrophies">🏆 '+trophyCount()+'/'+TROPHIES.length+'</button><button class="secondary" id="openData">データ管理</button></div></div><div class="shore-footer"><button class="start-stone" id="startStone" disabled>石を選ぶ</button></div></div>');
  $('modeCourse').onclick=()=>{runMode='course';showShore(false)};
  $('modeEndless').onclick=()=>{if(endlessUnlocked()){runMode='endless';showShore(false)}};
  $('growthOn').onclick=()=>{setGrowthEnabled(true);showShore(false)};
  $('growthOff').onclick=()=>{setGrowthEnabled(false);showShore(false)};
- $('openTrophies').onclick=openTrophies;$('openBook').onclick=openCollection;
- const detail=$('shoreDetail'),start=$('startStone');
- function preview(st){
-  const known=!!st&&knownStone(st.id);detail.innerHTML=known?abilityMarkup(st):st?'未知の石':'石を選ぶ';
-  detail.classList.toggle('empty',!known);
- }
+ $('openTrophies').onclick=openTrophies;$('openBook').onclick=openCollection;$('openData').onclick=openData;
+ const detail=$('shoreDetail'),fold=$('shoreStoneFold'),start=$('startStone');let prior=null;
  function refreshSelection(){
   shoreChoices.forEach((st,j)=>{const active=st.id===shoreSelectedId;$('pick'+j).classList.toggle('active',active);$('pick'+j).setAttribute('aria-pressed',String(active))});
-  const st=shoreChoices.find(st=>st.id===shoreSelectedId);start.disabled=!st;preview(st);
+  const st=shoreChoices.find(st=>st.id===shoreSelectedId),known=!!st&&knownStone(st.id);start.disabled=!st;start.textContent=st?'開始':'石を選ぶ';
+  if(prior!==shoreSelectedId){fold.open=false;prior=shoreSelectedId}
+  fold.classList.toggle('hidden',!known);$('shoreStoneSummary').textContent=known?st.name+' Lv.'+stoneProgress(st.id).level+' · 詳細':'石の詳細';detail.innerHTML=known?abilityMarkup(st):'';
  }
- shoreChoices.forEach((st,i)=>{
-  const button=$('pick'+i);button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview(st)});
-  button.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')preview(shoreChoices.find(x=>x.id===shoreSelectedId))});
-  button.addEventListener('focus',()=>preview(st));button.addEventListener('blur',()=>preview(shoreChoices.find(x=>x.id===shoreSelectedId)));
-  button.onclick=()=>{shoreSelectedId=st.id;refreshSelection()};
- });
+ shoreChoices.forEach((st,i)=>{$('pick'+i).onclick=()=>{shoreSelectedId=st.id;refreshSelection()}});
  start.onclick=()=>{const st=shoreChoices.find(st=>st.id===shoreSelectedId);if(st&&mode==='shore')readyWith(st)};
  refreshSelection();
 }
@@ -300,7 +331,100 @@ function showUpgrade(){
  }).join('')+'</div><p>1つ選択'+(growth.player.pending.length>1?' · 残り '+growth.player.pending.length+' 回':'')+'</p></div>');
  row.offers.forEach((o,i)=>{$('upgrade'+i).onclick=()=>{if(mode!=='upgrade'||growth.player.pending[0]!==row)return;growth.player[o.id]+=o.amount;growth.player.pending.shift();saveCollection();if(growth.player.pending.length)showUpgrade();else showShore(true)}});
 }
-function openCollection(){if(!usedCount()||['flying','charging','landing','sinking','collection','trophies','upgrade'].includes(mode))return;collectionReturn=mode;mode='collection';collectionPage=Math.floor(Math.max(0,STONES.findIndex(s=>s.id===selected.id))/6);detailId=knownStone(selected.id)?selected.id:STONES.find(st=>knownStone(st.id))?.id;renderCollection()}
+
+let dataReturn='ready',pendingRestore=null;
+const SAVE_KEY='skip-collection-v011',GAME_SAVE_KEYS=[SAVE_KEY,'skip-growth-enabled','skip-audio','skip-bgm-volume','skip-sfx-volume'];
+const isObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const boundedNumber=(x,lo,hi)=>typeof x==='number'&&Number.isFinite(x)&&x>=lo&&x<=hi;
+function canonicalRecords(src){
+ if(!isObject(src))throw Error('記録データの形式が違います');
+ const out={};
+ for(const st of STONES){if(!Object.hasOwn(src,st.id))continue;const rec=src[st.id];
+  if(!isObject(rec)||!boundedNumber(rec.best,0,1e12)||!boundedNumber(rec.attempts,0,1e10)||!Number.isInteger(rec.attempts))throw Error('石の記録データが不正です');
+  const r={best:rec.best,attempts:rec.attempts};
+  if(rec.cleared!==undefined){if(typeof rec.cleared!=='boolean')throw Error('クリア記録が不正です');r.cleared=rec.cleared}
+  for(const key of ['bestTime','bestPerfect','minSkips','maxChain','maxSkips'])if(rec[key]!==undefined&&rec[key]!==null){
+   if(!boundedNumber(rec[key],0,key==='bestPerfect'?100:1e12))throw Error('記録の数値が不正です');r[key]=rec[key];
+  }
+  out[st.id]=r;
+ }
+ return out;
+}
+function createBackup(){
+ return {format:'MIZUKIRI_SAVE',version:1,createdAt:new Date().toISOString(),collection:JSON.parse(JSON.stringify(collection)),settings:{growthEnabled,sound,bgmLevel,sfxLevel}};
+}
+function parseBackup(raw){
+ if(typeof raw!=='string'||raw.length>1000000)throw Error('バックアップファイルが大きすぎます');
+ let b;try{b=JSON.parse(raw)}catch(e){throw Error('JSON形式のバックアップではありません')}
+ if(!isObject(b)||b.format!=='MIZUKIRI_SAVE'||b.version!==1||!isObject(b.collection)||!isObject(b.settings))throw Error('MIZUKIRIの対応バックアップではありません');
+ const c=b.collection,s=b.settings,g=c.growth;
+ if(!isObject(c.trophies)||!isObject(g)||!isObject(g.player)||!isObject(g.stones))throw Error('育成データがありません');
+ if(typeof s.growthEnabled!=='boolean'||typeof s.sound!=='boolean'||!boundedNumber(s.bgmLevel,0,1)||!boundedNumber(s.sfxLevel,0,1))throw Error('設定データが不正です');
+ const validIntValue=(n,lo,hi)=>boundedNumber(n,lo,hi)&&Number.isInteger(n);
+ const p=g.player;
+ if(!validIntValue(p.level,1,10000)||!validIntValue(p.xp,0,100000000)||!Array.isArray(p.pending)||p.pending.length>100||!GROWTH_ABILITIES.every(a=>validIntValue(p[a.id],0,100000)))throw Error('プレイヤーの成長データが不正です');
+ for(const row of p.pending){
+  if(!isObject(row)||!validIntValue(row.level,1,p.level)||!Array.isArray(row.offers)||row.offers.length!==3||!row.offers.every(o=>isObject(o)&&GROWTH_ABILITIES.some(a=>a.id===o.id)&&[3,4,6].includes(o.amount))||new Set(row.offers.map(o=>o.id)).size!==3)throw Error('未選択の強化データが不正です');
+ }
+ const stones={};for(const st of STONES){if(!Object.hasOwn(g.stones,st.id))continue;const x=g.stones[st.id];if(!isObject(x)||!validIntValue(x.level,1,10000)||!validIntValue(x.xp,0,100000000))throw Error('石の成長データが不正です');stones[st.id]={level:x.level,xp:x.xp}}
+ const trophies={};for(const [id] of TROPHIES)if(c.trophies[id])trophies[id]=true;
+ return {collection:{records:canonicalRecords(c.records),endless:canonicalRecords(c.endless),trophies,growth:{player:{level:p.level,xp:p.xp,force:p.force,carry:p.carry,spin:p.spin,pending:p.pending.map(row=>({level:row.level,offers:row.offers.map(o=>({id:o.id,amount:o.amount}))}))},stones,records:canonicalRecords(g.records),endless:canonicalRecords(g.endless)}},settings:{growthEnabled:s.growthEnabled,sound:s.sound,bgmLevel:s.bgmLevel,sfxLevel:s.sfxLevel}};
+}
+function applySaveData(b){
+ // Write only MIZUKIRI's keys. Roll back all on a storage failure; reload only on success.
+ const before={};for(const k of GAME_SAVE_KEYS)before[k]=localStorage.getItem(k);
+ try{
+  const s=b.settings;localStorage.setItem(SAVE_KEY,JSON.stringify(b.collection));
+  localStorage.setItem('skip-growth-enabled',s.growthEnabled?'on':'off');
+  localStorage.setItem('skip-audio',s.sound?'on':'off');
+  localStorage.setItem('skip-bgm-volume',String(s.bgmLevel));localStorage.setItem('skip-sfx-volume',String(s.sfxLevel));
+ }catch(e){for(const k of GAME_SAVE_KEYS){try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(_){}}throw Error('保存できませんでした。端末の空き容量とサイト設定を確認してください')}
+ location.reload();
+}
+function resetSaveData(){
+ // Progress resets, current mixer settings remain; no other site data is touched.
+ applySaveData({collection:{records:{},endless:{},trophies:{},growth:newGrowth()},settings:{growthEnabled:true,sound,bgmLevel,sfxLevel}});
+}
+function openData(){
+ if(!['ready','shore','over','upgrade'].includes(mode))return;
+ dataReturn=mode;mode='data';setPanel(false);renderData();
+}
+function closeData(){
+ pendingRestore=null;
+ if(dataReturn==='shore')showShore(false);
+ else if(dataReturn==='over'){mode='over';renderResult()}
+ else if(dataReturn==='upgrade')showUpgrade();
+ else {mode='ready';stage.classList.remove('panel-open');ov.classList.add('hidden');ov.innerHTML='';syncHeader()}
+}
+function saveMessage(msg){$('dataMessage').textContent=msg}
+function downloadBackup(){
+ const data=JSON.stringify(createBackup(),null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='MIZUKIRI-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ saveMessage('バックアップのダウンロードを開始しました');
+}
+function renderData(){
+ pendingRestore=null;
+ showPanel('<div class="glass data-panel"><h2>データ管理</h2><p>Lv.'+growth.player.level+' ・ '+usedCount()+'/12 石 ・ '+clearedCount()+' CLEAR</p><div class="data-row"><button id="backupFile">バックアップを保存</button><button class="secondary" id="backupCopy">バックアップをコピー</button></div><div class="data-row"><label for="restoreFile">バックアップから復元</label><input type="file" id="restoreFile" accept=".json,application/json,text/plain"><textarea id="restoreText" placeholder="バックアップのJSONを貼り付け"></textarea><button class="secondary" id="restoreReview">復元内容を確認</button></div><p class="data-message" id="dataMessage" role="status"></p><div class="actions"><button class="secondary" id="dataBack">戻る</button><button class="danger" id="resetReview">データをリセット</button></div></div>');
+ $('backupFile').onclick=()=>{try{downloadBackup()}catch(e){saveMessage('保存できませんでした。コピーをお試しください')}};
+ $('backupCopy').onclick=async()=>{const data=JSON.stringify(createBackup());try{await navigator.clipboard.writeText(data);saveMessage('コピーしました')}catch(e){$('restoreText').value=data;$('restoreText').focus();$('restoreText').select();saveMessage('選択したバックアップをコピーしてください')}};
+ $('restoreFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>1000000)throw Error('バックアップファイルが大きすぎます');const raw=await f.text();if(mode==='data'&&$('restoreText')){$('restoreText').value=raw;reviewRestore(raw)}}catch(err){if($('dataMessage'))saveMessage(err.message||'読み込みに失敗しました')}};
+ $('restoreReview').onclick=()=>reviewRestore($('restoreText').value);
+ $('dataBack').onclick=closeData;$('resetReview').onclick=reviewReset;
+}
+function reviewRestore(raw){
+ try{pendingRestore=parseBackup(raw)}catch(e){saveMessage(e.message);return}
+ const b=pendingRestore,c=b.collection,g=c.growth,used=STONES.filter(st=>c.records[st.id]||c.endless[st.id]||g.records[st.id]||g.endless[st.id]).length,clear=STONES.filter(st=>c.records[st.id]?.cleared||g.records[st.id]?.cleared).length;
+ showPanel('<div class="glass data-panel"><h2>復元の確認</h2><p>Lv.'+g.player.level+' ・ '+used+'/12 石 ・ '+clear+' CLEAR</p><p>現在のデータはこのバックアップで上書きされます。</p><div class="data-row"><button class="secondary" id="backupFile">現在のデータを保存</button><button id="dataCancel" class="secondary">キャンセル</button><button class="danger" id="dataConfirm">上書きして復元</button></div><p class="data-message" id="dataMessage" role="status"></p></div>');
+ $('backupFile').onclick=()=>{try{downloadBackup()}catch(e){saveMessage('バックアップを保存できませんでした')}};
+ $('dataCancel').onclick=renderData;$('dataConfirm').onclick=()=>{if(!pendingRestore)return;try{applySaveData(pendingRestore)}catch(e){saveMessage(e.message)}};
+}
+function reviewReset(){
+ showPanel('<div class="glass data-panel"><h2>リセットの確認</h2><p>育成・飛距離・図鑑・トロフィーを初期化します。音量設定は保持します。</p><div class="data-row"><button class="secondary" id="backupFile">現在のデータを保存</button><label for="resetCheck"><input type="checkbox" id="resetCheck"> すべてのプレイ記録を消す</label><button class="secondary" id="dataCancel">キャンセル</button><button class="danger" id="dataConfirm" disabled>リセットする</button></div><p class="data-message" id="dataMessage" role="status"></p></div>');
+ $('backupFile').onclick=()=>{try{downloadBackup()}catch(e){saveMessage('バックアップを保存できませんでした')}};
+ $('resetCheck').onchange=()=>{$('dataConfirm').disabled=!$('resetCheck').checked};
+ $('dataCancel').onclick=renderData;$('dataConfirm').onclick=()=>{if(!$('resetCheck').checked)return;try{resetSaveData()}catch(e){saveMessage(e.message)}};
+}
+function openCollection(){if(!usedCount()||['flying','charging','landing','sinking','collection','trophies','upgrade','data'].includes(mode))return;collectionReturn=mode;mode='collection';collectionPage=Math.floor(Math.max(0,STONES.findIndex(s=>s.id===selected.id))/6);detailId=knownStone(selected.id)?selected.id:STONES.find(st=>knownStone(st.id))?.id;renderCollection()}
 function bookRecordLines(st){
  const lines=[];for(const enhanced of [true,false])for(const m of ['course','endless']){
   const r=modeRecords(m,enhanced)[st.id];if(!r)continue;
@@ -341,7 +465,8 @@ function audioInit(){if(!sound)return;try{
 function tone(f,d=.13,v=.09,type='sine',end=f,delay=0,attack=.008,pan=0,bus=null){
  if(!sound||!audio||!master||v<.0002)return;try{const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain(),floor=.00005;
  o.type=type;o.frequency.setValueAtTime(Math.max(25,f),t);o.frequency.exponentialRampToValueAtTime(Math.max(25,end),t+d);
- g.gain.setValueAtTime(floor,t);g.gain.exponentialRampToValueAtTime(Math.max(floor,v),t+attack);g.gain.exponentialRampToValueAtTime(floor,t+d);
+ g.gain.setValueAtTime(floor,t);g.gain.exponentialRampToValueAtTime(Math.max(floor,v),t+attack);if(bus===beatBus&&d>=.10){const hold=Math.min(.035,d*.20);g.gain.linearRampToValueAtTime(Math.max(floor,v*.79),t+attack+hold);g.gain.exponentialRampToValueAtTime(Math.max(floor,v*.23),t+d*.72);}
+ g.gain.exponentialRampToValueAtTime(floor,t+d);
  o.connect(g);let stereo=null;if(pan&&audio.createStereoPanner){stereo=audio.createStereoPanner();stereo.pan.value=pan;g.connect(stereo);stereo.connect(bus||master)}else g.connect(bus||master);if(bus===beatBus)beatVoices.add(o);o.onended=()=>{beatVoices.delete(o);o.disconnect();g.disconnect();if(stereo)stereo.disconnect()};o.start(t);o.stop(t+d+.015);
  }catch(e){}}
 function splash(kind){
@@ -376,7 +501,7 @@ function harmonyAt(position=bgmPosition()){
  const next=map[lo+1],remaining=(next?next[0]:BGM_HARMONY.duration)-t;
  // If the short cue will overlap a chord change, prioritize a common tone.
  let available=notes;
- if(next&&remaining<.11){const nr=next[1],other=[nr,(nr+(next[2]?3:4))%12,(nr+7)%12],common=notes.filter(p=>other.includes(p));if(common.length)available=common}
+ if(next&&remaining<.23){const nr=next[1],other=[nr,(nr+(next[2]?3:4))%12,(nr+7)%12],common=notes.filter(p=>other.includes(p));if(common.length)available=common}
  return {root,notes,available,remaining,index:lo};
 }
 function chooseCuePitch(n,h){
@@ -401,43 +526,50 @@ function percussionNoise(strength,hat){if(!sound||!audio||!beatBus||!noiseBuffer
 // A bounded Shepard-style stack gives continuous ascending pitch classes
 // without ever playing a harsh or arbitrarily high oscillator. Chord notes
 // are fixed in pitch; only their octave weights and timbre evolve with chain.
+function comboRank(n){return n>=100?4:n>=50?3:n>=20?2:n>=10?1:0}
+function comboMilestone(n){return n===10||n===20||n===50||n===100||n>100&&n%100===0}
 function chordStack(midi,n,perfect,total,duration){
- const pc=mod12(midi),center=(perfect?66:61)+9*(1-Math.exp(-n/18)),width=7.2,voices=[];
- for(let m=48;m<=88;m++)if(mod12(m)===pc){
+ const pc=mod12(midi),center=(perfect?70:64)+6*(1-Math.exp(-n/25)),width=7.2,voices=[];
+ for(let m=48;m<=84;m++)if(mod12(m)===pc){
   const weight=Math.exp(-.5*((m-center)/width)**2);if(weight>.035)voices.push({m,weight});
  }
  const norm=voices.reduce((s,v)=>s+v.weight,0)||1;
- for(const v of voices){
-  const f=midiHz(v.m),level=total*v.weight/norm;
-  musicTone(f,duration,level,perfect&&v.m<=80?'triangle':'sine',f,0,.0025);
- }
+ for(const v of voices){const f=midiHz(v.m),level=total*v.weight/norm;musicTone(f,duration,level,perfect&&v.m<=78?'triangle':'sine',f,0,.003)}
 }
 function strike(n,perfect){
  if(!sound||!audio||!beatBus||sfxLevel===0)return;
- const t=audio.currentTime,amp=perfect?1:.61,h=harmonyAt(),m=chooseCuePitch(n,h);
+ const t=audio.currentTime,count=n+1,rank=comboRank(count),milestone=comboMilestone(count),amp=perfect?1:.60,h=harmonyAt(),m=chooseCuePitch(n,h);
  beatBus.gain.cancelScheduledValues(t);beatBus.gain.setTargetAtTime(1,t,.004);
- // Immediate, unpitched attacks preserve a snappy response independent of BGM beats.
- musicTone(perfect?150:125,.055,amp*.046,'sine',60,0,.002);
- percussionNoise(amp*(.042+.006*Math.min(4,Math.floor(n/12))),false);splash(perfect?'PERFECT':'GOOD');
- const evolve=1-Math.exp(-n/24),duration=perfect?.094+.021*evolve:.066;
- chordStack(m,n,perfect,perfect?.086+.013*evolve:.045,duration);
- // Secondary chord tones and a true octave partial emerge as combos build.
- if(perfect&&n>=7){
-  const options=h.available.filter(pc=>pc!==mod12(m));
-  if(options.length){
-   const pc=options[(Math.floor(n/8)+n)%options.length],note=nearestPitch(pc,70+6*evolve,56,84),f=midiHz(note);
-   musicTone(f,.090+.025*evolve,.012+.015*evolve,'sine',f,0,.003,n%2?.15:-.15);
-  }
+ // A short attack plus an audible held body, in the phone speaker's midrange.
+ musicTone(perfect?158:125,.075,amp*.060,'sine',72,0,.002);
+ percussionNoise(amp*(.055+.006*rank),false);splash(perfect?'PERFECT':'GOOD');
+ const evolve=1-Math.exp(-n/21),duration=perfect?.180+.012*rank:.135;
+ chordStack(m,n,perfect,perfect?.205+.013*rank:.118,duration);
+ const lead=midiHz(nearestPitch(mod12(m),73,64,81));
+ if(perfect)musicTone(lead,.115+.016*rank,.049+.006*rank,'triangle',lead,0,.004);
+ // Chord layers share pitch classes with the song at the moment of the tap.
+ if(perfect&&rank>=1){
+  const options=h.available.filter(pc=>pc!==mod12(m)),pc=options.length?options[(Math.floor(n/7)+n)%options.length]:mod12(m);
+  const f=midiHz(nearestPitch(pc,67+3*evolve,60,82));
+  musicTone(f,.160+.014*rank,.037+.007*rank,'sine',f,0,.006,n%2?.10:-.10);
  }
- if(perfect&&n>=15){
-  const partial=midiHz(nearestPitch(mod12(m),76,65,84))*2;
-  musicTone(partial,.043,.008+.008*evolve,'sine',partial,0,.002);
+ if(perfect&&rank>=2){
+  const bass=midiHz(nearestPitch(h.available.includes(h.root)?h.root:mod12(m),53,45,59));
+  musicTone(bass,.150+.015*rank,.038+.006*rank,'triangle',bass,0,.004);
  }
- if(perfect&&(n+1)%8===0)percussionNoise(.040,true);
- if(perfect&&(n+1)%32===0){
-  const root=midiHz(nearestPitch(h.root,57,48,65));musicTone(root,.12,.025,'triangle',root,0,.003);
+ if(perfect&&rank>=3){
+  const shimmer=midiHz(nearestPitch(mod12(m),82,76,86));
+  musicTone(shimmer,.092+.012*rank,.022,'sine',shimmer,0,.003);
  }
- if(perfect)bgmDuckUntil=performance.now()+95;
+ if(milestone){
+  const root=midiHz(nearestPitch(h.available.includes(h.root)?h.root:mod12(m),57,48,65));
+  musicTone(root,.24,amp*.061,'triangle',root,0,.006);
+  const pcs=h.available.filter(pc=>pc!==mod12(m));
+  if(pcs.length){const f=midiHz(nearestPitch(pcs[0],77,68,84));musicTone(f,.20,amp*.038,'sine',f,0,.008);}
+  percussionNoise(amp*.052,true);
+ }
+ // Brief sidechain-style space for the cue, while retaining the original track.
+ bgmDuckUntil=performance.now()+(milestone?235:perfect?175:120);
 }
 function clearHarmony(){
  const h=harmonyAt(),root=nearestPitch(h.root,72,65,80),fifth=nearestPitch((h.root+7)%12,root+7,65,88);
@@ -458,7 +590,7 @@ function startBgm(){stopBgm();bgmState='playing';setBgmTarget(ordinaryBgmTarget(
 function fadeBgm(){if(bgmState!=='playing')return;bgmState='fading';bgmFadeStart=performance.now();bgmFadeEnd=bgmFadeStart+580;lastBgmTarget=-1;
  if(!sound||document.hidden||bgm.paused){stopBgm();return}setBgmTarget(0,.13)}
 function updateBgm(){const now=performance.now();if(bgmState==='fading'){if(now>=bgmFadeEnd){stopBgm();return}if(!bgmGain)setBgmTarget(ordinaryBgmTarget()*Math.max(0,(bgmFadeEnd-now)/(bgmFadeEnd-bgmFadeStart)));return}
- if(bgmState==='playing'){setBgmTarget(ordinaryBgmTarget()*(now<bgmDuckUntil?.90:1),.048)}}
+ if(bgmState==='playing'){setBgmTarget(ordinaryBgmTarget()*(now<bgmDuckUntil?.72:1),now<bgmDuckUntil?.018:.065)}}
 function applyAudioLevels(){if(master&&audio)master.gain.setTargetAtTime(sound&&!document.hidden?.78*sfxLevel:0,audio.currentTime,.035);
  if(!sound||bgmLevel===0||document.hidden){setBgmTarget(0,.025);try{bgm.pause()}catch(e){}if(bgmState==='fading')stopBgm()}
  else if(bgmState==='playing'){setBgmTarget(ordinaryBgmTarget(),.05);ensureBgmPlaying()}
@@ -466,7 +598,7 @@ function applyAudioLevels(){if(master&&audio)master.gain.setTargetAtTime(sound&&
 function setPanel(open){panelOpen=open;$('audioPanel').classList.toggle('hidden',!open);$('sound').setAttribute('aria-expanded',String(open))}
 function saveAudio(){try{localStorage.setItem('skip-audio',sound?'on':'off');localStorage.setItem('skip-bgm-volume',String(bgmLevel));localStorage.setItem('skip-sfx-volume',String(sfxLevel))}catch(e){}}
 function syncMixer(){const b=Math.round(bgmLevel*100),s=Math.round(sfxLevel*100);$('bgmVolume').value=String(b);$('sfxVolume').value=String(s);$('bgmValue').textContent=b+'%';$('sfxValue').textContent=s+'%';$('sound').textContent=sound?'♪':'×';$('audioMute').textContent=sound?'音声 ON':'音声 OFF';$('audioMute').setAttribute('aria-pressed',String(sound))}
-$('sound').onclick=()=>setPanel(!panelOpen);$('audioClose').onclick=()=>setPanel(false);
+$('sound').onclick=()=>setPanel(!panelOpen);$('audioClose').onclick=()=>setPanel(false);$('dataSettings').onclick=openData;
 $('audioMute').onclick=()=>{sound=!sound;if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
 $('bgmVolume').oninput=e=>{bgmLevel=Math.max(0,Math.min(1,Number(e.target.value)/100));if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
 $('sfxVolume').oninput=e=>{sfxLevel=Math.max(0,Math.min(1,Number(e.target.value)/100));if(sound)audioInit();saveAudio();syncMixer();applyAudioLevels()};
@@ -520,7 +652,7 @@ const nextGoal=m=>runMode==='course'?Math.min(BANK,m+50):m<300?300:m<500?500:m<1
 function visibleGates(center,span){if(runMode==='course')return [50,100];const gs=[150,300,500,1000];for(let m=Math.max(1500,Math.floor((center-span)/500)*500);m<=center+span+10;m+=500)gs.push(m);return gs}
 const slope=(x,t)=>(wave(x+.12,t)-wave(x-.12,t))/.24;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function reset(){stopBgm();setPanel(false);cutBeat();lastBeatAt=-Infinity;cueCursor=60;lastCueIndex=-1;zoom=1;launchZoomDuration=.23;releasedCharge=0;releasedPose=0;attempted=false;chain=0;goal=runMode==='endless'?150:50;flightAge=0;landingAge=0;sinkingAge=0;clearTime=0;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 '+goal+' m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
+function reset(){comboPulse=0;milestonePulse=0;displayMilestone=0;stopBgm();setPanel(false);cutBeat();lastBeatAt=-Infinity;cueCursor=60;lastCueIndex=-1;zoom=1;launchZoomDuration=.23;releasedCharge=0;releasedPose=0;attempted=false;chain=0;goal=runMode==='endless'?150:50;flightAge=0;landingAge=0;sinkingAge=0;clearTime=0;goalFlash=0;grade='';pending=null;comboFlash=0;topSpeed=0;perfectCount=0;settledCount=0;maxChain=0;$('goal').textContent='次の目標 '+goal+' m';$('goalFlash').textContent='';stone={x:0,y:1.2,vx:0,vy:0};camera=0;skips=0;charge=0;buffer=-99;impact=-99;particles=[];ripples=[];trail=[];flash=0;shown=0;feedback.textContent='';$('distance').textContent='0.0';$('count').textContent='0'}
 const powerAt=ms=>1-Math.abs(1-((Math.max(0,ms)/1050)%2));
 // The six wind-up cels play once using hold duration, not the oscillating power.
 const chargePoseAt=ms=>6*smooth01(Math.max(0,ms)/360);
@@ -545,8 +677,8 @@ function settle(result){
  if(runMode==='endless'&&result==='MISS'){settledCount++;chain=0;say('MISS');missSound();beginSinking();return}
  const decay=Math.pow(.985,Math.max(0,clock-p.at));
  stone.vx=clamp(stone.vx+(speedAfter(p.v,p.favorable,result)-p.v)*decay,0,selected.cap);settledCount++;if(result==='PERFECT')perfectCount++;topSpeed=Math.max(topSpeed,stone.vx);
- if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));if(!p.cuePlayed)strike(chain-1,result==='PERFECT');if(chain%8===0)comboFlash=.5;if(p.ripple){p.ripple.quality=1;p.ripple.t=0}}
- else{chain=0;say('MISS');missSound()}
+ if(good){chain++;maxChain=Math.max(maxChain,chain);say(result+(chain>=2?' · '+chain+' CHAIN!':'!'));if(!p.cuePlayed)strike(chain-1,result==='PERFECT');comboPulse=1;if(comboMilestone(chain)){displayMilestone=chain;milestonePulse=1.05;comboFlash=.32}if(p.ripple){p.ripple.quality=1;p.ripple.t=0;p.ripple.combo=chain;p.ripple.perfect=result==='PERFECT'}}
+ else{chain=0;comboPulse=0;milestonePulse=0;say('MISS');missSound()}
  if(stone.vx<5&&!good){if(runMode==='endless')beginSinking();else finish()}
 }
 function hit(){
@@ -583,7 +715,7 @@ function resultXPMarkup(r){if(!r.exp)return '';const e=r.exp;return '<div class=
 function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  const endless=r.runMode==='endless',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.22 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?'育成':'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ const text='水切り SKIP 0.23 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?'育成':'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
  showPanel('<div class="glass"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+(r.enhanced?'育成':'腕試し')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><div class="result-heading'+(r.cleared&&heroReady()?' with-hero':'')+'"><div class="result-copy"><h2>'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong></div>'+(r.cleared?clearHeroMarkup():'')+'</div><div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+resultXPMarkup(r)+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice">🏆 '+r.awards.slice(0,2).join(' / ')+(r.awards.length>2?' +'+(r.awards.length-2):'')+'</div>':'')+'<div class="actions"><button id="retryResult">'+(growth.player.pending.length?'強化を選ぶ':'河原へ')+'</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">🏆</button></div></div>');
  $('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
@@ -594,7 +726,7 @@ function beginLanding(previousX,dt){
  if(pending){settledCount++;pending=null}
  clearHarmony();
 }
-function step(dt){clock+=dt;time+=dt;flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
+function step(dt){clock+=dt;time+=dt;comboPulse=Math.max(0,comboPulse-dt*2.2);milestonePulse=Math.max(0,milestonePulse-dt);flash=Math.max(0,flash-dt);comboFlash=Math.max(0,comboFlash-dt);if(mode==='charging')charge=powerAt(performance.now()-chargeStart);
 if(mode==='flying'&&pending&&clock-pending.at>.18*FLIGHT_RATE)settle('MISS');
 if(mode==='sinking'){sinkingAge+=dt;const u=clamp(sinkingAge/.32,0,1);stone.y=sinkingStart*(1-u)+(wave(stone.x,time)-.35)*u;camera+=(stone.x-camera)*Math.min(1,dt*12);if(u>=1)finish(false)}
 if(mode==='landing'){landingAge+=dt;const u=clamp(landingAge/.48,0,1);stone.x=BANK+1.15*u;stone.y=landingStart*(1-u)+.30*u+.3*Math.sin(Math.PI*u);camera+=(stone.x-camera)*Math.min(1,dt*10);if(u>=1)finish(true)}
@@ -797,6 +929,36 @@ function clearHeroMarkup(){
  if(!heroReady())return '';
  return '<figure class="clear-hero" aria-label="主人公のガッツポーズ"><img class="hero-anticipation" src="'+HERO_FRAMES[6].src+'" alt=""><img class="hero-triumph" src="'+HERO_FRAMES[7].src+'" alt=""></figure>';
 }
+
+function comboTint(rank){return ['#eafcff','#7ee5f5','#ffdf8f','#c0a9ff','#a2fff1'][rank]}
+function drawComboAtmosphere(base,sx,sy){
+ if(mode!=='flying'||chain<10)return;
+ const rank=comboRank(chain),tint=comboTint(rank),pulse=reducedMotion?0:comboPulse,edgeStrength=Math.min(.22,.055+rank*.026+pulse*.065+(milestonePulse>0?.035:0));
+ ctx.save();
+ // Peripheral light and reflections; the centre, prediction and hit ring stay untouched.
+ const side=Math.min(W*.16,78);
+ for(const right of [false,true]){
+  const g=ctx.createLinearGradient(right?W:0,0,right?W-side:side,0);g.addColorStop(0,tint);g.addColorStop(1,'transparent');
+  ctx.globalAlpha=edgeStrength;ctx.fillStyle=g;ctx.fillRect(right?W-side:0,0,side,H);
+ }
+ if(rank>=2){
+  const n=8+rank*4,par=reducedMotion?0:time;
+  for(let j=0;j<n;j++){
+   const right=j%2===0,xx=right?W-(9+(j*31%Math.max(12,side-8))):9+(j*31%Math.max(12,side-8)),yy=base+7+(j*27%Math.max(15,H-base-8));
+   ctx.globalAlpha=(.12+.06*pulse)*(.6+.4*Math.sin(j*2+par*2.3)**2);ctx.fillStyle=tint;
+   ctx.fillRect(xx-4-rank*2,yy,8+rank*4,1.5+rank*.35);
+  }
+ }
+ if(rank>=3&&!reducedMotion){
+  for(let j=0;j<10;j++){const xx=j%2?W-8-(j*29%Math.max(10,side-8)):8+(j*29%Math.max(10,side-8)),yy=((j*91-time*27)%H+H)%H;ctx.globalAlpha=.18+pulse*.14;ctx.fillStyle=tint;ctx.beginPath();ctx.arc(xx,yy,1.3+rank*.3,0,Math.PI*2);ctx.fill()}
+ }
+ ctx.restore();
+}
+function drawMilestone(){
+ if(mode!=='flying'||milestonePulse<=0||chain<10)return;
+ const rank=comboRank(displayMilestone),a=Math.min(1,milestonePulse*3),label=displayMilestone+' CHAIN';
+ ctx.save();ctx.globalAlpha=a;ctx.font='900 '+Math.round(clamp(W*.053,15,22))+'px system-ui';ctx.textAlign='right';ctx.textBaseline='top';ctx.lineWidth=4;ctx.strokeStyle='#143547';ctx.fillStyle=comboTint(rank);ctx.strokeText(label,W-12,14);ctx.fillText(label,W-12,14);ctx.restore();
+}
 function draw(){if(W<=0||H<=0)return;const scale=clamp(Math.min(W/13,H/8),18,45)*zoom,base=H*.68,sx=x=>W*.42+(x-camera)*scale,sy=y=>base-y*Math.min(scale*1.35,Math.max(10,(base-70)/(selected.viewHeight+.75*waveIntensity(stone.x))));
 const scene=dayScene(flightAge/FLIGHT_RATE),colors=scene.palette,night=scene.night;
 const sky=ctx.createLinearGradient(0,0,0,H*.67);sky.addColorStop(0,colors[0]);sky.addColorStop(.52,colors[1]);sky.addColorStop(1,colors[2]);ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -813,10 +975,18 @@ ctx.save();ctx.clip();
 function reflection(body,moon){if(body.alpha<=0)return;const x=body.xx*W,y0=sy(wave(camera+(x-W*.42)/scale,time)),strength=body.alpha*(moon?.20:.30)*(1-.35*Math.max(0,body.alt));
  ctx.fillStyle=moon?'#c1e7ff':'#ffe2aa';for(let i=0;i<30;i++){const p=i/29,y=y0+(H-y0)*p,w=(4+W*.17*p)*(.55+.45*Math.sin(i*2.137+time*1.65)**2);const shift=Math.sin(i*.58-time*1.15)*W*.022*(.3+p);ctx.globalAlpha=strength*(1-p*.72)*(.54+.46*Math.sin(i*1.82+time*2.1)**2);ctx.fillRect(x+shift-w/2,y,w,1+p*2.2)}
 }
-reflection(scene.sun,false);reflection(scene.moon,true);ctx.restore();
+reflection(scene.sun,false);reflection(scene.moon,true);ctx.restore();drawComboAtmosphere(base,sx,sy);
 ctx.strokeStyle='rgba(210,250,255,'+(.70-night*.24)+')';ctx.lineWidth=2;ctx.beginPath();for(let x=0;x<=W;x+=3){let y=sy(wave(camera+(x-W*.42)/scale,time));x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();
 for(let j=0;j<6;j++){ctx.strokeStyle='rgba(177,230,245,'+(.08+j*.012)*(1-night*.35)+')';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<=W;x+=6){let y=base+20+j*H*.061+Math.sin(x*.035+j*2+time*(.4+j*.08)+camera*.13)*4; x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke()}
-for(let r of ripples){if(r.quality&&r.t<.38){ctx.strokeStyle='rgba(255,240,166,'+(1-r.t/.38)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(sx(r.x),sy(r.y),18+r.t*90,0,Math.PI*2);ctx.stroke()}ctx.strokeStyle='rgba(230,255,246,'+(1-r.t/1.1)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(sx(r.x),sy(wave(r.x,time))+2,3+r.t*54,2+r.t*6,0,0,Math.PI*2);ctx.stroke()}
+for(let r of ripples){
+ const rank=comboRank(r.combo||0),xx=sx(r.x),yy=sy(wave(r.x,time))+2;
+ if(r.quality&&r.t<.38){
+  ctx.save();ctx.globalAlpha=Math.max(0,1-r.t/.38)*.76;ctx.strokeStyle=rank?comboTint(rank):'#fff0a6';ctx.lineWidth=2.5+rank*.35;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=rank?6+rank:3;ctx.beginPath();ctx.ellipse(xx,yy,12+r.t*85,4+r.t*20,0,0,Math.PI*2);ctx.stroke();
+  if(rank&&!reducedMotion){ctx.globalAlpha*=.65;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(xx,yy,21+r.t*112,6+r.t*29,0,0,Math.PI*2);ctx.stroke();for(let j=0;j<5+rank*3;j++){const angle=j*2.4,rad=10+r.t*82,px=xx+Math.cos(angle)*rad,py=yy-Math.abs(Math.sin(angle))*rad*.54;ctx.fillStyle=comboTint(rank);ctx.fillRect(px,py,2+rank*.25,2+rank*.25)}}
+  ctx.restore();
+ }
+ ctx.strokeStyle='rgba(230,255,246,'+(1-r.t/1.1)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(xx,yy,3+r.t*54,2+r.t*6,0,0,Math.PI*2);ctx.stroke()
+}
 for(let p of particles){ctx.fillStyle='rgba(221,255,250,'+(1-p.age/p.life)+')';ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),p.r,0,Math.PI*2);ctx.fill()}
 // Procedural gravel shoreline at the actual launch point.
 const launchEdge=sx(.45);if(launchEdge>-40){ctx.save();const edge=sy(.45);ctx.fillStyle='#796f5d';ctx.beginPath();ctx.moveTo(0,edge-16);ctx.lineTo(launchEdge-scale*.35,edge-8);ctx.lineTo(launchEdge,sy(.02));ctx.lineTo(launchEdge+scale*.2,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.fillStyle='#c1b49a';ctx.beginPath();ctx.moveTo(0,edge-16);ctx.lineTo(launchEdge-scale*.35,edge-8);ctx.lineTo(launchEdge,sy(.02));ctx.lineTo(launchEdge-5,sy(.02)+10);ctx.lineTo(0,edge+18);ctx.closePath();ctx.fill();for(let i=0;i<65;i++){const wx=-.12-(i*1.73%18),xx=sx(wx),yy=edge+13+(i*29%100);if(xx<4||xx>launchEdge-10||yy>H-4)continue;ctx.fillStyle=['#ada18a','#8f9284','#d0c1a7','#5f6864'][i%4];ctx.beginPath();ctx.ellipse(xx,yy,3+i%5,2+i%3,(i%7)*.4,0,Math.PI*2);ctx.fill()}ctx.restore()}
@@ -850,7 +1020,7 @@ if(mode==='flying'&&goal-stone.x<=35&&sx(goal)>W-18){
 if(mode==='flying'){const prediction=contactPrediction(),px=sx(prediction.x),py=sy(prediction.y);if(px>=0&&px<=W){ctx.save();const a=clamp(1-prediction.eta/.8,0,1);ctx.strokeStyle='#163b49';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(px,py,22,8,0,0,Math.PI*2);ctx.stroke();ctx.shadowColor='#64efff';ctx.shadowBlur=5+a*12;ctx.strokeStyle='rgba(130,245,255,'+(.72+a*.28)+')';ctx.fillStyle='rgba(110,240,255,'+(.12+a*.22)+')';ctx.lineWidth=3;ctx.fill();ctx.stroke();ctx.restore()}else{const edge=px>W?W-17:17,yy=clamp(py,60,H-26),dir=px>W?1:-1;ctx.save();ctx.strokeStyle='#163b49';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(edge-dir*12,yy-8);ctx.lineTo(edge,yy);ctx.lineTo(edge-dir*12,yy+8);ctx.stroke();ctx.strokeStyle='#98f9ff';ctx.lineWidth=2.7;ctx.stroke();ctx.restore()}}
 const tier=mode==='flying'?speedTier():0;
 if(tier>=2){ctx.save();ctx.strokeStyle=tier===3?'#e5fbff55':'#ffe7a344';ctx.lineWidth=1.5;for(let i=0;i<12;i++){let xx=((i*97-time*stone.vx*15)%W+W)%W,yy=(i*71)%H;if(Math.abs(yy-sy(stone.y))<85)continue;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-25-tier*13,yy+2);ctx.stroke()}ctx.restore()}
-for(let p of trail){let a=clamp(1-(clock-p.t)/.8,0,1);ctx.save();ctx.globalAlpha=a*(tier?.8:.6);ctx.fillStyle=tier===3?'hsl('+((p.t*250)%360)+',95%,70%)':tier===2?'#ffd66a':tier===1?'#b9f5ff':'#fff5cf';if(tier){ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=5+tier*2}ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),2*a+1+tier*a,0,Math.PI*2);ctx.fill();ctx.restore()}
+for(let p of trail){let a=clamp(1-(clock-p.t)/.8,0,1);ctx.save();ctx.globalAlpha=a*(tier?.8:.6);const rank=mode==='flying'?comboRank(chain):0;ctx.fillStyle=tier===3?'hsl('+((p.t*250)%360)+',95%,70%)':tier===2?'#ffd66a':tier===1?'#b9f5ff':'#fff5cf';if(tier||rank){ctx.shadowColor=rank?comboTint(rank):ctx.fillStyle;ctx.shadowBlur=5+tier*2+rank}ctx.beginPath();ctx.arc(sx(p.x),sy(p.y),2*a+1+tier*a+rank*.30*a,0,Math.PI*2);ctx.fill();ctx.restore()}
 if(['ready','charging','flying','landing','sinking'].includes(mode)){let x=held&&human?human.hand[0]:sx(stone.x),y=held&&human?human.hand[1]:sy(stone.y);if(mode==='flying'&&human){if(human.sprite&&human.age<.045){const blend=smooth01(human.age/.045);x=human.hand[0]+(x-human.hand[0])*blend;y=human.hand[1]+(y-human.hand[1])*blend}else if(!human.sprite&&human.wind>0){x-=human.h*.18*human.wind;y+=human.h*.105*human.wind}}let eta=mode==='flying'?contactETA():9;let near=eta<=timingWindows().good;
  const personH=human?.sprite?human.h/zoom:throwerHeight(scale/zoom),waitScale=personH/(12*stoneWidth(selected)),grow=held?0:mode==='flying'?launchProgress():1,artScale=waitScale+(zoom-waitScale)*grow;
  ctx.save();if(mode==='sinking')ctx.globalAlpha=clamp(1-sinkingAge/.32,0,1);ctx.translate(x,y);ctx.scale(artScale,artScale);ctx.rotate(mode==='flying'?clamp(-stone.vy*.06+selected.irregular*.40*Math.sin(flightAge*10),-.55,.55):-.15);
@@ -873,7 +1043,7 @@ if(mode==='ready'||mode==='charging'){
  else{ctx.lineCap='round';ctx.strokeStyle=q>=.92?'#fff2a5':'#c8ffeb';ctx.beginPath();ctx.arc(gx,gy,r,-Math.PI/2,-Math.PI/2+q*2*Math.PI);ctx.stroke()}
  ctx.fillStyle=q>=.92?'#fff2a5':'#edfdf8';ctx.font='bold '+Math.round(r*.56)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(Math.round(q*100)+'%',gx,gy+1);ctx.restore();
 }}
-if(comboFlash>0){ctx.save();ctx.strokeStyle='rgba(255,237,155,'+Math.min(.9,comboFlash*2)+')';ctx.lineWidth=5;ctx.shadowColor='#ffeb8a';ctx.shadowBlur=18;ctx.strokeRect(3,3,W-6,H-6);ctx.restore()}
+if(comboFlash>0&&!reducedMotion){ctx.save();ctx.globalAlpha=Math.min(.40,comboFlash*1.2);ctx.strokeStyle=comboTint(comboRank(chain));ctx.lineWidth=3;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=8;ctx.strokeRect(3,3,W-6,H-6);ctx.restore()}drawMilestone();
 if(mode==='flying'){
  $('distance').textContent=shown.toFixed(1);
  const remaining=Math.max(0,Math.ceil(goal-stone.x));$('goal').textContent=(runMode==='course'&&goal===BANK?'対岸 150 m':'次の目標 '+goal+' m')+(remaining<=35?' / あと '+remaining+' m':'');$('goal').classList.toggle('approach',remaining<=35);
