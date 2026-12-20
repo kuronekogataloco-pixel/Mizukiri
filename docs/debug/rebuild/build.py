@@ -30,7 +30,7 @@ s=s.replace('MIZUKIRI_SAVE','MIZUKIRI_DEBUG_SAVE').replace('MIZUKIRI-v035-save-'
 s=s.replace('試験版データ管理','検証版データ管理').replace('Ver.0.24のデータには影響しません。','通常版・旧版のデータには影響しません。').replace('Ver.0.24のデータ','通常版のデータ')
 s=s.replace('水切り / SKIP Ver.0.35','水切り / SKIP DEBUG Ver.0.35').replace('0.35 試験版','0.35 DEBUG').replace('class="trial-ver">0.35','class="trial-ver">DEBUG')
 s=s.replace('https://kuronekogataloco-pixel.github.io/Mizukiri/v035/','https://kuronekogataloco-pixel.github.io/Mizukiri/debug/')
-s=rep(s,'</head><body>','<link rel="stylesheet" href="panel.css"></head><body>')
+s=rep(s,'</head><body>','<link rel="stylesheet" href="panel.css?v=2"></head><body>')
 s=rep(s,'</main>\n<script src=',get('panel.html').split('<dialog')[0]+'</main>\n<dialog'+get('panel.html').split('<dialog',1)[1]+'\n<script src=')
 s=rep(s,'const byId=id=>',get('panel.js')+'\nconst byId=id=>')
 s=rep(s,'const knownStone=id=>!!(collection.records[id]||collection.endless[id]||growth.records[id]||growth.endless[id]);',"const knownStone=id=>debugUnlock==='used'||debugUnlock==='clear'?true:debugUnlock==='new'?debugSeen.has(id):!!(collection.records[id]||collection.endless[id]||growth.records[id]||growth.endless[id]);")
