@@ -1,0 +1,31 @@
+<button id="debug-access" type="button" aria-label="検証設定を開く">DEBUG・設定</button>
+<dialog id="debug-dialog" aria-labelledby="db-title">
+<header><div><h2 id="db-title">MIZUKIRI 検証モード</h2><p>Ver.0.35ベース · 通常版と完全分離</p></div><button id="db-close" type="button" aria-label="設定を閉じる">閉じる</button></header>
+<div id="debug-body">
+<section class="db-section"><div class="db-row"><h3>プレイヤー</h3><output id="db-level-out"></output></div>
+<input id="db-level" aria-label="プレイヤーレベル" type="range" min="1" max="50" value="1"><div class="db-presets" id="db-level-presets"><button data-lv="1">Lv.1</button><button data-lv="10">10</button><button data-lv="25">25</button><button data-lv="40">40</button><button data-lv="50">50</button></div>
+<div class="db-row"><label for="db-force">初速</label><output id="db-force-out"></output></div><input id="db-force" type="range" min="0" max="16" value="0">
+<div class="db-row"><label for="db-carry">初回飛距離</label><output id="db-carry-out"></output></div><input id="db-carry" type="range" min="0" max="16" value="0">
+<div class="db-row"><label for="db-spin">跳躍高度</label><output id="db-spin-out"></output></div><input id="db-spin" type="range" min="0" max="16" value="0">
+<p class="db-note">レベル指定で均等配分。個別強化を変更すると合計回数に応じてLvも変わります。Lv.50は全16回＋最終強化。</p>
+</section>
+<section class="db-section"><h3>投擲する石</h3><select id="db-stone" aria-label="石"></select>
+<div class="db-row"><label for="db-stone-level">石のレベル</label><output id="db-stone-level-out"></output></div><input id="db-stone-level" type="range" min="1" max="50" value="1">
+<div class="db-presets" id="db-stone-presets"><button data-lv="1">Lv.1</button><button data-lv="10">10</button><button data-lv="25">25</button><button data-lv="40">40</button><button data-lv="50">50</button></div>
+<div class="db-cols"><label>モード<select id="db-mode"><option value="course">対岸150m</option><option value="endless">エンドレス</option></select></label><label>成長反映<select id="db-growth"><option value="on">強化あり</option><option value="off">腕試し</option></select></label></div>
+</section>
+<section class="db-section"><h3>経験値・解放状態</h3>
+<div class="db-cols"><label>EXP倍率<select id="db-xp"><option value="1">1倍</option><option value="10">10倍</option><option value="100">100倍</option></select></label><label>図鑑・クリア状態<select id="db-unlock"><option value="keep">現状維持</option><option value="used">全石使用済み</option><option value="clear">全石CLEAR</option><option value="new">未使用（記録維持）</option></select></label></div>
+<div class="db-checks"><label><input type="checkbox" id="db-endless">エンドレス解放（クリアなしで開放）</label><label>トロフィー <select id="db-trophies"><option value="keep">維持</option><option value="all">全解放</option><option value="none">未獲得に戻す</option></select></label><label><input type="checkbox" id="db-near">次のレベルアップまでEXP残り1（MAX除く）</label></div>
+<p class="db-note">任意の石を常に直接選択可。未使用表示の変更は実記録を消さず、検証用フラグだけで上書きします。</p>
+</section>
+<section class="db-section"><h3>入力テスト</h3><div class="db-cols"><label>着水操作<select id="db-auto"><option value="manual">手動</option><option value="perfect">全PERFECT</option><option value="good">全GOOD</option><option value="miss">無入力（MISS）</option><option value="mixed">混合 P/P/G/P/P/G/M</option></select></label><label>固定チャージ（自動投擲・比較）<select id="db-charge"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select></label></div>
+<p class="db-note">自動入力は実際の着水判定を使います。再挑戦にも適用。飛行中は右下のDEBUGから中断できます。</p>
+</section>
+<section class="db-section"><h3>性能比較</h3><p class="db-note">選択石でプレイヤー・石を各Lv.1/10/25/40/50と現在の設定にして比較。手動指定時は全PERFECT。エンドレスは90秒で計測打切り。</p>
+<button id="db-compare">6条件を比較する</button><div id="db-comparison" class="db-scroll" aria-live="polite"></div><button id="db-copy" disabled>比較結果をコピー</button>
+</section>
+<button id="db-reset" class="warn">検証データだけ初期化</button><div id="debug-status" role="status"></div>
+</div>
+<footer id="debug-footer"><button id="db-ready" class="primary">設定して長押し投擲</button><button id="db-throw" class="primary">設定して即投擲</button><button id="db-shore">設定して河原へ</button></footer>
+</dialog>
