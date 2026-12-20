@@ -48,14 +48,34 @@ assert.equal(h.run('createBackup().format'),'MIZUKIRI_DEBUG_SAVE');
 assert.equal(h.run("(()=>{try{parseBackup(JSON.stringify({...createBackup(),format:'MIZUKIRI_SAVE'}));return true}catch(e){return false}})()"),false);
 const again=harness(src,{storage:Object.fromEntries(h.mem)});
 assert.equal(again.run("dbGet('stone').value"),'heavy');assert.equal(again.run("dbNum('xp')"),100);assert.equal(again.run("dbGet('auto').value"),'miss');
+// Profile switch and earlier debug save compatibility.
+const oldSrc=fs.readFileSync('backups/pre-boost/index.html','utf8').split('<script>').pop().split('</script>')[0];
+const previous=harness(oldSrc,{storage});
+previous.run("growth.player.level=4;growth.player.force=1;growth.player.carry=1;growth.player.spin=1;growth.player.xp=7;growth.records.river={best:151,attempts:5,cleared:true};growth.endless.river={best:4321,attempts:2};saveCollection()");
+const migration=harness(src,{storage:Object.fromEntries(previous.mem)});
+assert.equal(migration.run('growth.player.level'),4);
+assert.equal(migration.run('growth.player.xp'),7);
+assert.equal(migration.run('growth.endless.river.best'),4321);
+migration.run("dbGet('profile').value='boost';dbGet('stone').value='river';dbGet('mode').value='endless';dbGet('auto').value='miss';sound=false;dbLaunch('throw');for(let i=0;i<16000&&!['over','upgrade'].includes(mode);i++)step(FIXED_DT)");
+assert.equal(migration.run('growth.endless.river.best'),4321);
+assert(migration.run('collection.boostRecords.endless.river.attempts===1'));
+assert(migration.run('parseBackup(JSON.stringify(createBackup())).collection.boostRecords.endless.river.attempts===1'));
+const oldSave=previous.run('JSON.stringify(createBackup())');
+assert.equal(migration.run('parseBackup('+JSON.stringify(oldSave)+').collection.growth.endless.river.best'),4321);
+migration.run("dbOpen();dbGet('profile').value='classic';dbLaunch('ready')");
+assert.equal(migration.run('debugProfile'),'classic');
+assert.equal(migration.run("modeRecords('endless',true).river.best"),4321);
+assert.equal(migration.mem.get('skip-v035-collection-v011'),'NORMAL');
+assert.equal(migration.mem.get('skip-v025-collection-v011'),'OLD');
+console.log('PASS: previous debug save, independent classic/boost records, both backup formats, profile swap and normal saves untouched');
 // Worker exercise every stone + each pattern + both modes; verify bounded run and correct result schema.
 let tested=0;for(const stone of ['river','flat','triangle','obsidian','pumice','round','heavy','shell','jade','shard','white','ripple'])for(const mode of ['course','endless'])for(const auto of ['perfect','good','miss','mixed']){
  const messages=[];const ctx={console,Math,Date,performance:{now:()=>0},self:{postMessage:m=>messages.push(m)},setTimeout:()=>0,clearTimeout:()=>{},navigator:{},URL,Blob};
  vm.createContext(ctx);vm.runInContext(worker,ctx,{timeout:10000});ctx.self.onmessage({data:{stone,mode,auto,charge:100,level:25,stoneLevel:25,growth:true,counts:{force:8,carry:8,spin:8}}});
- const result=messages.at(-1);assert.equal(result.type,'result',JSON.stringify(result));assert.equal(result.rows.length,6);assert(result.rows.every(r=>Number.isFinite(r.distance)&&Number.isFinite(r.initial)&&r.seconds<=90.1),JSON.stringify(result));
+ const result=messages.at(-1);assert.equal(result.type,'result',JSON.stringify(result));assert.equal(result.rows.length,12);assert(result.rows.every(r=>Number.isFinite(r.distance)&&Number.isFinite(r.initial)&&r.seconds<=90.1),JSON.stringify(result));
  if(auto==='perfect')assert(result.rows.every(r=>r.perfect>=99||r.skips===0),JSON.stringify({stone,mode,result}));
  if(auto==='miss')assert(result.rows.every(r=>r.perfect===0));
  if(stone==='river'&&mode==='course')console.log('WORKER',auto,JSON.stringify(result.rows));
- tested+=6;
+ tested+=12;
 }
 console.log('PASS: save isolation, individual allocations, stone selection, unlock, 100× XP, automatic input, backup separation, reload; '+tested+' worker scenarios');

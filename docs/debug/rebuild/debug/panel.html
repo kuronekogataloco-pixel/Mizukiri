@@ -1,7 +1,8 @@
 <button id="debug-access" type="button" aria-label="検証設定を開く">DEBUG・設定</button>
 <dialog id="debug-dialog" aria-labelledby="db-title">
-<header><div><h2 id="db-title">MIZUKIRI 検証モード</h2><p>Ver.0.35ベース · 通常版と完全分離</p></div><button id="db-close" type="button" aria-label="設定を閉じる">閉じる</button></header>
+<header><div><h2 id="db-title">MIZUKIRI 検証モード</h2><p>育成強化テスト · 通常版と完全分離</p></div><button id="db-close" type="button" aria-label="設定を閉じる">閉じる</button></header>
 <div id="debug-body">
+<section class="db-section"><h3>育成バランス</h3><select id="db-profile" aria-label="育成バランス"><option value="boost">大幅強化案（新）</option><option value="classic">従来 Ver.0.35</option></select><p id="db-profile-note" class="db-note"></p><p class="db-note">育成状態は共通。飛距離・記録は従来版と強化案で別管理。</p></section>
 <section class="db-section"><div class="db-row"><h3>プレイヤー</h3><output id="db-level-out"></output></div>
 <input id="db-level" aria-label="プレイヤーレベル" type="range" min="1" max="50" value="1"><div class="db-presets" id="db-level-presets"><button data-lv="1">Lv.1</button><button data-lv="10">10</button><button data-lv="25">25</button><button data-lv="40">40</button><button data-lv="50">50</button></div>
 <div class="db-row"><label for="db-force">初速</label><output id="db-force-out"></output></div><input id="db-force" type="range" min="0" max="16" value="0">
@@ -22,8 +23,8 @@
 <section class="db-section"><h3>入力テスト</h3><div class="db-cols"><label>着水操作<select id="db-auto"><option value="manual">手動</option><option value="perfect">全PERFECT</option><option value="good">全GOOD</option><option value="miss">無入力（MISS）</option><option value="mixed">混合 P/P/G/P/P/G/M</option></select></label><label>固定チャージ（自動投擲・比較）<select id="db-charge"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select></label></div>
 <p class="db-note">自動入力は実際の着水判定を使います。再挑戦にも適用。飛行中は右下のDEBUGから中断できます。</p>
 </section>
-<section class="db-section"><h3>性能比較</h3><p class="db-note">選択石でプレイヤー・石を各Lv.1/10/25/40/50と現在の設定にして比較。手動指定時は全PERFECT。エンドレスは90秒で計測打切り。</p>
-<button id="db-compare">6条件を比較する</button><div id="db-comparison" class="db-scroll" aria-live="polite"></div><button id="db-copy" disabled>比較結果をコピー</button>
+<section class="db-section"><h3>性能比較</h3><p class="db-note">選択石でプレイヤー・石を各Lv.1/10/25/40/50と現在の設定で従来・強化案を比較。手動指定時は全PERFECT。エンドレスは90秒で計測打切り。</p>
+<button id="db-compare">旧・新 12条件を比較する</button><div id="db-comparison" class="db-scroll" aria-live="polite"></div><button id="db-copy" disabled>比較結果をコピー</button>
 </section>
 <button id="db-reset" class="warn">検証データだけ初期化</button><div id="debug-status" role="status"></div>
 </div>

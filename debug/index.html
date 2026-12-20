@@ -613,13 +613,14 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
- --><link rel="stylesheet" href="panel.css?v=2"></head><body><main><header><h1>MIZUKIRI <small>0.35 DEBUG</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">⚙</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button><button id="dataSettings" type="button">データ管理</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><strong id="chainHud">0</strong> <span class="chain-unit">CHAIN</span><span class="skip-caption"><span id="count">0</span> 跳</span></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div><div id="routeHud"><span><span id="routeLabel">対岸 150 m</span><span id="routeMeter"><i></i></span></span><span id="speedHud">0.0 m/s</span></div></div>
+ --><link rel="stylesheet" href="panel.css?v=3"></head><body><main><header><h1>MIZUKIRI <small>0.35 DEBUG</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">⚙</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button><button id="dataSettings" type="button">データ管理</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><strong id="chainHud">0</strong> <span class="chain-unit">CHAIN</span><span class="skip-caption"><span id="count">0</span> 跳</span></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div><div id="routeHud"><span><span id="routeLabel">対岸 150 m</span><span id="routeMeter"><i></i></span></span><span id="speedHud">0.0 m/s</span></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="openingHint" class="hidden"></div><div id="goal">次の目標 50 m</div><div id="traitHud" class="hidden"></div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <audio id="bgm" src="../assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div><button id="debug-access" type="button" aria-label="検証設定を開く">DEBUG・設定</button>
 </main>
 <dialog id="debug-dialog" aria-labelledby="db-title">
-<header><div><h2 id="db-title">MIZUKIRI 検証モード</h2><p>Ver.0.35ベース · 通常版と完全分離</p></div><button id="db-close" type="button" aria-label="設定を閉じる">閉じる</button></header>
+<header><div><h2 id="db-title">MIZUKIRI 検証モード</h2><p>育成強化テスト · 通常版と完全分離</p></div><button id="db-close" type="button" aria-label="設定を閉じる">閉じる</button></header>
 <div id="debug-body">
+<section class="db-section"><h3>育成バランス</h3><select id="db-profile" aria-label="育成バランス"><option value="boost">大幅強化案（新）</option><option value="classic">従来 Ver.0.35</option></select><p id="db-profile-note" class="db-note"></p><p class="db-note">育成状態は共通。飛距離・記録は従来版と強化案で別管理。</p></section>
 <section class="db-section"><div class="db-row"><h3>プレイヤー</h3><output id="db-level-out"></output></div>
 <input id="db-level" aria-label="プレイヤーレベル" type="range" min="1" max="50" value="1"><div class="db-presets" id="db-level-presets"><button data-lv="1">Lv.1</button><button data-lv="10">10</button><button data-lv="25">25</button><button data-lv="40">40</button><button data-lv="50">50</button></div>
 <div class="db-row"><label for="db-force">初速</label><output id="db-force-out"></output></div><input id="db-force" type="range" min="0" max="16" value="0">
@@ -640,8 +641,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="db-section"><h3>入力テスト</h3><div class="db-cols"><label>着水操作<select id="db-auto"><option value="manual">手動</option><option value="perfect">全PERFECT</option><option value="good">全GOOD</option><option value="miss">無入力（MISS）</option><option value="mixed">混合 P/P/G/P/P/G/M</option></select></label><label>固定チャージ（自動投擲・比較）<select id="db-charge"><option value="100">100%</option><option value="75">75%</option><option value="50">50%</option><option value="25">25%</option></select></label></div>
 <p class="db-note">自動入力は実際の着水判定を使います。再挑戦にも適用。飛行中は右下のDEBUGから中断できます。</p>
 </section>
-<section class="db-section"><h3>性能比較</h3><p class="db-note">選択石でプレイヤー・石を各Lv.1/10/25/40/50と現在の設定にして比較。手動指定時は全PERFECT。エンドレスは90秒で計測打切り。</p>
-<button id="db-compare">6条件を比較する</button><div id="db-comparison" class="db-scroll" aria-live="polite"></div><button id="db-copy" disabled>比較結果をコピー</button>
+<section class="db-section"><h3>性能比較</h3><p class="db-note">選択石でプレイヤー・石を各Lv.1/10/25/40/50と現在の設定で従来・強化案を比較。手動指定時は全PERFECT。エンドレスは90秒で計測打切り。</p>
+<button id="db-compare">旧・新 12条件を比較する</button><div id="db-comparison" class="db-scroll" aria-live="polite"></div><button id="db-copy" disabled>比較結果をコピー</button>
 </section>
 <button id="db-reset" class="warn">検証データだけ初期化</button><div id="debug-status" role="status"></div>
 </div>
@@ -697,10 +698,28 @@ let selected=STONES[0],flightAge=0,landingAge=0,landingStart=0,clearTime=0,lastR
 let growthEnabled=true;try{growthEnabled=localStorage.getItem('skip-debug-v035-growth-enabled')!=='off'}catch(e){}
 let runBonuses={force:0,carry:0,spin:0};
 let comboPulse=0,milestonePulse=0,displayMilestone=0,rainbowPower=0,rainbowPhase=0,impactEffects=[],edgePulse=0;const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
+// Debug-only switch; old code paths are identical when the profile is classic.
+// The stone's own growth and all special traits remain in the base engine.
+let debugProfile='boost';
+const DEBUG_GROWTH_PROFILES={
+ classic:{label:'従来 0.35',force:.40,carry:.55,spin:.50,endlessCap:0,courseCap:0},
+ boost:{label:'大幅強化',force:.80,carry:1.20,spin:1.00,endlessCap:.35,courseCap:0,course:{force:.60,carry:.65,spin:.65}}
+};
+const debugProfileConfig=(p=debugProfile,kind=runMode)=>{const c=DEBUG_GROWTH_PROFILES[p]||DEBUG_GROWTH_PROFILES.classic;return kind==='course'&&c.course?{...c,...c.course}:c};
+const debugBoostFraction=(force,kind)=>Math.max(0,Math.min(1,force/debugProfileConfig('boost',kind).force));
+function debugCapMultiplier(force,kind=runMode,profile=debugProfile){
+ if(profile!=='boost')return 1;
+ return 1+debugBoostFraction(force,kind)*debugProfileConfig(profile,kind)[kind==='endless'?'endlessCap':'courseCap'];
+}
+function debugPlayerStone(st,force,kind=runMode,profile=debugProfile){
+ const multiplier=debugCapMultiplier(force,kind,profile);
+ return multiplier===1?st:{...st,cap:st.cap*multiplier};
+}
+
 const GROWTH_ABILITIES=[
- {id:'force',name:'腕力',effect:'投擲時の初速',cap:.40},
- {id:'carry',name:'投擲フォーム',effect:'最初の飛距離',cap:.55},
- {id:'spin',name:'回転力',effect:'着水後の跳躍高度',cap:.50}
+ {id:'force',name:'腕力',effect:'投擲時の初速',get cap(){return debugProfileConfig().force}},
+ {id:'carry',name:'投擲フォーム',effect:'最初の飛距離',get cap(){return debugProfileConfig().carry}},
+ {id:'spin',name:'回転力',effect:'着水後の跳躍高度',get cap(){return debugProfileConfig().spin}}
 ];
 const STONE_GROWTH={
  river:{label:'バランス型：最高速・時間抵抗',cap:.14,drag:.25},
@@ -751,7 +770,7 @@ function speedLimit(st=selected,combo=chain){
  if(runMode!=='endless'||st.id!=='white')return st.cap;
  return st.cap*(1+(5/38)*Math.min(3,Math.floor(Math.max(0,combo)/10)));
 }
-function endlessSafetyLimit(reference){return Math.min(reference*ENDLESS_SAFETY_RATIO,ENDLESS_SAFETY_SPEED)}
+function endlessSafetyLimit(reference,force=runBonuses.force){return Math.min(reference*ENDLESS_SAFETY_RATIO,ENDLESS_SAFETY_SPEED*debugCapMultiplier(force,'endless'))}
 function softAccelerationScale(v,reference){
  const start=reference*ENDLESS_SOFT_START,ceiling=endlessSafetyLimit(reference);
  // Cubic smoothstep is continuous with zero slope at both ends. No abrupt loss of acceleration.
@@ -817,7 +836,7 @@ function restoreGrowth(src){
  return g;
 }
 function restoreStreak(src){return src&&STONES.some(st=>st.id===src.stone)?{stone:src.stone,count:validInt(src.count,0,3,0)}:{stone:null,count:0}}
-let collection={records:{},endless:{},trophies:{},growth:newGrowth(),failStreak:restoreStreak(null)};
+let collection={records:{},endless:{},trophies:{},growth:newGrowth(),failStreak:restoreStreak(null),boostRecords:{records:{},endless:{}}};
 let trophyRun={hopTaps:0,multiTap:false,earlyMiss:false,firstNoTap:false,hadMiss:false,recovered:false};
 try{const saved=JSON.parse(localStorage.getItem('skip-debug-v035-collection-v011')||'null');if(saved){
  for(const st of STONES){const r=saved.records?.[st.id],e=saved.endless?.[st.id];if(r&&Number.isFinite(r.best))collection.records[st.id]=r;if(e&&Number.isFinite(e.best))collection.endless[st.id]=e}
@@ -825,18 +844,18 @@ try{const saved=JSON.parse(localStorage.getItem('skip-debug-v035-collection-v011
  collection.failStreak=restoreStreak(saved.failStreak);
  // Preserve the old trial snapshot locally before its first conversion.
  if(saved.growth&&saved.growth.revision!==28){try{if(!localStorage.getItem('skip-debug-v035-pre-v028'))localStorage.setItem('skip-debug-v035-pre-v028',JSON.stringify(saved))}catch(e){}}
- collection.growth=restoreGrowth(saved.growth);
+ collection.growth=restoreGrowth(saved.growth);for(const st of STONES)for(const k of ['records','endless']){const r=saved.boostRecords?.[k]?.[st.id];if(r&&Number.isFinite(r.best))collection.boostRecords[k][st.id]=r}
 }}catch(e){}
 const growth=collection.growth;
-const knownStone=id=>debugUnlock==='used'||debugUnlock==='clear'?true:debugUnlock==='new'?debugSeen.has(id):!!(collection.records[id]||collection.endless[id]||growth.records[id]||growth.endless[id]);
-const stoneCleared=id=>debugUnlock==='clear'?true:debugUnlock==='new'?debugCleared.has(id):!!(collection.records[id]?.cleared||growth.records[id]?.cleared);
+const knownStone=id=>debugUnlock==='used'||debugUnlock==='clear'?true:debugUnlock==='new'?debugSeen.has(id):!!(collection.records[id]||collection.endless[id]||growth.records[id]||growth.endless[id]||collection.boostRecords.records[id]||collection.boostRecords.endless[id]);
+const stoneCleared=id=>debugUnlock==='clear'?true:debugUnlock==='new'?debugCleared.has(id):!!(collection.records[id]?.cleared||growth.records[id]?.cleared||collection.boostRecords.records[id]?.cleared);
 const usedCount=()=>STONES.filter(st=>knownStone(st.id)).length;
 const clearedCount=()=>STONES.filter(st=>stoneCleared(st.id)).length;
 const endlessUnlocked=()=>debugEndless||clearedCount()>0;
 const unlocked=()=>usedCount()===STONES.length;
 const saveCollection=()=>{try{localStorage.setItem('skip-debug-v035-collection-v011',JSON.stringify(collection))}catch(e){}};
-const modeRecords=(m=runMode,enhanced=growthEnabled)=>enhanced?growth[m==='endless'?'endless':'records']:collection[m==='endless'?'endless':'records'];
-const allModeRecords=m=>[...Object.values(modeRecords(m,false)),...Object.values(modeRecords(m,true))];
+const modeRecords=(m=runMode,enhanced=growthEnabled,profile=debugProfile)=>enhanced?(profile==='boost'?collection.boostRecords:growth)[m==='endless'?'endless':'records']:collection[m==='endless'?'endless':'records'];
+const allModeRecords=m=>[...Object.values(modeRecords(m,false)),...Object.values(modeRecords(m,true,'classic')),...Object.values(modeRecords(m,true,'boost'))];
 const maxStat=(records,key)=>Math.max(0,...Object.values(records).map(r=>r[key]||0));
 const endlessBest=()=>maxStat(allModeRecords('endless'),'best');
 const anyBest=()=>Math.max(maxStat(allModeRecords('course'),'best'),endlessBest());
@@ -874,7 +893,7 @@ function stoneStats(st,enhanced=true){
 }
 function prepareStone(st){
  runBonuses=growthEnabled?playerBonuses():{force:0,carry:0,spin:0};
- const base=stoneStats(byId(st.id),growthEnabled),x=runMode==='endless'?endlessStats(base):base;
+ const base=stoneStats(byId(st.id),growthEnabled),x=debugPlayerStone(runMode==='endless'?endlessStats(base):base,runBonuses.force);
  selected=(runBonuses.spin||runBonuses.carry)?{...x,viewHeight:x.viewHeight*(1+.75*runBonuses.spin+.65*runBonuses.carry)}:x;
 }
 const TROPHIES=[
@@ -906,7 +925,7 @@ const TROPHIES=[
  ['c100','ゾーン','100コンボ達成',r=>runChain(r)>=100],
  ['c200','無双','200コンボ達成',r=>runChain(r)>=200],
  ['nearMiss','あと一歩だったのに','対岸モードで149m台で失敗',r=>!!(r&&r.runMode==='course'&&!r.cleared&&r.shown>=149&&r.shown<150)||allModeRecords('course').some(x=>!x.cleared&&x.best>=149&&x.best<150),true],
- ['stoneLove','石への愛','同じ石を50回使用',()=>STONES.some(st=>['course','endless'].reduce((n,m)=>n+[true,false].reduce((v,e)=>v+(modeRecords(m,e)[st.id]?.attempts||0),0),0)>=50)],
+ ['stoneLove','石への愛','同じ石を50回使用',()=>STONES.some(st=>['course','endless'].reduce((n,m)=>n+[[true,'classic'],[true,'boost'],[false,'classic']].reduce((v,[e,p])=>v+(modeRecords(m,e,p)[st.id]?.attempts||0),0),0)>=50)],
  ['rush','せっかち','チャージ10%以下で投げる',r=>!!r&&r.charge<=.10,true],
  ['watch','見てるだけ','最初の着水判定で無操作',r=>!!r?.firstNoTap,true],
  ['early','気が早い','早すぎるタップでMISS',r=>!!r?.earlyMiss,true],
@@ -934,7 +953,7 @@ function updateRunHud(){
  if($('routeLabel').textContent!==label)$('routeLabel').textContent=label;
  const v=progress.toFixed(1)+'%';if($('routeMeter').style.getPropertyValue('--progress')!==v)$('routeMeter').style.setProperty('--progress',v);
 }
-function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));stage.classList.toggle('detail-mode',['player','stoneInfo','collection','trophies','data','upgrade'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();stage.classList.toggle('lobby-mode',mode==='shore');stage.classList.toggle('cinematic-charge',mode==='charging'||mode==='ready');best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?'育成BEST':'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade','data','player','stoneInfo'].includes(mode);$('dataSettings').disabled=!['ready','shore','over','player','stoneInfo'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
+function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));stage.classList.toggle('detail-mode',['player','stoneInfo','collection','trophies','data','upgrade'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();stage.classList.toggle('lobby-mode',mode==='shore');stage.classList.toggle('cinematic-charge',mode==='charging'||mode==='ready');best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?(debugProfile==='boost'?'強化案BEST':'従来BEST'):'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade','data','player','stoneInfo'].includes(mode);$('dataSettings').disabled=!['ready','shore','over','player','stoneInfo'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
 function dragVelocity(v,age,dt,st=selected){
  if(runMode==='endless'){
   if(st.id==='flat'&&traitState.slide)return v;
@@ -1006,12 +1025,12 @@ function playerMarkup(){
  const p=playerBonuses();return '<div class="player-progress">'+xpMarkup('プレイヤー',growth.player,true)+'<div class="player-boosts"><span>初速 '+bonusText(p.force)+'</span><span>初回 '+bonusText(p.carry)+'</span><span>跳躍 '+bonusText(p.spin)+'</span></div></div>';
 }
 function abilityMarkup(st){
- const base=stoneStats(st,growthEnabled),endless=runMode==='endless',effective=endless?endlessStats(base):base,level=stoneProgress(st.id),pct=v=>Math.round(v*100)+'%';
+ const base=stoneStats(st,growthEnabled),endless=runMode==='endless',pf=growthEnabled?playerBonuses().force:0,effective=debugPlayerStone(endless?endlessStats(base):base,pf),level=stoneProgress(st.id),pct=v=>Math.round(v*100)+'%';
  const lastReference=endless&&st.id==='white'?speedLimit(effective,30):effective.cap;
  const speedRange=(lo,hi)=> (lo*FLIGHT_RATE).toFixed(1)+(hi>lo+.0001?'〜'+(hi*FLIGHT_RATE).toFixed(1):'')+'m/s';
  const cap=speedRange(effective.cap,lastReference);
  const stats=[['初速',pct(effective.initial)],['反発',pct(effective.hop)],[endless?'加速基準':'最高速',cap],['時間抵抗',pct(endless?endlessResistance(effective):effective.drag)],[endless?'低速時PERFECT':'PERFECT加速','+'+Math.round((effective.accel-1)*100)+'%'],[endless?'MISS':'MISS減速',endless?(st.id==='heavy'?'1回耐久':'水没'):'−'+Math.round((1-effective.miss)*100)+'%']];
- if(endless)stats.push(['安全上限',speedRange(endlessSafetyLimit(effective.cap),endlessSafetyLimit(lastReference))]);
+ if(endless)stats.push(['安全上限',speedRange(endlessSafetyLimit(effective.cap,pf),endlessSafetyLimit(lastReference,pf))]);
  const trait=ENDLESS_TRAITS[st.id];
  return '<b class="ability-name">'+st.name+(stoneCleared(st.id)?' <span style="color:#ffe39a">★ CLEAR</span>':'')+'</b><p>'+st.desc+'</p><div class="stone-xp">'+xpMarkup('石',level)+'</div><p class="growth-hint">'+STONE_GROWTH[st.id].label+'</p><div class="ability-mode">'+(endless?'ENDLESS':'対岸')+' 性能</div><div class="ability-stats">'+stats.map(([label,val])=>'<span>'+label+' '+val+'</span>').join('')+'</div>'+(endless?'<p class="soft-limit-hint">基準速度の75%から加速が徐々に弱まる。</p>':'')+'<div class="stone-trait"><small>ENDLESS 固有特性</small><b>'+trait.name+'</b><p>'+trait.desc+'</p></div>';
 }
@@ -1125,7 +1144,7 @@ function parseBackup(raw){
  if(modern&&GROWTH_ABILITIES.reduce((n,a)=>n+p[a.id],0)+p.pending.length!==Math.min(48,p.level-1))throw Error('強化回数が不正です');
  const stones={};for(const st of STONES){if(!Object.hasOwn(g.stones,st.id))continue;const x=g.stones[st.id];if(!isObject(x)||!validIntValue(x.level,1,modern?50:10000)||!validIntValue(x.xp,0,100000000))throw Error('石の成長データが不正です');stones[st.id]={level:x.level,xp:x.xp}}
  const trophies={};for(const [id] of TROPHIES)if(c.trophies[id])trophies[id]=true;
- return {collection:{records:canonicalRecords(c.records),endless:canonicalRecords(c.endless),trophies,failStreak:restoreStreak(c.failStreak),growth:restoreGrowth({...g,stones,records:canonicalRecords(g.records),endless:canonicalRecords(g.endless)})},settings:{growthEnabled:s.growthEnabled,sound:s.sound,bgmLevel:s.bgmLevel,sfxLevel:s.sfxLevel}};
+ return {collection:{records:canonicalRecords(c.records),endless:canonicalRecords(c.endless),trophies,failStreak:restoreStreak(c.failStreak),boostRecords:{records:canonicalRecords(c.boostRecords?.records||{}),endless:canonicalRecords(c.boostRecords?.endless||{})},growth:restoreGrowth({...g,stones,records:canonicalRecords(g.records),endless:canonicalRecords(g.endless)})},settings:{growthEnabled:s.growthEnabled,sound:s.sound,bgmLevel:s.bgmLevel,sfxLevel:s.sfxLevel}};
 }
 function applySaveData(b,clearMigration=false){
  // Write only MIZUKIRI's keys. Roll back all on a storage failure; reload only on success.
@@ -1171,7 +1190,7 @@ function renderData(){
 }
 function reviewRestore(raw){
  try{pendingRestore=parseBackup(raw)}catch(e){saveMessage(e.message);return}
- const b=pendingRestore,c=b.collection,g=c.growth,used=STONES.filter(st=>c.records[st.id]||c.endless[st.id]||g.records[st.id]||g.endless[st.id]).length,clear=STONES.filter(st=>c.records[st.id]?.cleared||g.records[st.id]?.cleared).length;
+ const b=pendingRestore,c=b.collection,g=c.growth,used=STONES.filter(st=>c.records[st.id]||c.endless[st.id]||g.records[st.id]||g.endless[st.id]||c.boostRecords.records[st.id]||c.boostRecords.endless[st.id]).length,clear=STONES.filter(st=>c.records[st.id]?.cleared||g.records[st.id]?.cleared||c.boostRecords.records[st.id]?.cleared).length;
  showPanel('<div class="glass data-panel"><h2>復元の確認</h2><p>Lv.'+g.player.level+' ・ '+used+'/12 石 ・ '+clear+' CLEAR</p><p>現在のデータはこのバックアップで上書きされます。</p><div class="data-row"><button class="secondary" id="backupFile">現在のデータを保存</button><button id="dataCancel" class="secondary">キャンセル</button><button class="danger" id="dataConfirm">上書きして復元</button></div><p class="data-message" id="dataMessage" role="status"></p></div>');
  $('backupFile').onclick=()=>{try{downloadBackup()}catch(e){saveMessage('バックアップを保存できませんでした')}};
  $('dataCancel').onclick=renderData;$('dataConfirm').onclick=()=>{if(!pendingRestore)return;try{applySaveData(pendingRestore)}catch(e){saveMessage(e.message)}};
@@ -1184,9 +1203,9 @@ function reviewReset(){
 }
 function openCollection(){if(!usedCount()||['flying','charging','landing','sinking','collection','trophies','upgrade','data','player','stoneInfo'].includes(mode))return;collectionReturn=mode;mode='collection';collectionPage=Math.floor(Math.max(0,STONES.findIndex(s=>s.id===selected.id))/6);detailId=knownStone(selected.id)?selected.id:STONES.find(st=>knownStone(st.id))?.id;renderCollection()}
 function bookRecordLines(st){
- const lines=[];for(const enhanced of [true,false])for(const m of ['course','endless']){
-  const r=modeRecords(m,enhanced)[st.id];if(!r)continue;
-  lines.push('<div>'+(enhanced?'育成':'腕試し')+' '+(m==='course'?'対岸':'ENDLESS')+' '+r.best.toFixed(1)+'m '+(m==='course'?(r.cleared?' · CLEAR '+(Number.isFinite(r.bestTime)?r.bestTime.toFixed(2)+'秒':'')+' · PERFECT '+(r.bestPerfect??0)+'% · '+(r.minSkips??'−')+'跳':''):' · 最大 '+(r.maxChain??0)+' CHAIN')+'</div>');
+ const lines=[];for(const [enhanced,profile] of [[true,'classic'],[true,'boost'],[false,'classic']])for(const m of ['course','endless']){
+  const r=modeRecords(m,enhanced,profile)[st.id];if(!r)continue;
+  lines.push('<div>'+(enhanced?(profile==='boost'?'強化案':'従来育成'):'腕試し')+' '+(m==='course'?'対岸':'ENDLESS')+' '+r.best.toFixed(1)+'m '+(m==='course'?(r.cleared?' · CLEAR '+(Number.isFinite(r.bestTime)?r.bestTime.toFixed(2)+'秒':'')+' · PERFECT '+(r.bestPerfect??0)+'% · '+(r.minSkips??'−')+'跳':''):' · 最大 '+(r.maxChain??0)+' CHAIN')+'</div>');
  }return lines.length?'<div class="record-lines">'+lines.join('')+'</div>':'';
 }
 function renderCollection(){
@@ -1561,7 +1580,7 @@ function finish(cleared=false){
  collection.failStreak=!endless&&!cleared?{stone:selected.id,count:Math.min(3,prior.stone===selected.id?prior.count+1:1)}:{stone:null,count:0};
  const exp=giveExperience(shown,perfectCount,cleared,selected.id,timeTaken,rate),
  awards=awardTrophies({...trophyRun,runMode,shown,cleared,perfectCount,maxChain,topSpeed,charge:releasedCharge});saveCollection();
- lastResult={stone:selected.name,stoneId:selected.id,priorBest:prevBest,shown,cleared,timeTaken,rate,skips,maxChain,topSpeed,record,first,firstClear,runMode,awards,exp,enhanced:growthEnabled,unlockEndless:!wasUnlocked&&endlessUnlocked()};
+ lastResult={stone:selected.name,stoneId:selected.id,priorBest:prevBest,shown,cleared,timeTaken,rate,skips,maxChain,topSpeed,record,first,firstClear,runMode,awards,exp,enhanced:growthEnabled,profile:debugProfile,unlockEndless:!wasUnlocked&&endlessUnlocked()};
  $('distance').textContent=shown.toFixed(1);syncHeader();renderResult();cutBeat();
 }
 function resultXPMarkup(r){if(!r.exp)return '';const e=r.exp;
@@ -1571,8 +1590,8 @@ function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  if(growth.player.pending.length||growth.player.maxPending){showUpgrade('result');return}
  const endless=r.runMode==='endless',delta=r.priorBest===null?'最初の記録':r.record?'自己ベスト ＋'+(r.shown-r.priorBest).toFixed(1)+' m':'自己ベストまで '+Math.max(0,r.priorBest-r.shown).toFixed(1)+' m',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.35 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?'育成':'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
- showPanel('<div class="glass result-page"><div class="result-scroll"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+(r.enhanced?'育成':'腕試し')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><div class="result-heading'+(r.cleared&&heroReady()?' with-hero':'')+'"><div class="result-copy"><h2 class="'+(r.cleared||r.record?'result-achievement':'')+'">'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong></div>'+(r.cleared?clearHeroMarkup():'')+'</div><p id="recordDelta" class="'+(r.record?'new-best':'')+'">'+delta+'</p>'+(!endless?'<div class="result-route"><i style="width:'+Math.min(100,r.shown/BANK*100)+'%"></i></div>':'')+'<div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+resultXPMarkup(r)+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice new-trophy-notice"><b>🏆 トロフィー '+r.awards.length+'個獲得</b><div class="new-trophy-list">'+r.awards.map(a=>'<span>'+a+'</span>').join('')+'</div></div>':'')+'</div><div class="result-actions"><button id="retrySame">もう一投<small>長押し → 離す</small></button><button class="secondary" id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">トロフィー</button></div></div>');
+ const text='水切り SKIP 0.35 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?(r.profile==='boost'?'強化案':'従来育成'):'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ showPanel('<div class="glass result-page"><div class="result-scroll"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+(r.enhanced?(r.profile==='boost'?'強化案':'従来育成'):'腕試し')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><div class="result-heading'+(r.cleared&&heroReady()?' with-hero':'')+'"><div class="result-copy"><h2 class="'+(r.cleared||r.record?'result-achievement':'')+'">'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong></div>'+(r.cleared?clearHeroMarkup():'')+'</div><p id="recordDelta" class="'+(r.record?'new-best':'')+'">'+delta+'</p>'+(!endless?'<div class="result-route"><i style="width:'+Math.min(100,r.shown/BANK*100)+'%"></i></div>':'')+'<div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+resultXPMarkup(r)+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice new-trophy-notice"><b>🏆 トロフィー '+r.awards.length+'個獲得</b><div class="new-trophy-list">'+r.awards.map(a=>'<span>'+a+'</span>').join('')+'</div></div>':'')+'</div><div class="result-actions"><button id="retrySame">もう一投<small>長押し → 離す</small></button><button class="secondary" id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">トロフィー</button></div></div>');
  $('retrySame').onclick=e=>{if(e.detail===0&&mode==='over')readyWith(byId(lastResult.stoneId||selected.id))};$('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/debug/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
 function beginLanding(previousX,dt){
@@ -1611,7 +1630,7 @@ function contactPrediction(){
  if(predictionCache&&key.every((v,i)=>v===predictionCache.key[i]))return predictionCache.value;
  const remember=value=>{predictionCache={key,value};return value};
  let x=stone.x,y=stone.y,vx=stone.vx,vy=stone.vy,t=time;
- const steps=runMode==='endless'?480:240;
+ const steps=runMode==='endless'||(debugProfile==='boost'&&(runBonuses.carry||runBonuses.spin))?480:240;
  for(let i=1;i<=steps;i++){t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx=dragVelocity(vx,flightAge+i/120,1/120);
  if(y<=wave(x,t)){if(clock+i/120-impact<MIN_HOP)y=wave(x,t)+.08;else return remember({eta:i/120,x,y:wave(x,t)});}}
  return remember({eta:steps/120,x,y:wave(x,t)});
@@ -2294,6 +2313,7 @@ function debugAutoStep(){
  if(g===target)tap();
 }
 
+debugProfile=debugPrefs.profile==='classic'?'classic':'boost';
 debugAuto=['manual','perfect','good','miss','mixed'].includes(debugPrefs.auto)?debugPrefs.auto:'manual';
 const db=$('debug-dialog'), dbFields=['force','carry','spin'];
 let dbDraft={},dbWorker=null,dbReport='',debugSelected=STONES.some(s=>s.id===debugPrefs.stone)?debugPrefs.stone:selected.id;
@@ -2307,16 +2327,20 @@ function dbBalance(lv){
 }
 function dbRefresh(){
  const lv=dbNum('level');dbGet('level-out').textContent='Lv.'+lv+(lv===50?' MAX':'');
- for(const a of GROWTH_ABILITIES)dbGet(a.id+'-out').textContent=dbNum(a.id)+'/16 · '+bonusText(bonusFor(dbNum(a.id),a.cap,lv===50));
+ const profile=dbGet('profile').value||debugProfile,cfg=debugProfileConfig(profile,dbGet('mode').value);
+ for(const a of GROWTH_ABILITIES)dbGet(a.id+'-out').textContent=dbNum(a.id)+'/16 · '+bonusText(bonusFor(dbNum(a.id),cfg[a.id],lv===50));
+ const force=bonusFor(dbNum('force'),cfg.force,lv===50);
+ dbGet('profile-note').textContent=profile==='boost'?'Lv.50: 初速 +'+Math.round(cfg.force*100)+'% · 初回 +'+Math.round(cfg.carry*100)+'% · 跳躍 +'+Math.round(cfg.spin*100)+'%。現在の速度基準 '+bonusText(debugCapMultiplier(force,dbGet('mode').value,profile)-1):'従来の育成効果で遊べます（速度基準の追加成長なし）。';
  dbGet('stone-level-out').textContent='Lv.'+dbNum('stone-level');
 }
 function dbRead(){
- return {level:dbNum('level'),counts:Object.fromEntries(dbFields.map(a=>[a,dbNum(a)])),stone:dbGet('stone').value,stoneLevel:dbNum('stone-level'),mode:dbGet('mode').value,growth:dbGet('growth').value==='on',xp:dbNum('xp'),unlock:dbGet('unlock').value,endless:dbGet('endless').checked,trophies:dbGet('trophies').value,near:dbGet('near').checked,auto:dbGet('auto').value,charge:dbNum('charge')};
+ return {profile:dbGet('profile').value,level:dbNum('level'),counts:Object.fromEntries(dbFields.map(a=>[a,dbNum(a)])),stone:dbGet('stone').value,stoneLevel:dbNum('stone-level'),mode:dbGet('mode').value,growth:dbGet('growth').value==='on',xp:dbNum('xp'),unlock:dbGet('unlock').value,endless:dbGet('endless').checked,trophies:dbGet('trophies').value,near:dbGet('near').checked,auto:dbGet('auto').value,charge:dbNum('charge')};
 }
 function dbApply(){
  const cfg=dbRead(),p=growth.player;
+ const changed=p.level!==cfg.level||dbFields.some(k=>p[k]!==cfg.counts[k]);
  if(p.level!==cfg.level)p.xp=0;
- p.level=cfg.level;Object.assign(p,cfg.counts);p.pending=[];p.maxPending=false;p.xp=p.level===50?0:Math.min(p.xp,xpNeed(p.level,true)-1);
+ p.level=cfg.level;Object.assign(p,cfg.counts);if(changed){p.pending=[];p.maxPending=false;}p.xp=p.level===50?0:Math.min(p.xp,xpNeed(p.level,true)-1);
  if(cfg.near&&p.level<50)p.xp=xpNeed(p.level,true)-1;
  dbDraft[cfg.stone]=cfg.stoneLevel;
  for(const [id,lv] of Object.entries(dbDraft)){
@@ -2324,10 +2348,10 @@ function dbApply(){
  }
  const st=growth.stones[cfg.stone];if(cfg.near&&st.level<50)st.xp=xpNeed(st.level,false)-1;
  if(cfg.unlock!==debugUnlock&&cfg.unlock==='new'){debugSeen.clear();debugCleared.clear()}
- debugUnlock=cfg.unlock;debugEndless=cfg.endless||cfg.mode==='endless';debugXpMultiplier=cfg.xp;debugAuto=cfg.auto;debugSelected=cfg.stone;
+ debugProfile=cfg.profile==='classic'?'classic':'boost';debugUnlock=cfg.unlock;debugEndless=cfg.endless||cfg.mode==='endless';debugXpMultiplier=cfg.xp;debugAuto=cfg.auto;debugSelected=cfg.stone;
  if(cfg.trophies==='all')for(const [id] of TROPHIES)collection.trophies[id]=true;
  if(cfg.trophies==='none')collection.trophies={};
- debugPrefs={...debugPrefs,stone:cfg.stone,mode:cfg.mode,auto:cfg.auto,charge:cfg.charge};
+ debugPrefs={...debugPrefs,profile:debugProfile,stone:cfg.stone,mode:cfg.mode,auto:cfg.auto,charge:cfg.charge};
  runMode=cfg.mode;setGrowthEnabled(cfg.growth);debugSavePrefs();saveCollection();
  return cfg;
 }
@@ -2336,6 +2360,7 @@ function dbOpen(){
  // Opening during play explicitly abandons this throw without granting XP/records.
  if(['flying','charging','landing','sinking'].includes(mode)){holdId=null;shoreHold=false;shoreKey=null;resultHold=false;readyWith(byId(selected.id))}
  dbDraft={};
+ dbGet('profile').value=debugProfile;
  dbGet('level').value=String(growth.player.level);
  for(const a of dbFields)dbGet(a).value=String(growth.player[a]);
  dbGet('stone').value=debugSelected;dbGet('stone-level').value=String(stoneProgress(debugSelected).level);
@@ -2356,22 +2381,22 @@ function dbCancelCompare(){
  if(dbWorker){dbWorker.terminate();dbWorker=null;dbGet('compare').disabled=false;dbStatus('比較を中断しました')}
 }
 function dbRenderReport(rows,cfg){
- const names=['設定','距離 m','初速 m/s','最高速 m/s','最大高さ m','初着水 m','秒','跳躍','P率 %','終了'];
+ const names=['設定','性能','距離 m','初速 m/s','最高速 m/s','最大高さ m','初着水 m','30秒速度 m/s','最短間隔 s','秒','跳躍','P率 %','終了'];
  const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
- const values=r=>[r.label,fmt(r.distance),fmt(r.initial),fmt(r.top),fmt(r.height),fmt(r.first),fmt(r.seconds),r.skips,fmt(r.perfect),r.status];
- dbGet('comparison').innerHTML='<table class="db-table"><thead><tr>'+names.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===rows.length-1?' class="current"':'')+'>'+values(r).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="db-note">時間はゲーム内計測値。90秒打切りはエンドレス継続中の比較値です。スクロールで全項目を表示。</p>';
+ const values=r=>[r.label,r.profile==='boost'?'強化案':'従来',fmt(r.distance),fmt(r.initial),fmt(r.top),fmt(r.height),fmt(r.first),fmt(r.at30),fmt(r.minInterval),fmt(r.seconds),r.skips,fmt(r.perfect),r.status];
+ dbGet('comparison').innerHTML='<table class="db-table"><thead><tr>'+names.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(r.profile==='boost'?' class="current"':'')+'>'+values(r).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="db-note">時間はゲーム内計測値。90秒打切りはエンドレス継続中の比較値です。スクロールで全項目を表示。</p>';
  dbReport=[byId(cfg.stone).name+' / '+cfg.mode+' / '+(cfg.growth?'強化あり':'腕試し')+' / '+(cfg.auto==='manual'?'perfect':cfg.auto)+' / チャージ'+cfg.charge+'%',names.join('\t'),...rows.map(r=>values(r).join('\t'))].join('\n');
  dbGet('copy').disabled=false;
 }
 function dbCompare(){
- dbCancelCompare();const cfg=dbRead();dbGet('compare').disabled=true;dbGet('copy').disabled=true;dbGet('comparison').textContent='計算中…';dbStatus('通常版と同じ物理計算を実行中');
+ dbCancelCompare();const cfg=dbRead();dbGet('compare').disabled=true;dbGet('copy').disabled=true;dbGet('comparison').textContent='計算中…';dbStatus('従来・強化案を同じ条件で計算中');
  try{
-  const worker=new Worker('compare-worker.js');dbWorker=worker;
+  const worker=new Worker('compare-worker.js?v=boost1');dbWorker=worker;
   worker.onmessage=({data})=>{
    if(dbWorker!==worker)return;
-   if(data.type==='progress'){dbStatus(data.done+' / 6 条件 計算完了');return}
+   if(data.type==='progress'){dbStatus(data.done+' / 12 条件 計算完了');return}
    dbWorker=null;worker.terminate();dbGet('compare').disabled=false;
-   if(data.type==='result'){dbRenderReport(data.rows,cfg);dbStatus('6条件の比較完了（セーブ変更なし）')}
+   if(data.type==='result'){dbRenderReport(data.rows,cfg);dbStatus('12条件の比較完了（セーブ変更なし）')}
    else{dbGet('comparison').textContent='計算エラー';dbStatus(data.message||'比較できませんでした')}
   };
   worker.onerror=e=>{if(dbWorker!==worker)return;dbWorker=null;worker.terminate();dbGet('compare').disabled=false;dbGet('comparison').textContent='計算エラー';dbStatus('比較処理を読み込めませんでした')};
@@ -2379,6 +2404,7 @@ function dbCompare(){
  }catch(e){dbGet('compare').disabled=false;dbStatus('比較処理を開始できませんでした')}
 }
 dbGet('stone').innerHTML=STONES.map(st=>'<option value="'+st.id+'">'+st.name+'</option>').join('');
+dbGet('profile').onchange=dbRefresh;dbGet('mode').onchange=dbRefresh;
 dbGet('level').oninput=()=>dbBalance(dbNum('level'));
 for(const a of dbFields)dbGet(a).oninput=()=>{const n=dbFields.reduce((s,k)=>s+dbNum(k),0);dbGet('level').value=String(Math.min(49,n+1));dbRefresh()};
 dbGet('level-presets').onclick=e=>{if(e.target.dataset.lv)dbBalance(Number(e.target.dataset.lv))};
