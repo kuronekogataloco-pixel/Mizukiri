@@ -512,6 +512,8 @@ main:has(.stage.panel-open):not(:has(.stage.lobby-mode)) .hud{opacity:.12;visibi
 @container(max-height:470px){.lobby .mode-picker{gap:3px}.overlay .lobby .mode-picker>button{min-height:25px;font-size:11px;padding:3px}.overlay .lobby .trial-growth-switch button{font-size:9px;min-height:21px}.lobby .lobby-nav{margin-top:1px}.overlay .lobby .lobby-nav button{font-size:9px}.lobby .nav-icon svg{width:21px;height:21px}.overlay .lobby #startStone{min-height:29px!important;font-size:13px!important}.overlay .lobby #startStone:not(:disabled){font-size:15px!important}#startStone small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}.lobby .stone-card,.lobby .stone-art{transition:none!important}}
 
+.trial-ver{font:600 10px/1 system-ui,sans-serif;letter-spacing:.05em;color:#cfe1e9;margin-left:7px;vertical-align:middle}
+
 </style><!-- Embedded font subsets: Noto Serif CJK JP Bold (Copyright 2010-2012 Google Corporation); Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow); Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -615,7 +617,7 @@ try{
  const marker='skip-v035-initialized';
  if(localStorage.getItem(marker)!=='1'){
   for(const tail of ['collection-v011','pre-v028','growth-enabled','audio','bgm-volume','sfx-volume']){
-   const to='skip-v035-'+tail,old=localStorage.getItem('skip-v025-'+tail)??localStorage.getItem('skip-'+tail);
+   const from=(localStorage.getItem('skip-v025-initialized')==='1'||localStorage.getItem('skip-v025-collection-v011')!==null?'skip-v025-':'skip-')+tail,to='skip-v035-'+tail,old=localStorage.getItem(from);
    if(old!==null&&localStorage.getItem(to)===null)localStorage.setItem(to,old);
   }
   localStorage.setItem(marker,'1');
@@ -889,7 +891,8 @@ function updateOpeningHint(){
 function updateRunHud(){
  const distance=shown.toFixed(1),chainText=String(chain),speed=(stone.vx*FLIGHT_RATE).toFixed(1)+' m/s';
  for(const [id,value] of [['distance',distance],['chainHud',chainText],['speedHud',speed]]){const el=$(id);if(el.textContent!==value)el.textContent=value;}
- const progress=runMode==='course'?Math.min(100,shown/BANK*100):Math.min(100,shown/Math.max(1,goal)*100),label=runMode==='course'?'対岸 150 m':'目標 '+goal.toLocaleString('ja-JP')+' m';
+ const lastGate=goal<=150?0:goal===300?150:goal===500?300:goal===1000?500:goal-500;
+ const progress=runMode==='course'?Math.min(100,shown/BANK*100):clamp((shown-lastGate)/Math.max(1,goal-lastGate)*100,0,100),label=runMode==='course'?'対岸 150 m':'目標 '+goal.toLocaleString('ja-JP')+' m';
  if($('routeLabel').textContent!==label)$('routeLabel').textContent=label;
  const v=progress.toFixed(1)+'%';if($('routeMeter').style.getPropertyValue('--progress')!==v)$('routeMeter').style.setProperty('--progress',v);
 }
@@ -987,7 +990,7 @@ function showShore(fresh=true){
  if(fresh||shoreChoices.length!==3){shoreChoices=chooseStones();shoreSelectedId=null}
  if(!shoreChoices.some(st=>st.id===shoreSelectedId))shoreSelectedId=null;
  showPanel('<div class="glass shore lobby"><div class="lobby-top"><span class="level-display '+(playerMax()?'max-level':'')+'">'+levelText(growth.player)+'</span><span class="collect-count">'+usedCount()+'/12 石 · '+clearedCount()+' CLEAR</span></div>'+
- '<div class="lobby-title"><span class="lobby-logo">MIZUKIRI</span><small>水 切 り</small></div>'+
+ '<div class="lobby-title"><span class="lobby-logo">MIZUKIRI</span><small>水 切 り <span class="trial-ver">0.35</span></small></div>'+
  '<div class="lobby-scene"><div class="mode-picker"><button id="modeCourse" aria-pressed="'+(runMode==='course')+'">対岸 150m</button><button id="modeEndless" aria-pressed="'+(runMode==='endless')+'" '+(endlessUnlocked()?'':'disabled')+'>ENDLESS'+(endlessUnlocked()?'':' 🔒')+'</button><div class="trial-growth-switch" aria-label="強化設定"><button id="growthOn" aria-pressed="'+growthEnabled+'">強化あり</button><button id="growthOff" aria-pressed="'+(!growthEnabled)+'">腕試し</button></div></div></div>'+
  '<div class="lobby-shelf"><div class="stone-prompt">石をひとつ拾う</div><div class="stone-grid" role="group" aria-label="石をひとつ拾う">'+shoreChoices.map((st,i)=>{const known=knownStone(st.id);return '<button class="stone-card '+(stoneCleared(st.id)?'has-clear':'')+'" id="pick'+i+'" aria-label="'+(known?st.name:'未使用の石 '+(i+1))+'" aria-pressed="false">'+clearMark(st)+rockMarkup(st,!known)+'<span>'+(known?st.name:'？')+'</span><span class="stone-level '+(known&&stoneProgress(st.id).level===50?'max-level':'')+'">'+(known?levelText(stoneProgress(st.id)):'未使用')+'</span></button>'}).join('')+'</div>'+
  '<div class="lobby-status"><span id="shoreStoneSummary" aria-live="polite">未選択</span><button id="shoreInfo" disabled>石の詳細</button></div></div>'+
@@ -1431,7 +1434,7 @@ window.addEventListener('blur',()=>{
  if(mode==='charging'){cancel({pointerId:holdId==='key'?undefined:holdId});return}holdId=null;
 });
 function burst(x,y,quality){ripples.push({x,y,t:0,quality});for(let i=0;i<18+quality*10+speedTier()*7;i++){particles.push({x,y,vx:(Math.random()-.5)*6,vy:Math.random()*4+1,age:0,life:.35+Math.random()*.5,r:1+Math.random()*2})}}
-function say(s){feedback.textContent=s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'?'#ffad9e':'#f1f9f6';flash=0.65}
+function say(s){feedback.textContent=/^(PERFECT|GOOD)(?:[! ·]|$)/.test(s)?s.split(/[! ·]/)[0]:s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'?'#ffad9e':'#f1f9f6';flash=0.65}
 function traitContact(){
  return {number:skips+1,chain,high:traitState.hopHigh,low:traitState.hopLow,shell:traitState.shellPerfect,debt:traitState.jadeDebt,windows:timingWindows()};
 }
@@ -1842,12 +1845,12 @@ function drawRgbBorder(){
  ctx.save();const w=W,h=H,depth=Math.min(18,w*.045,h*.045);
  // Saturated, smoothly cycling RGB rim and a narrow ambient spill.
  for(const [x0,y0,x1,y1,rx,ry,rw,rh,offset] of [[0,0,0,depth,0,0,w,depth,0],[w,0,w-depth,0,w-depth,0,depth,h,100],[0,h,0,h-depth,0,h-depth,w,depth,180],[0,0,depth,0,0,0,depth,h,270]]){
-  const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,rainbowColor(phase+offset,.78));g.addColorStop(1,rainbowColor(phase+offset,0));ctx.globalAlpha=p*.66;ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh);
+  const g=ctx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,rainbowColor(phase+offset,.78));g.addColorStop(1,rainbowColor(phase+offset,0));ctx.globalAlpha=p*.53;ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh);
  }
  const g=rainbowGradient(0,0,W,H,phase,.94);ctx.strokeStyle=g;ctx.lineJoin='round';
  function rim(){ctx.beginPath();ctx.moveTo(12,4);ctx.lineTo(W-12,4);ctx.quadraticCurveTo(W-4,4,W-4,12);ctx.lineTo(W-4,H-12);ctx.quadraticCurveTo(W-4,H-4,W-12,H-4);ctx.lineTo(12,H-4);ctx.quadraticCurveTo(4,H-4,4,H-12);ctx.lineTo(4,12);ctx.quadraticCurveTo(4,4,12,4);ctx.closePath();}
  rim();ctx.globalAlpha=p*.20;ctx.lineWidth=12;ctx.stroke();
- ctx.globalAlpha=p*.96;ctx.lineWidth=4;ctx.stroke();
+ ctx.globalAlpha=p*.83;ctx.lineWidth=3;ctx.stroke();
  ctx.globalAlpha=p*.58;ctx.strokeStyle='#f4ffff';ctx.lineWidth=.9;ctx.stroke();
  if(edgePulse>0&&!reducedMotion){
   const per=2*(Math.max(1,W-10)+Math.max(1,H-10)),progress=1-edgePulse,head=progress*per;
@@ -1886,7 +1889,7 @@ function drawComboAtmosphere(base,sx,sy){
 function drawMilestone(){
  if(mode!=='flying'||milestonePulse<=0||chain<10)return;
  const rank=comboRank(displayMilestone),a=Math.min(1,milestonePulse*3),label=displayMilestone+' CHAIN';
- ctx.save();ctx.globalAlpha=a;ctx.font='900 '+Math.round(clamp(W*.053,15,22))+'px system-ui';ctx.textAlign='right';ctx.textBaseline='top';ctx.lineWidth=4;ctx.strokeStyle='#143547';ctx.fillStyle=comboTint(rank);ctx.strokeText(label,W-12,14);ctx.fillText(label,W-12,14);ctx.restore();
+ ctx.save();ctx.globalAlpha=a;ctx.font='900 '+Math.round(clamp(W*.053,15,22))+'px system-ui';ctx.textAlign='right';ctx.textBaseline='top';ctx.lineWidth=4;ctx.strokeStyle='#143547';ctx.fillStyle=comboTint(rank);ctx.strokeText(label,W-14,H*.19);ctx.fillText(label,W-14,H*.19);ctx.restore();
 }
 /* Background art is purely visual. It never enters the wave or hit calculations. */
 const terrainArt=new Image();terrainArt.src='../v025/landscape.webp';
@@ -2052,9 +2055,9 @@ function drawWaterGlints(scene,base){
 }
 function drawFinishArt(x,y,scene){
  if(!finishArt.complete||!finishArt.naturalWidth)return false;
- const iw=finishArt.naturalWidth,ih=finishArt.naturalHeight,dx=iw*.42,dy=ih*.43,w=Math.max(W*.75,W-x+20),h=Math.max(H-y+H*.07,w*.51);
- ctx.save();ctx.drawImage(finishArt,dx,dy,iw-dx,ih-dy,x,y-h*.30,w,h);
- 
+ const iw=finishArt.naturalWidth,ih=finishArt.naturalHeight,w=Math.max(W*1.35,(W-x+30)/.58),h=Math.max((H-y+8)/.40,w*.50);
+ ctx.save();if(scene.night>.03)ctx.filter='brightness('+(1-.36*scene.night).toFixed(3)+')';
+ ctx.drawImage(finishArt,0,0,iw,ih,x-w*.42,y-h*.60,w,h);
  ctx.restore();return true;
 }
 function drawRiverMarker(x,y,m,passed){
@@ -2087,6 +2090,7 @@ function drawContactIndicator(sx,sy){
  const prediction=pending?{x:pending.ripple?.x??stone.x,y:wave(pending.ripple?.x??stone.x,time),eta:clock-pending.at}:contactPrediction();
  const px=sx(prediction.x),py=sy(prediction.y),windows=pending?.windows||timingWindows(),gradeNow=judgeTiming(prediction.eta,windows);
  const color=gradeNow==='PERFECT'?'#ffe5a0':gradeNow==='GOOD'?'#a5fff0':'#a2deff';
+ if(!pending&&gradeNow==='MISS'&&openingAtlasReady()&&flightAge/FLIGHT_RATE<openingVisualDuration()*.63)return;
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  if(px>=0&&px<=W){
   const a=clamp(1-prediction.eta/.8,0,1),w=clamp(W*.052,14,22);
@@ -2111,6 +2115,7 @@ function drawTimingRing(x,y,eta){
   ctx.beginPath();ctx.ellipse(px,py,20+dt/win.good*16,8+dt/win.good*7,0,0,Math.PI*2);ctx.stroke();ctx.restore();return;
  }
  if(attempted||clock-impact<=.30*FLIGHT_RATE)return;
+ if(judgeTiming(eta)==='MISS'&&openingAtlasReady()&&flightAge/FLIGHT_RATE<openingVisualDuration()*.63)return;
  const target=25*zoom,r=ringRadius(eta),win=timingWindows(),g=judgeTiming(eta,win),color=g==='PERFECT'?'#ffe4a1':g==='GOOD'?'#a6f9ec':'#edf8ff';
  ctx.save();ctx.lineCap='round';ctx.strokeStyle='#142d40';ctx.lineWidth=3.4;ctx.beginPath();ctx.arc(x,y,target,0,Math.PI*2);ctx.stroke();
  ctx.strokeStyle='#d1e9ef9b';ctx.lineWidth=1.25;ctx.stroke();
