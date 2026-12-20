@@ -1,0 +1,3 @@
+PASS 480 release simulations exactly equal accepted debug boost metrics
+PASS normal save unchanged on load, old backup, original URL legacy data migration and debug/old save isolation
+PASS root is identical release with asset base; no development controls or auto input

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>水切り / SKIP Ver.0.35</title>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e2735"><title>MIZUKIRI 水切り Ver.1.0</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b202d;color:#e5f6f3;font-family:system-ui,sans-serif;overscroll-behavior:none}body{display:flex;justify-content:center}button{font:inherit;color:inherit;cursor:pointer;touch-action:none}main{touch-action:none;width:100%;max-width:720px;height:100dvh;min-height:0;display:flex;flex-direction:column;background:#102b39;padding: max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));gap:12px}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:.12em}h1 small{font-size:12px;letter-spacing:.2em;color:#8ec3c5}#sound{border:1px solid #4f7780;background:transparent;border-radius:50%;width:44px;height:44px;font-size:19px}.hud{display:flex;align-items:end;justify-content:space-between;gap:8px}.hud p{margin:0;font-size:12px;letter-spacing:.07em;color:#9bc7ce}.hud strong{font-size:24px;font-variant-numeric:tabular-nums;line-height:1.13}.hud small{font-size:13px}.hud div:last-child{text-align:right}.stage{position:relative;flex:1;min-height:100px;border-radius:16px;overflow:hidden;background:#9cc8c6;touch-action:none;isolation:isolate}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.glass{max-width:330px;padding:24px 22px;border-radius:16px;background:#102b39e8;border:1px solid #b9ece65e;box-shadow:0 12px 50px #102b3970}.glass h2{margin:0 0 12px;font-size:26px}.glass p{font-size:14px;line-height:1.8;margin:0;color:#c0e3e4}.glass strong{font-size:44px;display:block;color:#f7e9b1}.hidden{display:none!important}#feedback{position:absolute;top:12%;left:0;width:100%;text-align:center;color:#fff3cb;font-weight:900;font-size:24px;text-shadow:0 2px 7px #244a56;pointer-events:none;letter-spacing:.05em}.meter{height:9px;border-radius:9px;background:#294a56;overflow:hidden;position:relative}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#63d2c4,#fff0a6);border-radius:9px}.meter-label{display:flex;justify-content:space-between;font-size:13px;color:#b6d9db;margin-bottom:5px}.control{display:flex;flex-direction:column;gap:8px}.action{width:100%;height:64px;background:#b9f0df;color:#103d43;border:0;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.08em;box-shadow:0 4px 0 #639b9a;user-select:none;-webkit-user-select:none}.action:active{transform:translateY(3px);box-shadow:0 1px 0 #639b9a}.hint{text-align:center;font-size:12px;color:#a6cbd0;min-height:18px}.best{color:#f6df9d!important}@media(max-height:570px){main{gap:7px;padding:8px 12px}.action{height:44px}.hud strong{font-size:22px}.glass{padding:8px 16px}.glass h2{font-size:19px}.glass p{line-height:1.3}}
 #goal{position:absolute;top:14px;left:14px;color:#103b46;font-size:13px;font-weight:800;pointer-events:none;padding:8px 11px;border-radius:10px;background:#d0f1e7dd;font-variant-numeric:tabular-nums}#goalFlash{position:absolute;top:25%;left:0;width:100%;text-align:center;pointer-events:none;color:#fff1a3;font-size:25px;font-weight:900;text-shadow:0 2px 7px #244a56;opacity:0}#feedback{top:0;left:0;width:max-content;max-width:calc(100% - 16px);padding:5px 10px;border-radius:9px;background:#123746e8;border:1px solid #e3fff65c;font-size:clamp(17px,5cqw,23px);line-height:1.2;white-space:nowrap;transform:translate(-50%,-100%);z-index:2}#goal{z-index:1}#goalFlash{top:15%;z-index:1;font-size:clamp(22px,7cqw,32px);color:#ffe18b;text-shadow:0 2px 4px #0a263d,0 0 16px #203c50}#goal.approach{background:#ffdc83;color:#153846;box-shadow:0 2px 10px #12374660} .overlay button{pointer-events:auto;background:#b9f0df;color:#103d43;border:0;border-radius:10px;padding:12px 16px;margin:8px 4px 0;font-weight:bold}.glass p{font-variant-numeric:tabular-nums}
@@ -613,7 +613,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
- --></head><body><main><header><h1>MIZUKIRI <small>0.35 試験版</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">⚙</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button><button id="dataSettings" type="button">データ管理</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><strong id="chainHud">0</strong> <span class="chain-unit">CHAIN</span><span class="skip-caption"><span id="count">0</span> 跳</span></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div><div id="routeHud"><span><span id="routeLabel">対岸 150 m</span><span id="routeMeter"><i></i></span></span><span id="speedHud">0.0 m/s</span></div></div>
+ --></head><body><main><header><h1>MIZUKIRI <small>1.0</small><span id="stoneName" class="hidden"></span></h1><div class="tools"><button id="collection" class="hidden">石図鑑</button><button id="sound" aria-label="音量設定" aria-expanded="false" aria-controls="audioPanel">⚙</button></div><div id="audioPanel" class="hidden" role="group" aria-label="音量設定"><div class="audioHead"><span>音量設定</span><button id="audioClose" aria-label="閉じる">×</button></div><label class="audioRow" for="bgmVolume"><span>BGM</span><output id="bgmValue">70%</output><input id="bgmVolume" type="range" min="0" max="100" step="1" value="70"></label><div class="audioTrack">跳弾エンドレス</div><label class="audioRow" for="sfxVolume"><span>効果音</span><output id="sfxValue">65%</output><input id="sfxVolume" type="range" min="0" max="100" step="1" value="65"></label><div class="mixerActions"><button id="audioMute" aria-pressed="true">音声 ON</button><button id="dataSettings" type="button">データ管理</button></div></div></header><div class="hud"><div><p>飛距離</p><strong id="distance">0.0</strong> <small>m</small></div><div><strong id="chainHud">0</strong> <span class="chain-unit">CHAIN</span><span class="skip-caption"><span id="count">0</span> 跳</span></div><div><p class="best" id="bestKind">BEST</p><strong id="best">0.0</strong> <small>m</small></div><div id="routeHud"><span><span id="routeLabel">対岸 150 m</span><span id="routeMeter"><i></i></span></span><span id="speedHud">0.0 m/s</span></div></div>
 <div class="stage" id="stage"><canvas id="scene" aria-label="水面と石の軌道"></canvas><div id="feedback"></div><div id="openingHint" class="hidden"></div><div id="goal">次の目標 50 m</div><div id="traitHud" class="hidden"></div><div id="goalFlash"></div><div class="overlay" id="overlay"></div></div>
 <audio id="bgm" src="../assets/skip-endless.mp3" preload="auto" loop></audio><div class="control hidden"><button id="action" class="action">長押しでチャージ</button><div class="hint" id="hint">画面のどこでも操作できる</div></div></main>
 <script src="../assets/hero-v018.js"></script><script src="../assets/hero-motion-v019-a.js"></script><script src="../assets/hero-motion-v019-b.js"></script><script>
@@ -665,10 +665,19 @@ let selected=STONES[0],flightAge=0,landingAge=0,landingStart=0,clearTime=0,lastR
 let growthEnabled=true;try{growthEnabled=localStorage.getItem('skip-v035-growth-enabled')!=='off'}catch(e){}
 let runBonuses={force:0,carry:0,spin:0};
 let comboPulse=0,milestonePulse=0,displayMilestone=0,rainbowPower=0,rainbowPhase=0,impactEffects=[],edgePulse=0;const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
+const RELEASE_GROWTH={course:{force:.60,carry:.65,spin:.65},endless:{force:.80,carry:1.20,spin:1.00}};
+const releaseGrowthConfig=(kind=runMode)=>RELEASE_GROWTH[kind]||RELEASE_GROWTH.course;
+function growthSpeedMultiplier(force,kind=runMode){
+ return kind==='endless'?1+Math.max(0,Math.min(1,force/RELEASE_GROWTH.endless.force))*.35:1;
+}
+function applyPlayerSpeed(st,force,kind=runMode){
+ const multiplier=growthSpeedMultiplier(force,kind);
+ return multiplier===1?st:{...st,cap:st.cap*multiplier};
+}
 const GROWTH_ABILITIES=[
- {id:'force',name:'腕力',effect:'投擲時の初速',cap:.40},
- {id:'carry',name:'投擲フォーム',effect:'最初の飛距離',cap:.55},
- {id:'spin',name:'回転力',effect:'着水後の跳躍高度',cap:.50}
+ {id:'force',name:'腕力',effect:'投擲時の初速',get cap(){return releaseGrowthConfig().force}},
+ {id:'carry',name:'投擲フォーム',effect:'最初の飛距離',get cap(){return releaseGrowthConfig().carry}},
+ {id:'spin',name:'回転力',effect:'着水後の跳躍高度',get cap(){return releaseGrowthConfig().spin}}
 ];
 const STONE_GROWTH={
  river:{label:'バランス型：最高速・時間抵抗',cap:.14,drag:.25},
@@ -719,7 +728,7 @@ function speedLimit(st=selected,combo=chain){
  if(runMode!=='endless'||st.id!=='white')return st.cap;
  return st.cap*(1+(5/38)*Math.min(3,Math.floor(Math.max(0,combo)/10)));
 }
-function endlessSafetyLimit(reference){return Math.min(reference*ENDLESS_SAFETY_RATIO,ENDLESS_SAFETY_SPEED)}
+function endlessSafetyLimit(reference,force=runBonuses.force){return Math.min(reference*ENDLESS_SAFETY_RATIO,ENDLESS_SAFETY_SPEED*growthSpeedMultiplier(force,'endless'))}
 function softAccelerationScale(v,reference){
  const start=reference*ENDLESS_SOFT_START,ceiling=endlessSafetyLimit(reference);
  // Cubic smoothstep is continuous with zero slope at both ends. No abrupt loss of acceleration.
@@ -842,7 +851,7 @@ function stoneStats(st,enhanced=true){
 }
 function prepareStone(st){
  runBonuses=growthEnabled?playerBonuses():{force:0,carry:0,spin:0};
- const base=stoneStats(byId(st.id),growthEnabled),x=runMode==='endless'?endlessStats(base):base;
+ const base=stoneStats(byId(st.id),growthEnabled),x=applyPlayerSpeed(runMode==='endless'?endlessStats(base):base,runBonuses.force);
  selected=(runBonuses.spin||runBonuses.carry)?{...x,viewHeight:x.viewHeight*(1+.75*runBonuses.spin+.65*runBonuses.carry)}:x;
 }
 const TROPHIES=[
@@ -974,12 +983,12 @@ function playerMarkup(){
  const p=playerBonuses();return '<div class="player-progress">'+xpMarkup('プレイヤー',growth.player,true)+'<div class="player-boosts"><span>初速 '+bonusText(p.force)+'</span><span>初回 '+bonusText(p.carry)+'</span><span>跳躍 '+bonusText(p.spin)+'</span></div></div>';
 }
 function abilityMarkup(st){
- const base=stoneStats(st,growthEnabled),endless=runMode==='endless',effective=endless?endlessStats(base):base,level=stoneProgress(st.id),pct=v=>Math.round(v*100)+'%';
+ const base=stoneStats(st,growthEnabled),endless=runMode==='endless',pf=growthEnabled?playerBonuses().force:0,effective=applyPlayerSpeed(endless?endlessStats(base):base,pf),level=stoneProgress(st.id),pct=v=>Math.round(v*100)+'%';
  const lastReference=endless&&st.id==='white'?speedLimit(effective,30):effective.cap;
  const speedRange=(lo,hi)=> (lo*FLIGHT_RATE).toFixed(1)+(hi>lo+.0001?'〜'+(hi*FLIGHT_RATE).toFixed(1):'')+'m/s';
  const cap=speedRange(effective.cap,lastReference);
  const stats=[['初速',pct(effective.initial)],['反発',pct(effective.hop)],[endless?'加速基準':'最高速',cap],['時間抵抗',pct(endless?endlessResistance(effective):effective.drag)],[endless?'低速時PERFECT':'PERFECT加速','+'+Math.round((effective.accel-1)*100)+'%'],[endless?'MISS':'MISS減速',endless?(st.id==='heavy'?'1回耐久':'水没'):'−'+Math.round((1-effective.miss)*100)+'%']];
- if(endless)stats.push(['安全上限',speedRange(endlessSafetyLimit(effective.cap),endlessSafetyLimit(lastReference))]);
+ if(endless)stats.push(['安全上限',speedRange(endlessSafetyLimit(effective.cap,pf),endlessSafetyLimit(lastReference,pf))]);
  const trait=ENDLESS_TRAITS[st.id];
  return '<b class="ability-name">'+st.name+(stoneCleared(st.id)?' <span style="color:#ffe39a">★ CLEAR</span>':'')+'</b><p>'+st.desc+'</p><div class="stone-xp">'+xpMarkup('石',level)+'</div><p class="growth-hint">'+STONE_GROWTH[st.id].label+'</p><div class="ability-mode">'+(endless?'ENDLESS':'対岸')+' 性能</div><div class="ability-stats">'+stats.map(([label,val])=>'<span>'+label+' '+val+'</span>').join('')+'</div>'+(endless?'<p class="soft-limit-hint">基準速度の75%から加速が徐々に弱まる。</p>':'')+'<div class="stone-trait"><small>ENDLESS 固有特性</small><b>'+trait.name+'</b><p>'+trait.desc+'</p></div>';
 }
@@ -996,7 +1005,7 @@ function showShore(fresh=true){
  if(fresh||shoreChoices.length!==3){shoreChoices=chooseStones();shoreSelectedId=null}
  if(!shoreChoices.some(st=>st.id===shoreSelectedId))shoreSelectedId=null;
  showPanel('<div class="glass shore lobby"><div class="lobby-top"><span class="level-display '+(playerMax()?'max-level':'')+'">'+levelText(growth.player)+'</span><span class="collect-count">'+usedCount()+'/12 石 · '+clearedCount()+' CLEAR</span></div>'+
- '<div class="lobby-title"><span class="lobby-logo">MIZUKIRI</span><small>水 切 り <span class="trial-ver">0.35</span></small></div>'+
+ '<div class="lobby-title"><span class="lobby-logo">MIZUKIRI</span><small>水 切 り <span class="trial-ver">1.0</span></small></div>'+
  '<div class="lobby-scene"><div class="mode-picker"><button id="modeCourse" aria-pressed="'+(runMode==='course')+'">対岸 150m</button><button id="modeEndless" aria-pressed="'+(runMode==='endless')+'" '+(endlessUnlocked()?'':'disabled')+'>ENDLESS'+(endlessUnlocked()?'':' 🔒')+'</button><div class="trial-growth-switch" aria-label="強化設定"><button id="growthOn" aria-pressed="'+growthEnabled+'">強化あり</button><button id="growthOff" aria-pressed="'+(!growthEnabled)+'">腕試し</button></div></div></div>'+
  '<div class="lobby-shelf"><div class="stone-prompt">石をひとつ拾う</div><div class="stone-grid" role="group" aria-label="石をひとつ拾う">'+shoreChoices.map((st,i)=>{const known=knownStone(st.id);return '<button class="stone-card '+(stoneCleared(st.id)?'has-clear':'')+'" id="pick'+i+'" aria-label="'+(known?st.name:'未使用の石 '+(i+1))+'" aria-pressed="false">'+clearMark(st)+rockMarkup(st,!known)+'<span>'+(known?st.name:'？')+'</span><span class="stone-level '+(known&&stoneProgress(st.id).level===50?'max-level':'')+'">'+(known?levelText(stoneProgress(st.id)):'未使用')+'</span></button>'}).join('')+'</div>'+
  '<div class="lobby-status"><span id="shoreStoneSummary" aria-live="polite">未選択</span><button id="shoreInfo" disabled>石の詳細</button></div></div>'+
@@ -1125,12 +1134,12 @@ function closeData(){
 function saveMessage(msg){$('dataMessage').textContent=msg}
 function downloadBackup(){
  const data=JSON.stringify(createBackup(),null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='MIZUKIRI-v035-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ a.href=url;a.download='MIZUKIRI-v1-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
  saveMessage('バックアップのダウンロードを開始しました');
 }
 function renderData(){
  pendingRestore=null;
- showPanel('<div class="glass data-panel"><h2>試験版データ管理</h2><p>Ver.0.24のデータには影響しません。</p><p>Lv.'+growth.player.level+' ・ '+usedCount()+'/12 石 ・ '+clearedCount()+' CLEAR</p><div class="data-row"><button id="backupFile">バックアップを保存</button><button class="secondary" id="backupCopy">バックアップをコピー</button></div><div class="data-row"><label for="restoreFile">バックアップから復元</label><input type="file" id="restoreFile" accept=".json,application/json,text/plain"><textarea id="restoreText" placeholder="バックアップのJSONを貼り付け"></textarea><button class="secondary" id="restoreReview">復元内容を確認</button></div><p class="data-message" id="dataMessage" role="status"></p><div class="actions"><button class="secondary" id="dataBack">戻る</button><button class="danger" id="resetReview">データをリセット</button></div></div>');
+ showPanel('<div class="glass data-panel"><h2>データ管理</h2><p>完成版のプレイデータを管理できます。</p><p>Lv.'+growth.player.level+' ・ '+usedCount()+'/12 石 ・ '+clearedCount()+' CLEAR</p><div class="data-row"><button id="backupFile">バックアップを保存</button><button class="secondary" id="backupCopy">バックアップをコピー</button></div><div class="data-row"><label for="restoreFile">バックアップから復元</label><input type="file" id="restoreFile" accept=".json,application/json,text/plain"><textarea id="restoreText" placeholder="バックアップのJSONを貼り付け"></textarea><button class="secondary" id="restoreReview">復元内容を確認</button></div><p class="data-message" id="dataMessage" role="status"></p><div class="actions"><button class="secondary" id="dataBack">戻る</button><button class="danger" id="resetReview">データをリセット</button></div></div>');
  $('backupFile').onclick=()=>{try{downloadBackup()}catch(e){saveMessage('保存できませんでした。コピーをお試しください')}};
  $('backupCopy').onclick=async()=>{const data=JSON.stringify(createBackup());try{await navigator.clipboard.writeText(data);saveMessage('コピーしました')}catch(e){$('restoreText').value=data;$('restoreText').focus();$('restoreText').select();saveMessage('選択したバックアップをコピーしてください')}};
  $('restoreFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>1000000)throw Error('バックアップファイルが大きすぎます');const raw=await f.text();if(mode==='data'&&$('restoreText')){$('restoreText').value=raw;reviewRestore(raw)}}catch(err){if($('dataMessage'))saveMessage(err.message||'読み込みに失敗しました')}};
@@ -1538,9 +1547,9 @@ function renderResult(){
  const r=lastResult;if(!r){showShore();return}
  if(growth.player.pending.length||growth.player.maxPending){showUpgrade('result');return}
  const endless=r.runMode==='endless',delta=r.priorBest===null?'最初の記録':r.record?'自己ベスト ＋'+(r.shown-r.priorBest).toFixed(1)+' m':'自己ベストまで '+Math.max(0,r.priorBest-r.shown).toFixed(1)+' m',title=r.cleared?'対岸到達！':r.record?'新記録！':'RESULT';
- const text='水切り SKIP 0.35 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?'育成':'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
+ const text='水切り MIZUKIRI 1.0 | '+(endless?'ENDLESS':'150m')+' | '+(r.enhanced?'育成':'腕試し')+' | '+r.stone+' | '+(r.cleared?'CLEAR ':'')+r.shown.toFixed(1)+'m | '+r.timeTaken.toFixed(2)+'秒 | PERFECT '+r.rate+'% | '+r.skips+' SKIPS | MAX '+r.maxChain+' CHAIN';
  showPanel('<div class="glass result-page"><div class="result-scroll"><div class="result-name">'+(endless?'ENDLESS':'対岸 150m')+' · '+(r.enhanced?'育成':'腕試し')+' · '+r.stone+(r.first?' · 図鑑登録！':'')+'</div><div class="result-heading'+(r.cleared&&heroReady()?' with-hero':'')+'"><div class="result-copy"><h2 class="'+(r.cleared||r.record?'result-achievement':'')+'">'+title+'</h2><strong>'+r.shown.toFixed(1)+' <small style="font-size:22px">'+(endless?'m':'/ 150 m')+'</small></strong></div>'+(r.cleared?clearHeroMarkup():'')+'</div><p id="recordDelta" class="'+(r.record?'new-best':'')+'">'+delta+'</p>'+(!endless?'<div class="result-route"><i style="width:'+Math.min(100,r.shown/BANK*100)+'%"></i></div>':'')+'<div class="result-stats"><div><small>タイム</small><b>'+r.timeTaken.toFixed(2)+' 秒</b></div><div><small>PERFECT</small><b>'+r.rate+'%</b></div><div><small>跳躍回数</small><b>'+r.skips+'</b></div><div><small>最大コンボ</small><b>'+r.maxChain+'</b></div></div><p>最高速度 '+(r.topSpeed*FLIGHT_RATE).toFixed(1)+' m/s</p>'+resultXPMarkup(r)+(r.unlockEndless?'<div class="award-notice">エンドレス解放！</div>':'')+(r.awards.length?'<div class="award-notice new-trophy-notice"><b>🏆 トロフィー '+r.awards.length+'個獲得</b><div class="new-trophy-list">'+r.awards.map(a=>'<span>'+a+'</span>').join('')+'</div></div>':'')+'</div><div class="result-actions"><button id="retrySame">もう一投<small>長押し → 離す</small></button><button class="secondary" id="retryResult">河原へ</button><button class="secondary" id="copyResult">結果コピー</button><button class="secondary" id="resultTrophies">トロフィー</button></div></div>');
- $('retrySame').onclick=e=>{if(e.detail===0&&mode==='over')readyWith(byId(lastResult.stoneId||selected.id))};$('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/v035/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
+ $('retrySame').onclick=e=>{if(e.detail===0&&mode==='over')readyWith(byId(lastResult.stoneId||selected.id))};$('retryResult').onclick=()=>showShore(true);$('resultTrophies').onclick=openTrophies;$('copyResult').onclick=async()=>{try{await navigator.clipboard.writeText(text+' https://kuronekogataloco-pixel.github.io/Mizukiri/');$('copyResult').textContent='コピー済み'}catch(e){$('copyResult').textContent='コピー失敗'}};
 }
 function beginLanding(previousX,dt){
  fadeBgm();cutBeat();
@@ -1578,7 +1587,7 @@ function contactPrediction(){
  if(predictionCache&&key.every((v,i)=>v===predictionCache.key[i]))return predictionCache.value;
  const remember=value=>{predictionCache={key,value};return value};
  let x=stone.x,y=stone.y,vx=stone.vx,vy=stone.vy,t=time;
- const steps=runMode==='endless'?480:240;
+ const steps=runMode==='endless'||runBonuses.carry||runBonuses.spin?480:240;
  for(let i=1;i<=steps;i++){t+=1/120;x+=vx/120;y+=vy/120;vy-=12/120;vx=dragVelocity(vx,flightAge+i/120,1/120);
  if(y<=wave(x,t)){if(clock+i/120-impact<MIN_HOP)y=wave(x,t)+.08;else return remember({eta:i/120,x,y:wave(x,t)});}}
  return remember({eta:steps/120,x,y:wave(x,t)});
