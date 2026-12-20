@@ -30,7 +30,7 @@ span("if(!openingSwing){const target=25*zoom,r=ringRadius(eta);", " $('hint').te
 rep("$('chainHud').textContent=chain;updateTraitHud();","updateTraitHud();updateRunHud();")
 rep(" $('distance').textContent=shown.toFixed(1);\n const remaining"," const remaining")
 rep("const ring=mode==='flying'?ringRadius(contactETA()):31;","const ring=mode==='flying'?(attempted?26*zoom:Math.min(ringRadius(contactETA()),55*zoom)):31;")
-rep("feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));","feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));const pop=reducedMotion?1:1+.13*Math.max(0,(flash-.47)/.18);feedback.style.transform='translate(-50%,-100%) scale('+pop.toFixed(3)+')';")
+rep("feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));","feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));const pop=reducedMotion?1:1+.10*Math.min(1,Math.max(0,(flash-.20)/.12));feedback.style.transform='translate(-50%,-100%) scale('+pop.toFixed(3)+')';")
 rep("const xx=clamp(sx(stone.x)-Math.min(95,e.age*230),-30,W+30),yy=sy(e.y);","const xx=sx(e.x),yy=sy(e.y);if(xx<-95||xx>W+95)continue;")
 rep("const radius=(e.perfect?18:11)+u*(e.perfect?78+rank*7:37);","const radius=(e.perfect?13:10)+u*(e.perfect?68+rank*5:32);")
 rep("for(let k=0;k<9+rank*2;k++)","for(let k=0;k<7+rank*2;k++)")
@@ -74,3 +74,5 @@ rep("function say(s){feedback.textContent=s;", "function say(s){feedback.textCon
 rep("ctx.strokeText(label,W-12,14);ctx.fillText(label,W-12,14);","ctx.strokeText(label,W-14,H*.19);ctx.fillText(label,W-14,H*.19);")
 rep("ctx.globalAlpha=p*.96;ctx.lineWidth=4;ctx.stroke();","ctx.globalAlpha=p*.83;ctx.lineWidth=3;ctx.stroke();")
 rep("ctx.globalAlpha=p*.66;ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh);","ctx.globalAlpha=p*.53;ctx.fillStyle=g;ctx.fillRect(rx,ry,rw,rh);")
+
+rep("flash=0.65}","flash=s.startsWith('MAX')?.38:.28}")

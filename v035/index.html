@@ -514,6 +514,12 @@ main:has(.stage.panel-open):not(:has(.stage.lobby-mode)) .hud{opacity:.12;visibi
 
 .trial-ver{font:600 10px/1 system-ui,sans-serif;letter-spacing:.05em;color:#cfe1e9;margin-left:7px;vertical-align:middle}
 
+/* Keep menus in the same painted world even when the expensive canvas is paused. */
+.stage.detail-mode{background:#18293f linear-gradient(180deg,#101d32a8,#091629d9)}
+.stage.detail-mode:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0b172d86,#101c34b8),url('flight-v035.webp') center/cover no-repeat;pointer-events:none;z-index:0}
+.stage.detail-mode canvas{visibility:hidden}
+main:has(.stage.detail-mode) #collection{display:none}
+
 </style><!-- Embedded font subsets: Noto Serif CJK JP Bold (Copyright 2010-2012 Google Corporation); Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow); Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -896,7 +902,7 @@ function updateRunHud(){
  if($('routeLabel').textContent!==label)$('routeLabel').textContent=label;
  const v=progress.toFixed(1)+'%';if($('routeMeter').style.getPropertyValue('--progress')!==v)$('routeMeter').style.setProperty('--progress',v);
 }
-function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();stage.classList.toggle('lobby-mode',mode==='shore');stage.classList.toggle('cinematic-charge',mode==='charging'||mode==='ready');best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?'育成BEST':'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade','data','player','stoneInfo'].includes(mode);$('dataSettings').disabled=!['ready','shore','over','player','stoneInfo'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
+function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));stage.classList.toggle('detail-mode',['player','stoneInfo','collection','trophies','data','upgrade'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();stage.classList.toggle('lobby-mode',mode==='shore');stage.classList.toggle('cinematic-charge',mode==='charging'||mode==='ready');best=activeRecord(selected.id)?.best||0;$('bestKind').textContent=growthEnabled?'育成BEST':'腕試しBEST';$('best').textContent=best.toFixed(1);$('collection').classList.toggle('hidden',usedCount()===0);$('collection').disabled=['charging','flying','landing','sinking','upgrade','data','player','stoneInfo'].includes(mode);$('dataSettings').disabled=!['ready','shore','over','player','stoneInfo'].includes(mode);$('collection').textContent='図鑑 '+usedCount()+'/'+STONES.length;$('stoneName').textContent=selected.name+' · Lv.'+stoneProgress(selected.id).level+(endlessUnlocked()?' · '+(runMode==='endless'?'ENDLESS':'150m'):'');$('stoneName').classList.toggle('hidden',usedCount()===0)}
 function dragVelocity(v,age,dt,st=selected){
  if(runMode==='endless'){
   if(st.id==='flat'&&traitState.slide)return v;
@@ -1434,7 +1440,7 @@ window.addEventListener('blur',()=>{
  if(mode==='charging'){cancel({pointerId:holdId==='key'?undefined:holdId});return}holdId=null;
 });
 function burst(x,y,quality){ripples.push({x,y,t:0,quality});for(let i=0;i<18+quality*10+speedTier()*7;i++){particles.push({x,y,vx:(Math.random()-.5)*6,vy:Math.random()*4+1,age:0,life:.35+Math.random()*.5,r:1+Math.random()*2})}}
-function say(s){feedback.textContent=/^(PERFECT|GOOD)(?:[! ·]|$)/.test(s)?s.split(/[! ·]/)[0]:s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'?'#ffad9e':'#f1f9f6';flash=0.65}
+function say(s){feedback.textContent=/^(PERFECT|GOOD)(?:[! ·]|$)/.test(s)?s.split(/[! ·]/)[0]:s;feedback.style.color=s.startsWith('PERFECT')||s.startsWith('MAX')?'#ffe38c':s.startsWith('GOOD')?'#91ffd2':s==='MISS'?'#ffad9e':'#f1f9f6';flash=s.startsWith('MAX')?.38:.28}
 function traitContact(){
  return {number:skips+1,chain,high:traitState.hopHigh,low:traitState.hopLow,shell:traitState.shellPerfect,debt:traitState.jadeDebt,windows:timingWindows()};
 }
@@ -2225,7 +2231,7 @@ if(mode==='flying'){
 const fx=clamp(sx(stone.x),Math.min(W/2,feedback.offsetWidth/2+8),Math.max(W/2,W-feedback.offsetWidth/2-8));
 const ring=mode==='flying'?(attempted?26*zoom:Math.min(ringRadius(contactETA()),55*zoom)):31;
 const fy=clamp(sy(stone.y)-ring-9,38,H-15);
-feedback.style.left=fx+'px';feedback.style.top=fy+'px';feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));const pop=reducedMotion?1:1+.13*Math.max(0,(flash-.47)/.18);feedback.style.transform='translate(-50%,-100%) scale('+pop.toFixed(3)+')';
+feedback.style.left=fx+'px';feedback.style.top=fy+'px';feedback.style.opacity=String(mode==='over'?0:Math.min(1,flash*5));const pop=reducedMotion?1:1+.10*Math.min(1,Math.max(0,(flash-.20)/.12));feedback.style.transform='translate(-50%,-100%) scale('+pop.toFixed(3)+')';
 $('goalFlash').style.opacity=String(mode==='over'?0:Math.min(1,goalFlash*3));
 }
 function frame(t){if(!prev)prev=t;const elapsed=Math.min(.06,(t-prev)/1000);goalFlash=Math.max(0,goalFlash-elapsed);prev=t;advanceFrame(elapsed);zoom=mode==='flying'?1+.48*launchProgress():mode==='landing'||mode==='sinking'||mode==='over'?1.48:1;draw();windUpdate();approachUpdate();updateBgm();requestAnimationFrame(frame)}if(awardTrophies().length)saveCollection();if(growth.player.pending.length||growth.player.maxPending)showUpgrade();else if(usedCount()>0)showShore(true);requestAnimationFrame(frame);

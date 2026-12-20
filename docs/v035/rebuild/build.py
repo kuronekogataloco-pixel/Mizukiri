@@ -19,7 +19,7 @@ s=s.replace('https://kuronekogataloco-pixel.github.io/Mizukiri/v025/','https://k
 rep('</style>','\n'+(p/'polish.css').read_text()+'\n</style>')
 rep('<strong id="best">0.0</strong> <small>m</small></div></div>','<strong id="best">0.0</strong> <small>m</small></div><div id="routeHud"><span><span id="routeLabel">対岸 150 m</span><span id="routeMeter"><i></i></span></span><span id="speedHud">0.0 m/s</span></div></div>')
 rep('<div id="feedback"></div>','<div id="feedback"></div><div id="openingHint" class="hidden"></div>')
-rep("function syncHeader(){updateTraitHud();","function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();")
+rep("function syncHeader(){updateTraitHud();","function syncHeader(){stage.classList.toggle('in-flight',['flying','landing','sinking'].includes(mode));stage.classList.toggle('detail-mode',['player','stoneInfo','collection','trophies','data','upgrade'].includes(mode));updateOpeningHint();updateRunHud();updateTraitHud();")
 # Ensure above can be called during initial script setup: no later const dependencies.
 rep("function syncHeader(){","""function updateOpeningHint(){
  const h=$('openingHint');h.classList.toggle('hidden',mode!=='ready'&&mode!=='charging');
